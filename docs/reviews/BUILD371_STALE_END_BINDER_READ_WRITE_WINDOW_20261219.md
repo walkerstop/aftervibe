@@ -123,6 +123,14 @@ The rebuilt host-only helper SHA is
 This fix remains unqualified pending direct pstore recovery after no-reboot
 re-rooting.
 
+The corresponding uinput helper no longer exposes the rapid multi-generation
+END mode. A new host orchestrator isolates every request in a fresh helper and
+uinput-device lifetime, then requires exact BPF counter closure before another
+attempt. Its refusal conditions are functional: pending waiter, timeout,
+disconnect, missing terminal, request delta other than one, unaccounted
+completion, or wait/ack mismatch. It cannot execute without a current-boot
+`PASS_PSTORE_RECOVERED` receipt.
+
 ## Portability note
 
 This geometry is build-371/Quest-3 specific. Quest 2 has the same source race,

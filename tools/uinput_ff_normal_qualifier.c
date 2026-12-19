@@ -541,12 +541,9 @@ int main(int argc, char **argv)
 	bool rapid_begin_race = argc == 4 &&
 		strcmp(argv[1], "--service-begin-race-rapid") == 0;
 	bool end_sync = argc == 4 && strcmp(argv[1], "--service-end-sync") == 0;
-	bool rapid_end_sync = argc == 5 &&
-		strcmp(argv[1], "--service-end-sync-rapid") == 0;
 	int trace_uploads = 0;
 	int race_threads = 0;
 	int end_retval = 0;
-	int end_uploads = 1;
 
 	if (service_trace) {
 		char *end = NULL;
@@ -583,23 +580,6 @@ int main(int argc, char **argv)
 				argv[2], argv[3]);
 			return 2;
 		}
-		race_threads = (int)parsed_threads;
-		end_retval = (int)(unsigned int)parsed_retval;
-	}
-	if (rapid_end_sync) {
-		char *upload_end = NULL, *thread_end = NULL, *retval_end = NULL;
-		long parsed_uploads = strtol(argv[2], &upload_end, 10);
-		long parsed_threads = strtol(argv[3], &thread_end, 10);
-		unsigned long parsed_retval = strtoul(argv[4], &retval_end, 0);
-
-		if (!upload_end || *upload_end || parsed_uploads < 1 || parsed_uploads > 100000 ||
-				!thread_end || *thread_end || parsed_threads < 2 || parsed_threads > 64 ||
-				!retval_end || *retval_end || parsed_retval > 0xffffffffUL) {
-			fprintf(stderr, "INVALID_RAPID_END_SYNC uploads=%s threads=%s retval=%s\n",
-				argv[2], argv[3], argv[4]);
-			return 2;
-		}
-		end_uploads = (int)parsed_uploads;
 		race_threads = (int)parsed_threads;
 		end_retval = (int)(unsigned int)parsed_retval;
 	}
@@ -655,8 +635,8 @@ int main(int argc, char **argv)
 			result = 0;
 		goto cleanup;
 	}
-	if (end_sync || rapid_end_sync) {
-		error = run_service_end_sync(ufd, sysname, end_uploads, race_threads,
+	if (end_sync) {
+		error = run_service_end_sync(ufd, sysname, 1, race_threads,
 			end_retval);
 		if (error)
 			fprintf(stderr, "SERVICE_END_SYNC_TERMINAL result=%d\n", error);

@@ -28,7 +28,14 @@
   "host_only_fix": {
     "status": "UNQUALIFIED_PENDING_PSTORE",
     "bpf_helper_sha256": "127EC21C17119202E54FD3A247B42BE8F6F04C86DE61CFE3D9B1C629065C3C9C",
-    "change": "gate binder-read stop delay on pending_waiters"
+    "uinput_helper_sha256": "3D99ACB43FCBEA4B88591357721B9E9C28C63A85F2B547EB9366CB5AC726FD5F",
+    "orchestrator_sha256": "5027F18620AFA56E423C3B804BC81762F3F9188C6A9FB178500F2CF707DD957B",
+    "changes": [
+      "gate binder-read stop delay on pending_waiters",
+      "remove the rapid multi-generation END mode",
+      "use isolated one-request helper/device lifetimes",
+      "refuse the next attempt on pending, timeout, counter, disconnect, or parse mismatch"
+    ]
   },
   "required_next": "re-root Oracle without reboot, then read /sys/fs/pstore before cleanup"
 }

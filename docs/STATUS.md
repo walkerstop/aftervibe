@@ -67,6 +67,13 @@ every system_server Binder read even when no stale END was pending. The next
 version gates that delay on an explicit pending waiter. Direct pstore still
 must be read after re-rooting Oracle without another reboot.
 
+The next host lane is now fail-closed: rapid multi-generation END mode was
+removed. `run_aftervibe_idempotent_end_qualifier.py` uses a new uinput device
+for each single request and checks BPF request/complete/wait/ack/timeout/pending
+counters before allowing another attempt. It requires a current-boot
+`PASS_PSTORE_RECOVERED` receipt and `--execute`; any ambiguity preserves every
+remote artifact. This code is not device-qualified yet.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

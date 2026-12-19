@@ -1,0 +1,42 @@
+{
+  "schema": "aftervibe.completion_snapshot.v1",
+  "status": "PASS_READ_ONLY_COMPLETION_WINDOW_REFUTED",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "16665449-85ed-4b80-8e68-ca0beee94fa8",
+    "system_server_pid": 1527,
+    "uploader_tid": 3205
+  },
+  "inputs": {
+    "bpf_sha256": "87FE838CCABEC743F39BA3A70B4208F3950016835B09594F2F5370F04742742B",
+    "log_sha256": "0DF2D916834E1A6B857FC1D6B4ACE6AA72115ACABF86F915E7F2E741E9FDBDF4",
+    "aftershock_xhit_sha256": "A3C597C5E824CB28243FF709C351F66D5A5E62706E51EFE8D76E528840224E9B",
+    "aftershock_rootd_receipt_sha256": "6D837035442CD319C61419252FB191D34D7F9A3DCDE1CE5AE2C942B1D5723E7D"
+  },
+  "normal_request": {
+    "receiver": "PASS requests=1 rapid=false cancel=true deviceId=6",
+    "helper": "PASS_UINPUT_FF_SERVICE upload_request=0 effect_id=0 playback_start=true playback_stop=true erase_seen=false duplicate_end=false race=false",
+    "requests": 1,
+    "end_done": 1,
+    "complete_hits": 1,
+    "waits": 0,
+    "timeouts": 0,
+    "acks": 0,
+    "pending": 0
+  },
+  "completion_at": "0xffffffc022a8bc48",
+  "snapshots": [
+    ["0xffffff880ee4b430", "0xffffff880ee4b488", "0xffffff880ee4b640", "0xffffff880ee4b5a0"],
+    ["0xffffff8872898300", "0xffffff880ee4b488", "0x0000000000000000", "0x0000000000000000"],
+    ["0xffffff801334a400", "0xffffff880ee4b488", "0x0000000000000000", "0x0000000000000000"]
+  ],
+  "conclusion": "At binder_thread_read+0xf8 the stale request's completion region contains live Binder pointers, not done=0, lock=0, and a self-linked wait list. Calling complete() on this reuse is intrinsically unsafe. Direct stale UI_END is closed.",
+  "cleanup": {
+    "bpf_terminated": true,
+    "probes_absent": true,
+    "package_uninstalled": true,
+    "staged_helpers_absent": true,
+    "selinux": "Enforcing"
+  }
+}

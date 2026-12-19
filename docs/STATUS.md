@@ -114,6 +114,14 @@ zero-valued legitimate completion. No PASS is claimed. Direct stale
 `UI_END_FF_*` is now hard-retired in both the helper and orchestrator. The only
 live Aftervibe memory primitive remains the controlled stale-BEGIN disclosure.
 
+A subsequent read-only rooted snapshot measured the exact alleged safe window
+without executing a stale END. The completion region held canonical Binder
+pointers (`ffffff880ee4b430`, `ffffff880ee4b488`, `ffffff880ee4b640`,
+`ffffff880ee4b5a0`), then partially zeroed; it never had the required zero
+done/lock words plus self-linked wait list. The safe-completion hypothesis is
+refuted. Aftervibe is now a kernel disclosure candidate that needs an entirely
+separate write primitive before it can become a root chain.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

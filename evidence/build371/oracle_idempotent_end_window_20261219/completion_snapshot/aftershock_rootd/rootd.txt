@@ -1,0 +1,6 @@
+{
+  "start": "root_access_daemon ready: @quest64560-root-c193fc19\nrc=0",
+  "pid": "8958",
+  "context": "u:r:shell:s0\u0000",
+  "client_id": "uid=0(root) gid=0(root) groups=0(root) context=u:r:shell:s0"
+}

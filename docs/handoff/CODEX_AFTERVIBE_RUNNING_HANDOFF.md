@@ -237,6 +237,26 @@ Do not run another `UI_END_FF_*` against a stale request. Continue only with
 the proved BEGIN disclosure or read-only rooted completion-layout snapshots.
 Any write continuation must avoid `complete()` on reused stack bytes.
 
+The follow-up read-only completion snapshot closes the issue definitively.
+With one ordinary upload and no racer, exact uploader TID 3205 later entered
+`binder_thread_read+0xf8`. BPF copied the claimed completion region at
+`0xffffffc022a8bc48` without invoking it. The first four qwords were:
+
+```text
+ffffff880ee4b430 ffffff880ee4b488
+ffffff880ee4b640 ffffff880ee4b5a0
+```
+
+Later samples kept canonical pointers in the first two qwords and changed the
+last two to zero. A valid old completion would require zero done/lock words and
+a self-linked wait list. The static “completion remains intact” assumption was
+false. `PASS_COMPLETION_SNAPSHOT.json` is the authoritative closure: the
+reboots are explained by calling `complete()` on live Binder-frame pointers.
+
+Aftervibe therefore currently provides a proved kernel disclosure only. A root
+chain requires a separate write-capable surface; do not attempt to rescue END
+timing again.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

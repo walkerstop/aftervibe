@@ -1,0 +1,34 @@
+{
+  "schema": "aftervibe.idempotent_end_recovery.v1",
+  "status": "PARTIAL_RECOVERY_REQUIRES_ROOT",
+  "bugreport": {
+    "size": 5376579,
+    "sha256": "0AC03E2F8BD1CD35325C6FE8A43D208BEA8DDF6F8285EDC4B23E1E6FBB30DE26",
+    "pstore_entries_present": false
+  },
+  "post_state": {
+    "build": "53145330037100520",
+    "slot": "_a",
+    "boot_id": "f5b17103-3893-4c82-b94d-f5a2aabcaf10",
+    "system_server_pid": 1516,
+    "selinux": "Enforcing",
+    "su_present": false
+  },
+  "boot_reason": {
+    "ro.boot.bootreason": "reboot",
+    "sys.boot.reason": "reboot",
+    "sys.boot.reason.last": "reboot"
+  },
+  "retained": {
+    "sync_log_path": "/data/local/tmp/aftervibe_sync_live2.log",
+    "sync_log_size": 0,
+    "bpf_helper_path": "/data/local/tmp/aftervibe_sync_86366AF7",
+    "uinput_helper_path": "/data/local/tmp/aftervibe_endsync_EE6FBE81"
+  },
+  "host_only_fix": {
+    "status": "UNQUALIFIED_PENDING_PSTORE",
+    "bpf_helper_sha256": "127EC21C17119202E54FD3A247B42BE8F6F04C86DE61CFE3D9B1C629065C3C9C",
+    "change": "gate binder-read stop delay on pending_waiters"
+  },
+  "required_next": "re-root Oracle without reboot, then read /sys/fs/pstore before cleanup"
+}

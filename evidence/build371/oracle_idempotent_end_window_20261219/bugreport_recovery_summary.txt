@@ -1,0 +1,42 @@
+Oracle Aftervibe stale-END incident recovery, 2026-12-19
+
+Host bugreport archive:
+  size: 5376579
+  sha256: 0AC03E2F8BD1CD35325C6FE8A43D208BEA8DDF6F8285EDC4B23E1E6FBB30DE26
+
+Pre-incident boot:
+  1bf0149a-5654-4552-b772-b124471a580f
+
+Post-incident state:
+  build: 53145330037100520
+  slot: _a
+  boot: f5b17103-3893-4c82-b94d-f5a2aabcaf10
+  system_server: 1516
+  SELinux: Enforcing
+  shell uid: 2000
+  su: absent
+
+Bugreport boot properties:
+  [ro.boot.bootreason]: [reboot]
+  [sys.boot.reason]: [reboot]
+  [sys.boot.reason.last]: [reboot]
+  [persist.sys.boot.reason.history]: [reboot,1797675302 ...]
+
+Current-kernel pstore registration:
+  console [ramoops-1] enabled
+  Registered ramoops as persistent store backend
+  using 0x90000@0xbfa00000, ecc: 0
+
+Recovery limits:
+  The bugreport ZIP contains no pstore/ramoops/last_kmsg payload entry.
+  /sys/fs/pstore exists as system:log but shell SELinux denies enumeration.
+  /proc/last_kmsg and /sys/kernel/debug/ramoops are absent.
+  /data/local/tmp/aftervibe_sync_live2.log survived but has size 0.
+  The exact BPF and uinput helpers survived and were not executed or removed.
+
+Interpretation:
+  The recorded reason is a controlled reboot, not an explicit kernel_panic,
+  watchdog, or oops reason. This is consistent with the identified v4 BPF bug:
+  binder_thread_read+0x330 performed a 1000-iteration trace-printk wait for
+  every system_server Binder read, even when no stale-END waiter was pending.
+  Direct pstore recovery still requires root without another reboot.

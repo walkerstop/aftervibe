@@ -58,6 +58,15 @@ prior-boot pstore/ramoops and retained BPF counter recovery. No write, wrong-loc
 primitive, UID 0 or SELinux change may be inferred, and the staged helpers must
 not be replayed unchanged.
 
+Oracle returned on new boot `f5b17103...` without root. A privileged bugreport
+records `ro.boot.bootreason=reboot`, not a kernel-panic/watchdog/oops reason.
+It contains no pstore payload, the retained BPF log is zero bytes, and shell
+SELinux blocks direct pstore access. Source audit found a concrete host-tool
+cause consistent with a controlled reboot: the failed BPF stop program delayed
+every system_server Binder read even when no stale END was pending. The next
+version gates that delay on an explicit pending waiter. Direct pstore still
+must be read after re-rooting Oracle without another reboot.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

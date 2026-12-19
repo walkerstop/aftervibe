@@ -42,6 +42,8 @@ struct sync_value {
 	uint64_t complete_hits;
 	uint64_t release_acks;
 	uint64_t request_starts;
+	uint32_t pending_waiters;
+	uint32_t pad3;
 };
 
 static volatile sig_atomic_t stopping;
@@ -150,14 +152,16 @@ static int make_stop_program(int map_fd, int target_tgid)
 	struct bpf_insn program[] = {
 		CALL(BPF_FUNC_get_current_pid_tgid),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 19),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 21),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 12),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 14),
 		MOV64_REG(BPF_REG_7, BPF_REG_0),
+		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 72),
+		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 10),
 		ST_MEM(BPF_H, BPF_REG_10, -48, 0x73),
 		MOV64_IMM(BPF_REG_8, 1000),
 		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_7, 56),
@@ -186,22 +190,23 @@ static int make_wait_program(int map_fd)
 		CALL(BPF_FUNC_get_current_comm),
 		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_10, -32),
 		LD_IMM64(BPF_REG_2, racer_name),
-		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 27),
+		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 30),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 20),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 23),
 		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_0, 40),
-		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 18),
+		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 21),
 		MOV64_REG(BPF_REG_7, BPF_REG_0),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_7, BPF_REG_1, 24),
+		ST_MEM(BPF_W, BPF_REG_7, 72, 1),
 		ST_MEM(BPF_H, BPF_REG_10, -48, 0x77),
 		MOV64_IMM(BPF_REG_8, 1000),
 		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 0),
-		JMP_IMM(BPF_JNE, BPF_REG_1, 0, 9),
+		JMP_IMM(BPF_JNE, BPF_REG_1, 0, 10),
 		MOV64_REG(BPF_REG_1, BPF_REG_10),
 		ADD64_IMM(BPF_REG_1, -48),
 		MOV64_IMM(BPF_REG_2, 2),
@@ -210,9 +215,11 @@ static int make_wait_program(int map_fd)
 		JMP_IMM(BPF_JNE, BPF_REG_8, 0, -8),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_7, BPF_REG_1, 32),
-		JMP_A(2),
+		ST_MEM(BPF_W, BPF_REG_7, 72, 0),
+		JMP_A(3),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_7, BPF_REG_1, 56),
+		ST_MEM(BPF_W, BPF_REG_7, 72, 0),
 		MOV64_IMM(BPF_REG_0, 0),
 		EXIT(),
 	};
@@ -260,6 +267,7 @@ static int make_reset_program(int map_fd, int target_tgid)
 		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 5),
 		ST_MEM(BPF_W, BPF_REG_0, 40, 0),
 		ST_MEM(BPF_DW, BPF_REG_0, 56, 0),
+		ST_MEM(BPF_W, BPF_REG_0, 72, 0),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_0, BPF_REG_1, 64),
 		MOV64_IMM(BPF_REG_0, 0),
@@ -423,14 +431,15 @@ int main(int argc, char **argv)
 		if (map_read(map_fd, &value) == 0) {
 			printf("SYNC_STATE flag=%u lock=0x%016llx starts=%llu waits=%llu "
 				"timeouts=%llu end_done=%u complete_hits=%llu acks=%llu "
-				"requests=%llu\n", value.flag,
+				"requests=%llu pending=%u\n", value.flag,
 				(unsigned long long)value.lock_ptr,
 				(unsigned long long)value.start_hits,
 				(unsigned long long)value.waits,
 				(unsigned long long)value.timeouts, value.end_done,
 				(unsigned long long)value.complete_hits,
 				(unsigned long long)value.release_acks,
-				(unsigned long long)value.request_starts);
+				(unsigned long long)value.request_starts,
+				value.pending_waiters);
 			fflush(stdout);
 		}
 		sleep(1);

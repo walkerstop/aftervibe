@@ -111,6 +111,18 @@ ack was missed, or the assumed completion lifetime was wrong. The current
 helpers are non-replayable until timeout behavior is fail-contained. This
 incident is not evidence of a successful 32-bit write or wrong-lock primitive.
 
+The post-reboot bugreport narrows the incident: boot reason is `reboot`, not an
+explicit panic/oops/watchdog value, and no persistent crash payload was bundled.
+The failed v4 synchronizer also had a deterministic global-delay bug: the stop
+probe executed its 1,000 trace-printk wait on every system_server Binder read,
+even when `waits == acks` and no stale-END handler was pending. That can stall
+the service independently of target-value corruption. The host-only v5 fix
+adds a `pending_waiters` bit; stop returns immediately unless a waiter set it.
+The rebuilt host-only helper SHA is
+`127EC21C17119202E54FD3A247B42BE8F6F04C86DE61CFE3D9B1C629065C3C9C`.
+This fix remains unqualified pending direct pstore recovery after no-reboot
+re-rooting.
+
 ## Portability note
 
 This geometry is build-371/Quest-3 specific. Quest 2 has the same source race,

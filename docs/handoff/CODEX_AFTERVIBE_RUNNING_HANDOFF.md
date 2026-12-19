@@ -148,6 +148,21 @@ pstore/ramoops/last-kmsg recovery and `/data/local/tmp/aftervibe_sync_live2.log`
 collection. The synchronizer must be redesigned so a timeout cannot let a
 stale END continue into `complete()`.
 
+Oracle returned on boot `f5b17103...`, system_server PID 1516, Enforcing, with
+`su` absent. Read-only bugreport SHA `0AC03E2F...` reports boot reason `reboot`
+and includes no pstore file. Shell cannot enumerate the live pstore mount;
+direct recovery therefore still needs a no-reboot re-root. The retained sync
+log exists but is zero bytes.
+
+The v4 source defect is concrete: its stop program ran a 1,000-iteration
+trace-printk wait for every system_server Binder-read window, regardless of
+whether a stale-END waiter existed. That can explain a controlled watchdog or
+service-health reboot without a kernel panic. The host-only v5 change adds an
+explicit `pending_waiters` gate so ordinary Binder reads clear the flag and
+return immediately. The rebuilt host-only helper is SHA
+`127EC21C17119202E54FD3A247B42BE8F6F04C86DE61CFE3D9B1C629065C3C9C`.
+It is unqualified and cannot run until pstore is recovered.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

@@ -1,7 +1,7 @@
 # Build-371 stale-END Binder-read write-window audit
 
-Date: 2026-12-19 (-07:00)  
-Owner: Codex_Next  
+Date: 2026-12-19 (-07:00)
+Owner: Codex_Next
 Status: **credible controlled-write candidate; not executed or authorized on stock**
 
 ## Result

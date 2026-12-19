@@ -23,6 +23,15 @@ public root exploit is known. Root exploitability is unproved.
 - Exact deployed build-371 bytes/BTF are banked. The upload request is 64 bytes
   at `uinput_dev_upload_effect` entry SP minus `0x58`; stale END writes its
   32-bit retval at request `+0x8` and calls `complete()` at request `+0x10`.
+- Normal privileged reuse is measured, not inferred. In a 16-upload sequence,
+  the first upload used one system_server Binder TID and the next 15 all used
+  exact TID 5621 and exact request address `0xffffffc03921bc38`. A second
+  bounded sequence confirmed each selected Binder TID reuses a fixed request
+  address.
+- After return, the same TID enters `binder_thread_write`: the stale request is
+  exactly at that function's local frame `+0x58`; the stale evdev effect object
+  is at `+0x108`, overlapping saved x27..x22. This gives a concrete potential
+  stale-BEGIN disclosure target, though the race has not yet been executed.
 
 ## Active question
 
@@ -32,8 +41,8 @@ write? A crash is insufficient.
 
 ## Remaining root work
 
-1. measure the exact InputManager submitting TID and returned-stack reuse on a
-   rooted reference;
-2. obtain controlled disclosure or write rather than a crash;
+1. prove a bounded stale-BEGIN result can disclose the deterministic saved
+   register window without faulting the device;
+2. obtain a targeted write rather than only disclosure or a crash;
 3. convert the primitive to UID 0 and Permissive; and
 4. integrate the current Mikeybox Aftermath finish and turnkey packaging.

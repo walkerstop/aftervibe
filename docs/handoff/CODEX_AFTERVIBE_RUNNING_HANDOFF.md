@@ -65,11 +65,28 @@ the independently reconstructed symbolized ELF.
 
 ## Next exact action
 
-Use rooted read-only tracing to observe request publication, completion, slot
-release, return, and the submitting system_server task's next kernel entry.
-Record exact TID, request address, entry SP and post-return reuse. Do not begin
-with duplicate END or a crash loop; the first useful result is a deterministic
-same-task stack-reuse schedule.
+The read-only trace milestone passed. In the 16-request run, request 1 used TID
+2416 and address `0xffffffc02081bc38`; requests 2 through 16 all used TID 5621
+and exact address `0xffffffc03921bc38`. In the shorter overlap run the Binder
+pool initially selected TIDs 1709, 1996 and 2002, then reused TID 2002 and its
+exact address. This means the production path may need priming, but selected
+threads have deterministic geometry.
+
+For TID 1709 the request was `0xffffffc01f4a3c38`. Immediately after submit
+return, `binder_thread_write` entered with SP `0xffffffc01f4a3d30`, making its
+local SP `0xffffffc01f4a3be0`. Therefore:
+
+- stale request = binder-write local `+0x58`;
+- stale evdev `ff_effect` = request `+0xb0` = local `+0x108`;
+- build-371 `binder_thread_write` saves x27..x22 across the 48-byte interval
+  beginning at local `+0x108`.
+
+A stale BEGIN that passes validation before the submitter returns and performs
+its effect dereference after the Binder frame is established can therefore
+return six deterministic callee-saved registers. This is a concrete disclosure
+shape, not yet a proved race primitive. The next action is a bounded rooted
+stale-BEGIN qualifier with immediate stop on any malformed result; do not start
+with stale END/`complete()`, whose overlapped completion is expected to fault.
 
 ## Product contract
 

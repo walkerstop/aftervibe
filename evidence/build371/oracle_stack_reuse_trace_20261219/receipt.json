@@ -1,0 +1,60 @@
+{
+  "schema": "aftervibe.stack_reuse_trace.v1",
+  "status": "PASS_PRIVILEGED_STACK_REUSE_AND_BINDER_OVERLAP",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "1bf0149a-5654-4552-b772-b124471a580f",
+    "selinux": "Enforcing",
+    "system_server_pid": 1555
+  },
+  "inputs": {
+    "helper_sha256": "D6D21CACCE776EC892BF77EF138FACB4CF0C90F855F0023DA81A32B53B72C5D3",
+    "apk_sha256": "1AFE2B1FCA29CBBE01B1E06EA218AC85D3790A89E3D0A7D86D4C7271BCBBAD3",
+    "helper_mode": "--service-trace",
+    "duplicate_begin": false,
+    "duplicate_end": false,
+    "race_performed": false
+  },
+  "normal_reuse": {
+    "uploads": 16,
+    "first_tid": 2416,
+    "first_request": "0xffffffc02081bc38",
+    "stable_tid": 5621,
+    "stable_uploads": 15,
+    "stable_request": "0xffffffc03921bc38",
+    "stable_across_cpus": [3, 4, 5],
+    "trace_sha256": "446AFA5DAE920C3733E98CA741420C64BF36351D123E272879274B6CE793765C",
+    "summary_sha256": "609566BA03AD8AAAC8FD083A7BC496E544612FA7A5A96224A57A4DFBC8A140B1"
+  },
+  "binder_overlap": {
+    "uploads": 4,
+    "tids": [1709, 1996, 2002, 2002],
+    "per_tid_request_reuse": true,
+    "request_from_binder_thread_write_entry_sp": -248,
+    "binder_thread_write_frame_size": 336,
+    "request_from_binder_thread_write_local_sp": 88,
+    "stale_effect_from_request": 176,
+    "stale_effect_from_binder_thread_write_local_sp": 264,
+    "overlapped_saved_registers": ["x27", "x26", "x25", "x24", "x23", "x22"],
+    "trace_sha256": "B548337EC47ED76FA434A7AF74861224460F4EFB3A1D893E60FFCB4AD2EF33F4",
+    "summary_sha256": "16210DE2464B3AA982D4552F11010E5372E7838632C3B8C27B3EBC83CBC55F68"
+  },
+  "interpretation": {
+    "stale_begin_disclosure_shape": "effect pointer loaded while live, dereferenced after binder_thread_write establishes saved x27..x22 window",
+    "stale_end_authorized": false,
+    "uid0_proved": false,
+    "selinux_permissive_proved": false,
+    "productized": false
+  },
+  "cleanup": {
+    "trace_instances_absent": true,
+    "aftervibe_kprobes_absent": true,
+    "app_absent": true,
+    "helpers_absent": true,
+    "virtual_input_absent": true,
+    "system_server_unchanged": true,
+    "boot_unchanged": true,
+    "selinux_unchanged": true
+  }
+}

@@ -8,7 +8,7 @@ import android.os.Vibrator;
 import android.util.Log;
 import android.view.InputDevice;
 
-/** Makes one normal vibration request against the exact qualifier input device. */
+/** Makes bounded normal vibration requests against the exact qualifier input device. */
 public final class MainActivity extends Activity {
     private static final String TAG = "AVQUAL";
     private static final String TARGET = "Codex uinput FF normal qualifier";
@@ -40,11 +40,17 @@ public final class MainActivity extends Activity {
             if (vibrator == null || !vibrator.hasVibrator()) {
                 throw new IllegalStateException("target has no vibrator id=" + device.getId());
             }
-            Log.i(TAG, "READY deviceId=" + device.getId() + " name=" + device.getName());
-            vibrator.vibrate(VibrationEffect.createOneShot(200, 96));
-            Thread.sleep(400);
-            vibrator.cancel();
-            Log.i(TAG, "PASS oneShot=true cancel=true deviceId=" + device.getId());
+            int count = Math.max(1, Math.min(64, getIntent().getIntExtra("count", 1)));
+            Log.i(TAG, "READY deviceId=" + device.getId() + " name=" + device.getName()
+                    + " count=" + count);
+            for (int index = 0; index < count; index++) {
+                int amplitude = 32 + (index % 160);
+                vibrator.vibrate(VibrationEffect.createOneShot(120 + index, amplitude));
+                Thread.sleep(180);
+                vibrator.cancel();
+                Thread.sleep(70);
+            }
+            Log.i(TAG, "PASS requests=" + count + " cancel=true deviceId=" + device.getId());
         } catch (Throwable error) {
             Log.e(TAG, "FAIL", error);
         } finally {

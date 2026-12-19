@@ -1,0 +1,59 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 48/48   #P:6
+#
+#                                _-----=> irqs-off
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| /     delay
+#           TASK-PID     CPU#  ||||   TIMESTAMP  FUNCTION
+#              | |         |   ||||      |         |
+   binder:1555_F-2416    [005] d..1 198398.180159: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc02081bc38 sp=0xffffffc02081bc30
+   binder:1555_F-2416    [005] d..2 198398.180366: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff886b4f5400 sp=0xffffffc02081bbb0
+   binder:1555_F-2416    [005] d..1 198398.180370: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc02081bc30
+  binder:1555_1B-5621    [003] d..1 198398.432042: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198398.432106: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198398.432109: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..1 198398.683216: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198398.683264: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198398.683267: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..1 198398.934585: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198398.934641: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198398.934644: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..1 198399.185867: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198399.185926: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198399.185929: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [005] d..1 198399.437163: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [005] d..2 198399.437212: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [005] d..1 198399.437214: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..1 198399.688401: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..2 198399.688450: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [004] d..1 198399.688453: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..1 198399.939504: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198399.939552: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198399.939555: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..1 198400.190742: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198400.190797: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198400.190800: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [005] d..1 198400.441977: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [005] d..2 198400.442043: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [005] d..1 198400.442046: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..1 198400.693326: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [003] d..2 198400.693384: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [003] d..1 198400.693388: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..1 198400.944606: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..2 198400.944663: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [004] d..1 198400.944666: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..1 198401.195826: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..2 198401.195874: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [004] d..1 198401.195877: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..1 198401.447094: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..2 198401.447148: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [004] d..1 198401.447151: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..1 198401.698310: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..2 198401.698355: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [004] d..1 198401.698358: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..1 198401.949473: av_req: (uinput_dev_upload_effect+0x60/0x90) udev=0xffffff87dc698000 req=0xffffffc03921bc38 sp=0xffffffc03921bc30
+  binder:1555_1B-5621    [004] d..2 198401.949523: av_release: (uinput_request_submit+0x1b8/0x290) slot=0xffffff87dc698000 req=0xffffff8842ac4000 task=0xffffff8042666900 sp=0xffffffc03921bbb0
+  binder:1555_1B-5621    [004] d..1 198401.949527: av_submit_return: (uinput_dev_upload_effect+0x64/0x90) retval=0 sp=0xffffffc03921bc30

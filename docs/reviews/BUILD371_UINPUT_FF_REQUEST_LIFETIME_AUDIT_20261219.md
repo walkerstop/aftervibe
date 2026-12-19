@@ -139,11 +139,36 @@ upload, what that task does immediately after return, and whether the returned
 `entry_sp - 0x58` region can be reused in a controlled frame before a delayed
 BEGIN/END dereference. That must be measured before any duplicate END run.
 
+## Rooted normal-path reuse measurement
+
+That temporal question is now substantially answered without exercising the
+race. Exact tracefs probes observed 16 legitimate uploads, each answered by one
+BEGIN and one END. The first upload used system_server Binder TID 2416 and
+request `0xffffffc02081bc38`; the next 15 all used TID 5621 and exact request
+`0xffffffc03921bc38`, even while moving across CPUs 3, 4 and 5. Every release
+probe saw the same request that the upload probe published. A second four-run
+sequence selected three Binder workers, then reused the third worker and exact
+address. Pool selection is not fixed, but per-worker geometry is.
+
+The next Binder write on the same task has an especially useful exact overlap.
+`binder_thread_write()` allocates `0x150` bytes. Its entry SP is exactly
+`request + 0xf8`, putting the stale request at local `sp+0x58`. The evdev
+caller's 48-byte `ff_effect`, whose stale address is retained in the request,
+is `request+0xb0`, or Binder-write local `sp+0x108`. The deployed prologue saves
+x27 through x22 across precisely that 48-byte interval. A delayed BEGIN can in
+principle disclose those six saved registers after it has validated and loaded
+the stale effect pointer but before it dereferences it.
+
+This does **not** authorize stale END. The overlapped `completion` begins at
+Binder-write local `sp+0x68`, whose bytes are ordinary Binder frame pointers,
+not a valid completion object; calling `complete()` there explains the public
+bad-spinlock crashes and is not yet a controlled write.
+
 ## Next work
 
-1. On a recoverable rooted reference only, instrument request publication,
-   completion, slot release and the submitting task's next syscall to measure
-   the stale interval and stack reuse before attempting any fault-capable race.
+1. On a recoverable rooted reference only, attempt a bounded stale-BEGIN
+   qualifier targeting the proved Binder saved-register window; stop on the
+   first malformed result and never issue stale END.
 2. Demand a controlled read or write—not a reboot—before handing the result to
    Aftermath.  Keep Quest 2 and Quest 3 profiles separate until their compiled
    frames are proved congruent.

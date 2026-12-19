@@ -1,0 +1,6 @@
+READY_UINPUT_FF_TRACE name=Codex_uinput_FF_normal_qualifier sysname=input82 target_uploads=4
+TRACE_UINPUT_FF_UPLOAD ordinal=1 request=0 effect=0
+TRACE_UINPUT_FF_UPLOAD ordinal=2 request=0 effect=0
+TRACE_UINPUT_FF_UPLOAD ordinal=3 request=0 effect=0
+TRACE_UINPUT_FF_UPLOAD ordinal=4 request=0 effect=0
+PASS_UINPUT_FF_TRACE uploads=4 erases=0 playback_starts=4 playback_stops=4 duplicate_end=false race=false

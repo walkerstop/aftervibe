@@ -1,0 +1,84 @@
+{
+  "status": "PASS_PARSED_AFTERVIBE_STACK_TRACE",
+  "request_events": 4,
+  "release_events": 4,
+  "submit_return_events": 4,
+  "by_tid": {
+    "1709": {
+      "count": 1,
+      "requests": [
+        "0xffffffc01f4a3c38"
+      ]
+    },
+    "1996": {
+      "count": 1,
+      "requests": [
+        "0xffffffc022b2bc38"
+      ]
+    },
+    "2002": {
+      "count": 2,
+      "requests": [
+        "0xffffffc024853c38"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "tid": 1709,
+      "task": "binder:1555_4",
+      "timestamp": 198667.348638,
+      "request": "0xffffffc01f4a3c38",
+      "uinput_sp": "0xffffffc01f4a3c30",
+      "next_binder_write_timestamp": 198667.349094,
+      "next_binder_write_entry_sp": "0xffffffc01f4a3d30",
+      "next_binder_write_local_sp": "0xffffffc01f4a3be0",
+      "request_from_entry_sp": -248,
+      "request_from_local_sp": 88,
+      "stale_effect_pointer": "0xffffffc01f4a3ce8",
+      "effect_from_local_sp": 264
+    },
+    {
+      "tid": 1996,
+      "task": "binder:1555_6",
+      "timestamp": 198667.600261,
+      "request": "0xffffffc022b2bc38",
+      "uinput_sp": "0xffffffc022b2bc30",
+      "next_binder_write_timestamp": 198667.600384,
+      "next_binder_write_entry_sp": "0xffffffc022b2bd30",
+      "next_binder_write_local_sp": "0xffffffc022b2bbe0",
+      "request_from_entry_sp": -248,
+      "request_from_local_sp": 88,
+      "stale_effect_pointer": "0xffffffc022b2bce8",
+      "effect_from_local_sp": 264
+    },
+    {
+      "tid": 2002,
+      "task": "binder:1555_7",
+      "timestamp": 198667.851536,
+      "request": "0xffffffc024853c38",
+      "uinput_sp": "0xffffffc024853c30",
+      "next_binder_write_timestamp": 198667.851633,
+      "next_binder_write_entry_sp": "0xffffffc024853d30",
+      "next_binder_write_local_sp": "0xffffffc024853be0",
+      "request_from_entry_sp": -248,
+      "request_from_local_sp": 88,
+      "stale_effect_pointer": "0xffffffc024853ce8",
+      "effect_from_local_sp": 264
+    },
+    {
+      "tid": 2002,
+      "task": "binder:1555_7",
+      "timestamp": 198668.102787,
+      "request": "0xffffffc024853c38",
+      "uinput_sp": "0xffffffc024853c30",
+      "next_binder_write_timestamp": 198668.102934,
+      "next_binder_write_entry_sp": "0xffffffc024853d30",
+      "next_binder_write_local_sp": "0xffffffc024853be0",
+      "request_from_entry_sp": -248,
+      "request_from_local_sp": 88,
+      "stale_effect_pointer": "0xffffffc024853ce8",
+      "effect_from_local_sp": 264
+    }
+  ]
+}

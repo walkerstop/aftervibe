@@ -1,0 +1,134 @@
+{
+  "status": "PASS_PARSED_AFTERVIBE_STACK_TRACE",
+  "request_events": 16,
+  "release_events": 16,
+  "submit_return_events": 16,
+  "by_tid": {
+    "2416": {
+      "count": 1,
+      "requests": [
+        "0xffffffc02081bc38"
+      ]
+    },
+    "5621": {
+      "count": 15,
+      "requests": [
+        "0xffffffc03921bc38"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "tid": 2416,
+      "task": "binder:1555_F",
+      "timestamp": 198398.180159,
+      "request": "0xffffffc02081bc38",
+      "uinput_sp": "0xffffffc02081bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198398.432042,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198398.683216,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198398.934585,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198399.185867,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198399.437163,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198399.688401,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198399.939504,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198400.190742,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198400.441977,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198400.693326,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198400.944606,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198401.195826,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198401.447094,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198401.69831,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    },
+    {
+      "tid": 5621,
+      "task": "binder:1555_1B",
+      "timestamp": 198401.949473,
+      "request": "0xffffffc03921bc38",
+      "uinput_sp": "0xffffffc03921bc30"
+    }
+  ]
+}

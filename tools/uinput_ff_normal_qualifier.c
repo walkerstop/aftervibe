@@ -6,6 +6,7 @@
 #include <pthread.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <time.h>
@@ -86,6 +87,61 @@ static int complete_upload_once(int fd, unsigned int id, int *effect_id)
 
 static int complete_erase_once(int fd, unsigned int id, int expected_effect);
 
+static int run_service_trace(int fd, const char *sysname, int target_uploads)
+{
+	struct pollfd pollfd = { .fd = fd, .events = POLLIN };
+	struct input_event event;
+	int uploads = 0, erases = 0, starts = 0, stops = 0;
+	int idle_polls = 0;
+
+	printf("READY_UINPUT_FF_TRACE name=Codex_uinput_FF_normal_qualifier "
+		"sysname=%s target_uploads=%d\n", sysname, target_uploads);
+	fflush(stdout);
+	while (idle_polls < (uploads ? 50 : 300)) {
+		int ready = poll(&pollfd, 1, 100);
+
+		if (ready < 0)
+			return -errno;
+		if (ready == 0) {
+			idle_polls++;
+			if (uploads >= target_uploads && idle_polls >= 10)
+				break;
+			continue;
+		}
+		idle_polls = 0;
+		if (read(fd, &event, sizeof(event)) != sizeof(event))
+			return -errno;
+		if (event.type == EV_UINPUT && event.code == UI_FF_UPLOAD) {
+			int effect_id = -1;
+			int error = complete_upload_once(fd, event.value, &effect_id);
+
+			if (error)
+				return error;
+			uploads++;
+			printf("TRACE_UINPUT_FF_UPLOAD ordinal=%d request=%d effect=%d\n",
+				uploads, event.value, effect_id);
+			fflush(stdout);
+		} else if (event.type == EV_UINPUT && event.code == UI_FF_ERASE) {
+			int error = complete_erase_once(fd, event.value, -1);
+
+			if (error)
+				return error;
+			erases++;
+		} else if (event.type == EV_FF) {
+			if (event.value)
+				starts++;
+			else
+				stops++;
+		}
+	}
+	if (uploads != target_uploads)
+		return -ENOMSG;
+	printf("PASS_UINPUT_FF_TRACE uploads=%d erases=%d playback_starts=%d "
+		"playback_stops=%d duplicate_end=false race=false\n",
+		uploads, erases, starts, stops);
+	return 0;
+}
+
 static int run_service_trigger(int fd, const char *sysname)
 {
 	struct pollfd pollfd = { .fd = fd, .events = POLLIN };
@@ -145,7 +201,7 @@ static int complete_erase_once(int fd, unsigned int id, int expected_effect)
 	erase.request_id = id;
 	if (ioctl(fd, UI_BEGIN_FF_ERASE, &erase) < 0)
 		return -errno;
-	if ((int)erase.effect_id != expected_effect)
+	if (expected_effect >= 0 && (int)erase.effect_id != expected_effect)
 		return -EPROTO;
 	erase.retval = 0;
 	return ioctl(fd, UI_END_FF_ERASE, &erase) < 0 ? -errno : 0;
@@ -193,6 +249,19 @@ int main(int argc, char **argv)
 	bool created = false;
 	int ufd = -1, efd = -1, error, result = 1;
 	bool service_trigger = argc == 2 && strcmp(argv[1], "--service-trigger") == 0;
+	bool service_trace = argc == 3 && strcmp(argv[1], "--service-trace") == 0;
+	int trace_uploads = 0;
+
+	if (service_trace) {
+		char *end = NULL;
+		long parsed = strtol(argv[2], &end, 10);
+
+		if (!end || *end || parsed < 1 || parsed > 64) {
+			fprintf(stderr, "INVALID_TRACE_UPLOAD_COUNT value=%s\n", argv[2]);
+			return 2;
+		}
+		trace_uploads = (int)parsed;
+	}
 
 	ufd = open("/dev/uinput", O_RDWR | O_NONBLOCK | O_CLOEXEC);
 	if (ufd < 0) {
@@ -224,6 +293,14 @@ int main(int argc, char **argv)
 		error = run_service_trigger(ufd, sysname);
 		if (error)
 			fprintf(stderr, "SERVICE_TRIGGER_FAILED result=%d\n", error);
+		else
+			result = 0;
+		goto cleanup;
+	}
+	if (service_trace) {
+		error = run_service_trace(ufd, sysname, trace_uploads);
+		if (error)
+			fprintf(stderr, "SERVICE_TRACE_FAILED result=%d\n", error);
 		else
 			result = 0;
 		goto cleanup;

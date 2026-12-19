@@ -43,10 +43,18 @@ root exploit.
 Can the proved disclosure be converted into a targeted write without invoking
 `complete()` on the invalid Binder-frame overlap? A crash is insufficient.
 
+Static audit found one credible route: in early `binder_thread_read`, stale
+upload `retval` overlaps the low 32 bits of the local
+`binder_proc.inner_lock` pointer while the old completion is still valid. The
+safe interval is `binder_thread_read+0xf8..+0x330`. This could first prove an
+idempotent write and later substitute `outer_lock`, creating a wrong-lock
+critical section. It has not been executed and is not stock-authorized.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack
    anchors;
-2. obtain a targeted write rather than only disclosure or a crash;
-3. convert the primitive to UID 0 and Permissive; and
-4. integrate the current Mikeybox Aftermath finish and turnkey packaging.
+2. prove one idempotent stale END inside the exact Binder-read safe window;
+3. turn the resulting wrong-lock primitive into controlled Binder corruption;
+4. convert the primitive to UID 0 and Permissive; and
+5. integrate the current Mikeybox Aftermath finish and turnkey packaging.

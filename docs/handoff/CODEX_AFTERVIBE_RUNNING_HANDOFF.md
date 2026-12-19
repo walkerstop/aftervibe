@@ -106,6 +106,23 @@ the disclosure into stable KASLR/task/stack anchors. Then design a write that
 does not call `complete()` on Binder-frame bytes. Direct stale END remains
 forbidden because its completion overlap is expected to fault.
 
+## First write candidate
+
+`docs/reviews/BUILD371_STALE_END_BINDER_READ_WRITE_WINDOW_20261219.md`
+records the exact exception to that general stale-END prohibition. Upload
+request base is Binder-read local `+0xd8`; its controlled retval is `+0xe0`,
+where `binder_thread_read+0xf8` stores `binder_proc.inner_lock`. The old
+completion at `+0xe8` remains intact until the first destructive store at
+`binder_thread_read+0x330`.
+
+Thus `+0xf8..+0x330` is a real safe-END candidate window. A first rooted proof
+must write the original pointer low word, making it idempotent, and verify the
+END returns and Binder locks the original address. The later useful candidate
+is low-word substitution to `binder_proc.outer_lock` (`proc+0x244`), which
+would create a wrong-lock Binder critical section. This is not yet arbitrary
+write or root, and statistical stale END outside that interval remains too
+dangerous for stock.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

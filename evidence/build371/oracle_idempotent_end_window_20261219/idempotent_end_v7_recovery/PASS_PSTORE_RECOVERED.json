@@ -1,0 +1,19 @@
+{
+  "schema": "aftervibe.pstore_recovery.v1",
+  "status": "PASS_PSTORE_RECOVERED",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "6b1bfbb0-a419-4353-b566-5c077e0345e0",
+    "system_server_pid": 1525,
+    "boot_reason": "reboot"
+  },
+  "pstore": {
+    "archive": "pstore_after_reboot.tar",
+    "sha256": "9786D7F2AA4AA11CEF120E92386D3642805FA01FD0511CA10C4FBE589BCD536D",
+    "empty": true
+  },
+  "bugreport_sha256": "BFB23BF8754AB94DEE427A6347B661296289F7AABABC59CF233B774D279E19CC",
+  "rootd_receipt": "aftershock_rootd/receipt.json",
+  "rootd_status": "PASS_ROOTD_ONLY_NO_PACKAGE_INSTALLED"
+}

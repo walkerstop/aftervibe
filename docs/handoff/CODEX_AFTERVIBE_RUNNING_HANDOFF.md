@@ -123,6 +123,15 @@ would create a wrong-lock Binder critical section. This is not yet arbitrary
 write or root, and statistical stale END outside that interval remains too
 dangerous for stock.
 
+The raw-BPF synchronizer needed for that rooted proof is now qualified. Exact
+helper SHA `F70C1EFC...` loaded three kprobe programs, filtered start/stop to
+system_server TGID 1555, and recorded live
+`binder_proc.inner_lock = 0xffffff87ded7ea40`. It observed 617 safe-window
+entries in about three seconds, then detached every perf/BPF fd and removed all
+three probes. No uinput request or target write ran. The current 1,000-iteration
+wait program is a functional verifier/attach proof; its delay must still be
+calibrated before the idempotent stale-END test.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

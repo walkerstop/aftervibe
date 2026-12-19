@@ -1,0 +1,37 @@
+{
+  "schema": "aftervibe.bpf_sync_qualifier.v1",
+  "status": "PASS_AFTERVIBE_BPF_WINDOW_SYNCHRONIZER",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "1bf0149a-5654-4552-b772-b124471a580f",
+    "selinux": "Enforcing",
+    "system_server_tgid": 1555
+  },
+  "helper": {
+    "sha256": "F70C1EFCDF95CC1E1DB80B9B60368437B74865A579E190249C5A599A12C992DD",
+    "programs_loaded": 3,
+    "wait_iterations": 1000
+  },
+  "probes": {
+    "safe_window_start": "binder_thread_read+0xf8",
+    "safe_window_stop": "binder_thread_read+0x330",
+    "stale_end_wait": "uinput_ioctl_handler+0x22c"
+  },
+  "result": {
+    "system_server_inner_lock": "0xffffff87ded7ea40",
+    "safe_window_starts": 617,
+    "wait_entries": 0,
+    "wait_timeouts": 0,
+    "uinput_request_created": false,
+    "kernel_target_write": false
+  },
+  "cleanup": {
+    "perf_fds_closed": true,
+    "bpf_fds_closed": true,
+    "kprobes_absent": true,
+    "helper_absent": true,
+    "boot_unchanged": true,
+    "selinux_unchanged": true
+  }
+}

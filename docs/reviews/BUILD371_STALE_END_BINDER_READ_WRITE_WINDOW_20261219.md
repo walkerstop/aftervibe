@@ -83,6 +83,19 @@ Only after that should `outer_lock` substitution be considered. No stock
 device, SELinux byte, credential, function pointer or persistent kernel object
 is a valid first target.
 
+## Rooted synchronizer qualification
+
+The required timing mechanism now exists as a raw-BPF rooted-reference helper.
+It attaches to the exact three sites above, shares one array value, and filters
+the Binder window to the live system_server TGID. A no-uinput qualification
+recorded 617 start events in roughly three seconds and the exact current
+`inner_lock` pointer `0xffffff87ded7ea40`; the duplicate-END wait program was
+never entered. SIGTERM closed every perf/BPF fd and removed the probes.
+
+This proves load, filtering, map coherence and cleanup. It does not yet prove
+that the wait delay is long enough or that a stale END can be admitted safely.
+Those remain the next bounded rooted-reference experiment.
+
 ## Portability note
 
 This geometry is build-371/Quest-3 specific. Quest 2 has the same source race,

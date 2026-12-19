@@ -1,0 +1,5 @@
+READY_AFTERVIBE_BPF_SYNC tgid=1555 events=3 wait_iterations=1000
+SYNC_STATE flag=0 lock=0x0000000000000000 starts=0 waits=0 timeouts=0
+SYNC_STATE flag=0 lock=0xffffff87ded7ea40 starts=194 waits=0 timeouts=0
+SYNC_STATE flag=0 lock=0xffffff87ded7ea40 starts=405 waits=0 timeouts=0
+SYNC_STATE flag=0 lock=0xffffff87ded7ea40 starts=617 waits=0 timeouts=0

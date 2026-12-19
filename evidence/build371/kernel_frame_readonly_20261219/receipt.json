@@ -1,0 +1,114 @@
+{
+  "schema": "aftervibe.kernel_frame_bundle.v1",
+  "status": "PASS_EXACT_BUILD371_UINPUT_FRAME_BUNDLE",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "1bf0149a-5654-4552-b772-b124471a580f",
+    "selinux": "Enforcing",
+    "active_slot": "_a"
+  },
+  "source_artifacts": {
+    "boot_a": {
+      "size": 100663296,
+      "sha256": "8A3FBE0E1E7A0C56CF0CE3C5E803CC469162C3D160D03695EC7EA3A6099029EB"
+    },
+    "kernel_image": {
+      "offset_in_boot": 4096,
+      "size": 42969600,
+      "sha256": "7F4FF10136DC632A5F5EF2AFD5183D9C8CD6B0FA15AF5B8D0CCCB5C5ADA17636"
+    },
+    "vmlinux_elf": {
+      "size": 51132805,
+      "sha256": "1AF8BCC352F65FF2D16B7C6C539DF6509A2F6A69DC404C4DABA7332F901918F2"
+    },
+    "btf": {
+      "size": 4824414,
+      "sha256": "20EFF60411880E385F90FD2C7BC14555A1E7A36552D119B68EE530CD9FEF4B9E"
+    },
+    "symbols": {
+      "size": 7853023,
+      "sha256": "7E18EC4BD403482880A02F65672A9F70FCB08306219125DC0F193A8D4C946C62"
+    },
+    "config": {
+      "size": 199069,
+      "sha256": "0631B8DA947A98C1D5D544B42801C2D3B8CF33D060C7A9EE3DAE949B2E0A3563"
+    }
+  },
+  "exact_layouts": {
+    "uinput_request_size": 64,
+    "id_offset": 0,
+    "code_offset": 4,
+    "retval_offset": 8,
+    "completion_offset": 16,
+    "upload_effect_offset": 48,
+    "upload_old_offset": 56,
+    "uinput_dev_upload_effect_frame_size": 96,
+    "request_from_function_entry_sp": -88,
+    "request_from_evdev_ioctl_handler_sp": -168
+  },
+  "functions": [
+    {
+      "name": "input_ff_upload",
+      "address": "0xffffffc008c96e54",
+      "size": 716,
+      "bytes_sha256": "5A8BB2625C566C303AA845E13DE1B0DFE8A9FFB1BF013503E6A1AB3B0C45F593",
+      "disassembly_sha256": "77CE4BC5792080D90CC2F7EB7B5140B65F5B7F90184B6E12CE06F6A9F1913776"
+    },
+    {
+      "name": "evdev_ioctl_handler",
+      "address": "0xffffffc008c9a03c",
+      "size": 6636,
+      "bytes_sha256": "A94C7C68FC768E81AB7A369A4212AFACB6A3AB97758F8D44D8A2FE064735640F",
+      "disassembly_sha256": "7F0F8D10208F8CBB1917FF7E8E92E0F5B893DF30CD8A9D5904ACAE1912BB3333"
+    },
+    {
+      "name": "uinput_ioctl_handler",
+      "address": "0xffffffc008ca8bb0",
+      "size": 4056,
+      "bytes_sha256": "05F490B1AF7F1D0841965A7260FA145D55A9E9BC174EF5C5CFC46E7BA186EBCB",
+      "disassembly_sha256": "647FEFD15AF164A1A3B4AB4B5C3EA693E40B40183C44863B5DA0E01EA41477C3"
+    },
+    {
+      "name": "uinput_dev_upload_effect",
+      "address": "0xffffffc008ca9b88",
+      "size": 144,
+      "bytes_sha256": "9C1180F5241A819BEED836DE4F135708F3FB65A0EB2E3DCB3C0B83BAA4F8F36A",
+      "disassembly_sha256": "E1B11A28E1AFAF12F4299DECBEE26A4E1640B6117E719B8A7F714CBF829B8B24"
+    },
+    {
+      "name": "uinput_dev_erase_effect",
+      "address": "0xffffffc008ca9c18",
+      "size": 136,
+      "bytes_sha256": "1A7331484F663DF333C68987007E40B0DF45F608AD2B1A7D866742736AC9A84D",
+      "disassembly_sha256": "02E79BE136052DB29500F5A9596CD26EAAF31A41F0315E3AFACACD7CA59B05A2"
+    },
+    {
+      "name": "uinput_ff_upload_from_user",
+      "address": "0xffffffc008caa098",
+      "size": 460,
+      "bytes_sha256": "14B441FB58C33E24B403B5C79DDE8B82E15F2BACC15C7F1F299531CF94657DD2",
+      "disassembly_sha256": "18C2584D9CAC58D2EDCC69F66BA7C633BE807182C7B6BE6277C89FF55D15E5D5"
+    },
+    {
+      "name": "uinput_request_submit",
+      "address": "0xffffffc008caa51c",
+      "size": 656,
+      "bytes_sha256": "2DEE519A225804369F90BFFEE7ED99FC20FF83C057B5575972C7848C9C68B25A",
+      "disassembly_sha256": "CD8C8606B5B0571DCF5AEDA04A66F73DF045AC740C1ECF46521B5B73EF566234"
+    }
+  ],
+  "negative_paths": {
+    "kallsyms_addresses": "redacted_to_zero",
+    "proc_kcore": "absent",
+    "device_kernel_memory_read": false
+  },
+  "device_cleanup": {
+    "staged_boot_image_absent": true,
+    "kcore_helper_absent": true,
+    "kernel_write": false,
+    "reboot": false,
+    "root_state_changed": false,
+    "selinux_changed": false
+  }
+}

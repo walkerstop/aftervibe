@@ -1,0 +1,185 @@
+
+/mnt/c/seizure/pull371_20261213/heapsheet_371/vmlinux-371.elf:	file format elf64-littleaarch64
+
+Disassembly of section .kernel:
+
+ffffffc008c96e54 <input_ff_upload>:
+ffffffc008c96e54: 3f 23 03 d5  	hint	#25
+ffffffc008c96e58: 5e 86 00 f8  	str	x30, [x18], #8
+ffffffc008c96e5c: fd 7b bb a9  	stp	x29, x30, [sp, #-80]!
+ffffffc008c96e60: f9 0b 00 f9  	str	x25, [sp, #16]
+ffffffc008c96e64: fd 03 00 91  	mov	x29, sp
+ffffffc008c96e68: f8 5f 02 a9  	stp	x24, x23, [sp, #32]
+ffffffc008c96e6c: f6 57 03 a9  	stp	x22, x21, [sp, #48]
+ffffffc008c96e70: f4 4f 04 a9  	stp	x20, x19, [sp, #64]
+ffffffc008c96e74: 18 7c 40 f9  	ldr	x24, [x0, #248]
+ffffffc008c96e78: 08 14 40 f9  	ldr	x8, [x0, #40]
+ffffffc008c96e7c: 68 00 a8 37  	tbnz	w8, #21, 0xffffffc008c96e88 <input_ff_upload+0x34>
+ffffffc008c96e80: b7 04 80 12  	mov	w23, #-38
+ffffffc008c96e84: 1f 00 00 14  	b	0xffffffc008c96f00 <input_ff_upload+0xac>
+ffffffc008c96e88: 29 00 40 79  	ldrh	w9, [x1]
+ffffffc008c96e8c: f5 03 00 aa  	mov	x21, x0
+ffffffc008c96e90: f4 03 01 aa  	mov	x20, x1
+ffffffc008c96e94: 28 61 01 51  	sub	w8, w9, #88
+ffffffc008c96e98: 1f 21 00 31  	cmn	w8, #8
+ffffffc008c96e9c: e3 02 00 54  	b.lo	0xffffffc008c96ef8 <input_ff_upload+0xa4>
+ffffffc008c96ea0: 28 7d 06 53  	lsr	w8, w9, #6
+ffffffc008c96ea4: aa 4e 28 8b  	add	x10, x21, w8, uxtw #3
+ffffffc008c96ea8: 4b 5d 40 f9  	ldr	x11, [x10, #184]
+ffffffc008c96eac: 2a 00 80 52  	mov	w10, #1
+ffffffc008c96eb0: 4a 21 c9 9a  	lsl	x10, x10, x9
+ffffffc008c96eb4: 7f 01 0a ea  	tst	x11, x10
+ffffffc008c96eb8: 00 02 00 54  	b.eq	0xffffffc008c96ef8 <input_ff_upload+0xa4>
+ffffffc008c96ebc: f3 03 02 aa  	mov	x19, x2
+ffffffc008c96ec0: 3f 45 01 71  	cmp	w9, #81
+ffffffc008c96ec4: 01 03 00 54  	b.ne	0xffffffc008c96f24 <input_ff_upload+0xd0>
+ffffffc008c96ec8: 89 22 40 79  	ldrh	w9, [x20, #16]
+ffffffc008c96ecc: 2a 79 01 51  	sub	w10, w9, #94
+ffffffc008c96ed0: 5f 19 00 31  	cmn	w10, #6
+ffffffc008c96ed4: e3 06 00 54  	b.lo	0xffffffc008c96fb0 <input_ff_upload+0x15c>
+ffffffc008c96ed8: 2a 7d 06 53  	lsr	w10, w9, #6
+ffffffc008c96edc: aa 4e 2a 8b  	add	x10, x21, w10, uxtw #3
+ffffffc008c96ee0: 4a 5d 40 f9  	ldr	x10, [x10, #184]
+ffffffc008c96ee4: 49 25 c9 9a  	lsr	x9, x10, x9
+ffffffc008c96ee8: 49 06 00 36  	tbz	w9, #0, 0xffffffc008c96fb0 <input_ff_upload+0x15c>
+ffffffc008c96eec: 08 0f 08 8b  	add	x8, x24, x8, lsl #3
+ffffffc008c96ef0: 1f 1d 40 f9  	ldr	xzr, [x8, #56]
+ffffffc008c96ef4: 1d 00 00 14  	b	0xffffffc008c96f68 <input_ff_upload+0x114>
+ffffffc008c96ef8: 1f 20 03 d5  	nop
+ffffffc008c96efc: b7 02 80 12  	mov	w23, #-22
+ffffffc008c96f00: e0 03 17 2a  	mov	w0, w23
+ffffffc008c96f04: f9 0b 40 f9  	ldr	x25, [sp, #16]
+ffffffc008c96f08: f4 4f 44 a9  	ldp	x20, x19, [sp, #64]
+ffffffc008c96f0c: f6 57 43 a9  	ldp	x22, x21, [sp, #48]
+ffffffc008c96f10: f8 5f 42 a9  	ldp	x24, x23, [sp, #32]
+ffffffc008c96f14: fd 7b c5 a8  	ldp	x29, x30, [sp], #80
+ffffffc008c96f18: 5e 8e 5f f8  	ldr	x30, [x18, #-8]!
+ffffffc008c96f1c: bf 23 03 d5  	hint	#29
+ffffffc008c96f20: c0 03 5f d6  	ret
+ffffffc008c96f24: 08 0f 08 8b  	add	x8, x24, x8, lsl #3
+ffffffc008c96f28: 08 1d 40 f9  	ldr	x8, [x8, #56]
+ffffffc008c96f2c: 1f 01 0a ea  	tst	x8, x10
+ffffffc008c96f30: c1 01 00 54  	b.ne	0xffffffc008c96f68 <input_ff_upload+0x114>
+ffffffc008c96f34: 3f 41 01 71  	cmp	w9, #80
+ffffffc008c96f38: 81 01 00 54  	b.ne	0xffffffc008c96f68 <input_ff_upload+0x114>
+ffffffc008c96f3c: 08 23 40 f9  	ldr	x8, [x24, #64]
+ffffffc008c96f40: e8 fd 8f 36  	tbz	w8, #17, 0xffffffc008c96efc <input_ff_upload+0xa8>
+ffffffc008c96f44: 49 0b 80 52  	mov	w9, #90
+ffffffc008c96f48: 28 0a 80 52  	mov	w8, #81
+ffffffc008c96f4c: 49 06 a0 72  	movk	w9, #50, lsl #16
+ffffffc008c96f50: ea ff 8f 52  	mov	w10, #32767
+ffffffc008c96f54: 9f 62 01 f8  	stur	xzr, [x20, #22]
+ffffffc008c96f58: 88 02 00 79  	strh	w8, [x20]
+ffffffc008c96f5c: 89 12 00 b9  	str	w9, [x20, #16]
+ffffffc008c96f60: 8a 2a 00 79  	strh	w10, [x20, #20]
+ffffffc008c96f64: 9f e2 01 b8  	stur	wzr, [x20, #30]
+ffffffc008c96f68: 16 23 01 91  	add	x22, x24, #72
+ffffffc008c96f6c: e0 03 16 aa  	mov	x0, x22
+ffffffc008c96f70: 3e cf 25 94  	bl	0xffffffc00960ac68 <mutex_lock>
+ffffffc008c96f74: 99 06 c0 79  	ldrsh	w25, [x20, #2]
+ffffffc008c96f78: 3f 07 00 31  	cmn	w25, #1
+ffffffc008c96f7c: c0 02 00 54  	b.eq	0xffffffc008c96fd4 <input_ff_upload+0x180>
+ffffffc008c96f80: 59 0a f8 37  	tbnz	w25, #31, 0xffffffc008c970c8 <input_ff_upload+0x274>
+ffffffc008c96f84: 08 7b 40 b9  	ldr	w8, [x24, #120]
+ffffffc008c96f88: 1f 01 19 6b  	cmp	w8, w25
+ffffffc008c96f8c: ed 09 00 54  	b.le	0xffffffc008c970c8 <input_ff_upload+0x274>
+ffffffc008c96f90: 08 4f 39 8b  	add	x8, x24, w25, uxtw #3
+ffffffc008c96f94: 08 49 40 f9  	ldr	x8, [x8, #144]
+ffffffc008c96f98: 88 09 00 b4  	cbz	x8, 0xffffffc008c970c8 <input_ff_upload+0x274>
+ffffffc008c96f9c: 73 07 00 b4  	cbz	x19, 0xffffffc008c97088 <input_ff_upload+0x234>
+ffffffc008c96fa0: 1f 01 13 eb  	cmp	x8, x19
+ffffffc008c96fa4: 20 07 00 54  	b.eq	0xffffffc008c97088 <input_ff_upload+0x234>
+ffffffc008c96fa8: 97 01 80 12  	mov	w23, #-13
+ffffffc008c96fac: 48 00 00 14  	b	0xffffffc008c970cc <input_ff_upload+0x278>
+ffffffc008c96fb0: 1f 20 03 d5  	nop
+ffffffc008c96fb4: d2 ff ff 17  	b	0xffffffc008c96efc <input_ff_upload+0xa8>
+ffffffc008c96fb8: 9f 24 03 d5  	hint	#36
+ffffffc008c96fbc: a0 df 00 b0  	adrp	x0, 0xffffffc00a88b000 <atkbd_set_softraw+0x28>
+ffffffc008c96fc0: 22 84 00 90  	adrp	x2, 0xffffffc009d1a000 <evdev_ioctl_handler+0x1194>
+ffffffc008c96fc4: a1 02 09 91  	add	x1, x21, #576
+ffffffc008c96fc8: 00 20 28 91  	add	x0, x0, #2568
+ffffffc008c96fcc: 42 50 0e 91  	add	x2, x2, #916
+ffffffc008c96fd0: 52 00 00 14  	b	0xffffffc008c97118 <input_ff_upload+0x2c4>
+ffffffc008c96fd4: 09 7b 40 b9  	ldr	w9, [x24, #120]
+ffffffc008c96fd8: 3f 05 00 71  	cmp	w9, #1
+ffffffc008c96fdc: 0b 01 00 54  	b.lt	0xffffffc008c96ffc <input_ff_upload+0x1a8>
+ffffffc008c96fe0: e8 03 1f aa  	mov	x8, xzr
+ffffffc008c96fe4: 0a 43 02 91  	add	x10, x24, #144
+ffffffc008c96fe8: 4b 79 68 f8  	ldr	x11, [x10, x8, lsl #3]
+ffffffc008c96fec: cb 00 00 b4  	cbz	x11, 0xffffffc008c97004 <input_ff_upload+0x1b0>
+ffffffc008c96ff0: 08 05 00 91  	add	x8, x8, #1
+ffffffc008c96ff4: 3f 01 08 eb  	cmp	x9, x8
+ffffffc008c96ff8: 81 ff ff 54  	b.ne	0xffffffc008c96fe8 <input_ff_upload+0x194>
+ffffffc008c96ffc: 77 03 80 12  	mov	w23, #-28
+ffffffc008c97000: 33 00 00 14  	b	0xffffffc008c970cc <input_ff_upload+0x278>
+ffffffc008c97004: f7 03 1f aa  	mov	x23, xzr
+ffffffc008c97008: f9 03 08 2a  	mov	w25, w8
+ffffffc008c9700c: 88 06 00 79  	strh	w8, [x20, #2]
+ffffffc008c97010: 08 03 40 f9  	ldr	x8, [x24]
+ffffffc008c97014: 09 3c 00 d0  	adrp	x9, 0xffffffc009419000 <evdev_connect+0x3c>
+ffffffc008c97018: 29 a1 03 91  	add	x9, x9, #232
+ffffffc008c9701c: 09 01 09 cb  	sub	x9, x8, x9
+ffffffc008c97020: 29 0d c9 93  	ror	x9, x9, #3
+ffffffc008c97024: 3f 09 00 f1  	cmp	x9, #2
+ffffffc008c97028: 82 05 00 54  	b.hs	0xffffffc008c970d8 <input_ff_upload+0x284>
+ffffffc008c9702c: e0 03 15 aa  	mov	x0, x21
+ffffffc008c97030: e1 03 14 aa  	mov	x1, x20
+ffffffc008c97034: e2 03 17 aa  	mov	x2, x23
+ffffffc008c97038: 00 01 3f d6  	blr	x8
+ffffffc008c9703c: f7 03 00 2a  	mov	w23, w0
+ffffffc008c97040: 60 04 00 35  	cbnz	w0, 0xffffffc008c970cc <input_ff_upload+0x278>
+ffffffc008c97044: b5 02 08 91  	add	x21, x21, #512
+ffffffc008c97048: e0 03 15 aa  	mov	x0, x21
+ffffffc008c9704c: e9 f9 25 94  	bl	0xffffffc0096157f0 <_raw_spin_lock_irq>
+ffffffc008c97050: 08 43 40 f9  	ldr	x8, [x24, #128]
+ffffffc008c97054: 09 06 80 52  	mov	w9, #48
+ffffffc008c97058: e0 03 15 aa  	mov	x0, x21
+ffffffc008c9705c: 28 23 29 9b  	smaddl	x8, w25, w9, x8
+ffffffc008c97060: 8a 26 40 a9  	ldp	x10, x9, [x20]
+ffffffc008c97064: 0a 25 00 a9  	stp	x10, x9, [x8]
+ffffffc008c97068: 8a 26 42 a9  	ldp	x10, x9, [x20, #32]
+ffffffc008c9706c: 8c 2e 41 a9  	ldp	x12, x11, [x20, #16]
+ffffffc008c97070: 0a 25 02 a9  	stp	x10, x9, [x8, #32]
+ffffffc008c97074: 09 cf 39 8b  	add	x9, x24, w25, sxtw #3
+ffffffc008c97078: 0c 2d 01 a9  	stp	x12, x11, [x8, #16]
+ffffffc008c9707c: 33 49 00 f9  	str	x19, [x9, #144]
+ffffffc008c97080: 7a f8 25 94  	bl	0xffffffc009615268 <_raw_spin_unlock_irq>
+ffffffc008c97084: 12 00 00 14  	b	0xffffffc008c970cc <input_ff_upload+0x278>
+ffffffc008c97088: 08 43 40 f9  	ldr	x8, [x24, #128]
+ffffffc008c9708c: 29 3f 40 92  	and	x9, x25, #0xffff
+ffffffc008c97090: 0a 06 80 52  	mov	w10, #48
+ffffffc008c97094: 37 21 0a 9b  	madd	x23, x9, x10, x8
+ffffffc008c97098: 8a 02 40 79  	ldrh	w10, [x20]
+ffffffc008c9709c: eb 02 40 79  	ldrh	w11, [x23]
+ffffffc008c970a0: 5f 01 0b 6b  	cmp	w10, w11
+ffffffc008c970a4: 21 01 00 54  	b.ne	0xffffffc008c970c8 <input_ff_upload+0x274>
+ffffffc008c970a8: 5f 45 01 71  	cmp	w10, #81
+ffffffc008c970ac: 21 fb ff 54  	b.ne	0xffffffc008c97010 <input_ff_upload+0x1bc>
+ffffffc008c970b0: 0a 06 80 52  	mov	w10, #48
+ffffffc008c970b4: 28 21 0a 9b  	madd	x8, x9, x10, x8
+ffffffc008c970b8: 89 22 40 79  	ldrh	w9, [x20, #16]
+ffffffc008c970bc: 08 21 40 79  	ldrh	w8, [x8, #16]
+ffffffc008c970c0: 3f 01 08 6b  	cmp	w9, w8
+ffffffc008c970c4: 60 fa ff 54  	b.eq	0xffffffc008c97010 <input_ff_upload+0x1bc>
+ffffffc008c970c8: b7 02 80 12  	mov	w23, #-22
+ffffffc008c970cc: e0 03 16 aa  	mov	x0, x22
+ffffffc008c970d0: d3 ca 25 94  	bl	0xffffffc009609c1c <mutex_unlock>
+ffffffc008c970d4: 8b ff ff 17  	b	0xffffffc008c96f00 <input_ff_upload+0xac>
+ffffffc008c970d8: 80 53 9e d2  	mov	x0, #62108
+ffffffc008c970dc: e1 03 08 aa  	mov	x1, x8
+ffffffc008c970e0: e0 9d b3 f2  	movk	x0, #40175, lsl #16
+ffffffc008c970e4: e2 03 1f aa  	mov	x2, xzr
+ffffffc008c970e8: a0 c5 c9 f2  	movk	x0, #20013, lsl #32
+ffffffc008c970ec: a8 0f 00 f9  	str	x8, [x29, #24]
+ffffffc008c970f0: c0 fd fc f2  	movk	x0, #59374, lsl #48
+ffffffc008c970f4: 5c 7d cf 97  	bl	0xffffffc008076664 <__cfi_slowpath>
+ffffffc008c970f8: a8 0f 40 f9  	ldr	x8, [x29, #24]
+ffffffc008c970fc: cc ff ff 17  	b	0xffffffc008c9702c <input_ff_upload+0x1d8>
+ffffffc008c97100: 9f 24 03 d5  	hint	#36
+ffffffc008c97104: a0 df 00 90  	adrp	x0, 0xffffffc00a88b000 <atkbd_set_device_attrs>
+ffffffc008c97108: 42 86 00 f0  	adrp	x2, 0xffffffc009d62000 <evdev_ioctl_handler+0x13f8>
+ffffffc008c9710c: a1 02 09 91  	add	x1, x21, #576
+ffffffc008c97110: 00 40 27 91  	add	x0, x0, #2512
+ffffffc008c97114: 42 80 08 91  	add	x2, x2, #544
+ffffffc008c97118: 6a a5 ef 97  	bl	0xffffffc0088806c0 <__dynamic_dev_dbg>
+ffffffc008c9711c: 78 ff ff 17  	b	0xffffffc008c96efc <input_ff_upload+0xa8>

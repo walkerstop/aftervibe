@@ -105,14 +105,45 @@ Exact helper SHA-256:
 Exact APK SHA-256:
 `BF5D56DBDC691B2E90E4788788DD7F5753C7A809FB88662C366BE5509622003F`.
 
+## Exact deployed arm64 frame map
+
+The active build-371 `boot_a` image was read without modifying the partition.
+Its extracted 42,969,600-byte kernel is byte-identical to the independently
+reconstructed build-371 kernel already in the campaign corpus, SHA-256
+`7F4FF10136DC632A5F5EF2AFD5183D9C8CD6B0FA15AF5B8D0CCCB5C5ADA17636`.
+The matching symbolized ELF is SHA-256
+`1AF8BCC352F65FF2D16B7C6C539DF6509A2F6A69DC404C4DABA7332F901918F2`.
+The committed frame bundle contains the exact function bytes, labelled
+disassembly, BTF layouts and their individual hashes.
+
+Compiled facts that matter for the stale object are now exact:
+
+- `uinput_dev_upload_effect()` is at `0xffffffc008ca9b88`, has a 96-byte
+  frame, and places the 64-byte request at `sp + 8` after its prologue. The
+  request is therefore `entry_sp - 0x58` and `evdev_ioctl_handler_sp - 0xa8`.
+- BTF fixes the request layout: `code +0x4`, controlled `retval +0x8`,
+  `completion +0x10`, `effect * +0x30`, and `old * +0x38`.
+- the upload END path at `uinput_ioctl_handler+0x37c` validates `code == 1`
+  and non-null `effect`, then joins the common block at `+0x22c`; that block
+  stores the caller's 32-bit retval at `req+0x8` and calls
+  `complete(req+0x10)`;
+- the erase END path reaches the same common store/call block after validating
+  `code == 2`;
+- the submitter clears `udev->requests[id]` only near
+  `uinput_request_submit+0x1b8`, under `requests_lock`, after the completion
+  or timeout. The END-side pointer lookup/use has no matching lock.
+
+This closes the binary-layout uncertainty, but not exploitability. The next
+unknown is temporal: which exact system_server task submits the InputManager
+upload, what that task does immediately after return, and whether the returned
+`entry_sp - 0x58` region can be reused in a controlled frame before a delayed
+BEGIN/END dereference. That must be measured before any duplicate END run.
+
 ## Next work
 
-1. Recover exact arm64 frame layouts for `uinput_request_submit()`, the evdev
-   upload caller and `uinput_ioctl_handler()` from the deployed kernel image.
-2. On a recoverable rooted reference only, instrument request publication,
+1. On a recoverable rooted reference only, instrument request publication,
    completion, slot release and the submitting task's next syscall to measure
    the stale interval and stack reuse before attempting any fault-capable race.
-3. Demand a controlled read or write—not a reboot—before handing the result to
+2. Demand a controlled read or write—not a reboot—before handing the result to
    Aftermath.  Keep Quest 2 and Quest 3 profiles separate until their compiled
    frames are proved congruent.
-

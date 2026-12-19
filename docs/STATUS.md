@@ -20,6 +20,9 @@ public root exploit is known. Root exploitability is unproved.
   `VIBRATE` permission found the exact virtual device as input device 56.
   Privileged InputManager originated one upload; the shell endpoint completed
   request 0/effect 0 once and observed playback start and stop. No race ran.
+- Exact deployed build-371 bytes/BTF are banked. The upload request is 64 bytes
+  at `uinput_dev_upload_effect` entry SP minus `0x58`; stale END writes its
+  32-bit retval at request `+0x8` and calls `complete()` at request `+0x10`.
 
 ## Active question
 
@@ -29,8 +32,8 @@ write? A crash is insufficient.
 
 ## Remaining root work
 
-1. recover exact arm64 request/submitting-stack layouts;
-2. measure returned-stack reuse on a rooted reference;
-3. obtain controlled disclosure or write rather than a crash;
-4. convert the primitive to UID 0 and Permissive; and
-5. integrate the current Mikeybox Aftermath finish and turnkey packaging.
+1. measure the exact InputManager submitting TID and returned-stack reuse on a
+   rooted reference;
+2. obtain controlled disclosure or write rather than a crash;
+3. convert the primitive to UID 0 and Permissive; and
+4. integrate the current Mikeybox Aftermath finish and turnkey packaging.

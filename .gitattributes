@@ -3,3 +3,4 @@
 *.png binary
 *.zip binary
 *.elf binary
+evidence/** binary

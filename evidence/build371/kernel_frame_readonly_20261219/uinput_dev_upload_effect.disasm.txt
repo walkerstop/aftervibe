@@ -1,0 +1,42 @@
+
+/mnt/c/seizure/pull371_20261213/heapsheet_371/vmlinux-371.elf:	file format elf64-littleaarch64
+
+Disassembly of section .kernel:
+
+ffffffc008ca9b88 <uinput_dev_upload_effect>:
+ffffffc008ca9b88: 3f 23 03 d5  	hint	#25
+ffffffc008ca9b8c: ff 83 01 d1  	sub	sp, sp, #96
+ffffffc008ca9b90: 5e 86 00 f8  	str	x30, [x18], #8
+ffffffc008ca9b94: fd 7b 05 a9  	stp	x29, x30, [sp, #80]
+ffffffc008ca9b98: fd 43 01 91  	add	x29, sp, #80
+ffffffc008ca9b9c: 08 41 38 d5  	mrs	x8, SP_EL0
+ffffffc008ca9ba0: 08 e5 42 f9  	ldr	x8, [x8, #1480]
+ffffffc008ca9ba4: a8 83 1f f8  	stur	x8, [x29, #-8]
+ffffffc008ca9ba8: 28 00 40 79  	ldrh	w8, [x1]
+ffffffc008ca9bac: ff ff 02 a9  	stp	xzr, xzr, [sp, #40]
+ffffffc008ca9bb0: 00 6c 41 f9  	ldr	x0, [x0, #728]
+ffffffc008ca9bb4: ff ff 01 a9  	stp	xzr, xzr, [sp, #24]
+ffffffc008ca9bb8: ff ff 00 a9  	stp	xzr, xzr, [sp, #8]
+ffffffc008ca9bbc: 1f 45 01 71  	cmp	w8, #81
+ffffffc008ca9bc0: c1 00 00 54  	b.ne	0xffffffc008ca9bd8 <uinput_dev_upload_effect+0x50>
+ffffffc008ca9bc4: 28 20 40 79  	ldrh	w8, [x1, #16]
+ffffffc008ca9bc8: 1f 75 01 71  	cmp	w8, #93
+ffffffc008ca9bcc: 61 00 00 54  	b.ne	0xffffffc008ca9bd8 <uinput_dev_upload_effect+0x50>
+ffffffc008ca9bd0: a0 02 80 12  	mov	w0, #-22
+ffffffc008ca9bd4: 06 00 00 14  	b	0xffffffc008ca9bec <uinput_dev_upload_effect+0x64>
+ffffffc008ca9bd8: 28 00 80 52  	mov	w8, #1
+ffffffc008ca9bdc: e1 8b 03 a9  	stp	x1, x2, [sp, #56]
+ffffffc008ca9be0: e1 23 00 91  	add	x1, sp, #8
+ffffffc008ca9be4: e8 0f 00 b9  	str	w8, [sp, #12]
+ffffffc008ca9be8: 4d 02 00 94  	bl	0xffffffc008caa51c <uinput_request_submit>
+ffffffc008ca9bec: 08 41 38 d5  	mrs	x8, SP_EL0
+ffffffc008ca9bf0: 08 e5 42 f9  	ldr	x8, [x8, #1480]
+ffffffc008ca9bf4: a9 83 5f f8  	ldur	x9, [x29, #-8]
+ffffffc008ca9bf8: 1f 01 09 eb  	cmp	x8, x9
+ffffffc008ca9bfc: c1 00 00 54  	b.ne	0xffffffc008ca9c14 <uinput_dev_upload_effect+0x8c>
+ffffffc008ca9c00: fd 7b 45 a9  	ldp	x29, x30, [sp, #80]
+ffffffc008ca9c04: 5e 8e 5f f8  	ldr	x30, [x18, #-8]!
+ffffffc008ca9c08: ff 83 01 91  	add	sp, sp, #96
+ffffffc008ca9c0c: bf 23 03 d5  	hint	#29
+ffffffc008ca9c10: c0 03 5f d6  	ret
+ffffffc008ca9c14: 76 b9 18 94  	bl	0xffffffc0092d81ec <__stack_chk_fail>

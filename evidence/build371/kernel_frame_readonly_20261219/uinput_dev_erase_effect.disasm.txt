@@ -1,0 +1,40 @@
+
+/mnt/c/seizure/pull371_20261213/heapsheet_371/vmlinux-371.elf:	file format elf64-littleaarch64
+
+Disassembly of section .kernel:
+
+ffffffc008ca9c18 <uinput_dev_erase_effect>:
+ffffffc008ca9c18: 3f 23 03 d5  	hint	#25
+ffffffc008ca9c1c: ff 83 01 d1  	sub	sp, sp, #96
+ffffffc008ca9c20: 5e 86 00 f8  	str	x30, [x18], #8
+ffffffc008ca9c24: fd 7b 05 a9  	stp	x29, x30, [sp, #80]
+ffffffc008ca9c28: fd 43 01 91  	add	x29, sp, #80
+ffffffc008ca9c2c: 09 41 38 d5  	mrs	x9, SP_EL0
+ffffffc008ca9c30: e8 03 00 aa  	mov	x8, x0
+ffffffc008ca9c34: 29 e5 42 f9  	ldr	x9, [x9, #1480]
+ffffffc008ca9c38: a9 83 1f f8  	stur	x9, [x29, #-8]
+ffffffc008ca9c3c: ff ff 03 a9  	stp	xzr, xzr, [sp, #56]
+ffffffc008ca9c40: 00 6c 41 f9  	ldr	x0, [x0, #728]
+ffffffc008ca9c44: ff ff 02 a9  	stp	xzr, xzr, [sp, #40]
+ffffffc008ca9c48: ff ff 01 a9  	stp	xzr, xzr, [sp, #24]
+ffffffc008ca9c4c: ff ff 00 a9  	stp	xzr, xzr, [sp, #8]
+ffffffc008ca9c50: 08 15 40 f9  	ldr	x8, [x8, #40]
+ffffffc008ca9c54: 68 00 a8 37  	tbnz	w8, #21, 0xffffffc008ca9c60 <uinput_dev_erase_effect+0x48>
+ffffffc008ca9c58: a0 04 80 12  	mov	w0, #-38
+ffffffc008ca9c5c: 06 00 00 14  	b	0xffffffc008ca9c74 <uinput_dev_erase_effect+0x5c>
+ffffffc008ca9c60: 48 00 80 52  	mov	w8, #2
+ffffffc008ca9c64: e1 3b 00 b9  	str	w1, [sp, #56]
+ffffffc008ca9c68: e1 23 00 91  	add	x1, sp, #8
+ffffffc008ca9c6c: e8 0f 00 b9  	str	w8, [sp, #12]
+ffffffc008ca9c70: 2b 02 00 94  	bl	0xffffffc008caa51c <uinput_request_submit>
+ffffffc008ca9c74: 08 41 38 d5  	mrs	x8, SP_EL0
+ffffffc008ca9c78: 08 e5 42 f9  	ldr	x8, [x8, #1480]
+ffffffc008ca9c7c: a9 83 5f f8  	ldur	x9, [x29, #-8]
+ffffffc008ca9c80: 1f 01 09 eb  	cmp	x8, x9
+ffffffc008ca9c84: c1 00 00 54  	b.ne	0xffffffc008ca9c9c <uinput_dev_erase_effect+0x84>
+ffffffc008ca9c88: fd 7b 45 a9  	ldp	x29, x30, [sp, #80]
+ffffffc008ca9c8c: 5e 8e 5f f8  	ldr	x30, [x18, #-8]!
+ffffffc008ca9c90: ff 83 01 91  	add	sp, sp, #96
+ffffffc008ca9c94: bf 23 03 d5  	hint	#29
+ffffffc008ca9c98: c0 03 5f d6  	ret
+ffffffc008ca9c9c: 54 b9 18 94  	bl	0xffffffc0092d81ec <__stack_chk_fail>

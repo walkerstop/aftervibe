@@ -1,0 +1,121 @@
+
+/mnt/c/seizure/pull371_20261213/heapsheet_371/vmlinux-371.elf:	file format elf64-littleaarch64
+
+Disassembly of section .kernel:
+
+ffffffc008caa098 <uinput_ff_upload_from_user>:
+ffffffc008caa098: 3f 23 03 d5  	hint	#25
+ffffffc008caa09c: ff 43 02 d1  	sub	sp, sp, #144
+ffffffc008caa0a0: 5e 86 00 f8  	str	x30, [x18], #8
+ffffffc008caa0a4: fd 7b 07 a9  	stp	x29, x30, [sp, #112]
+ffffffc008caa0a8: fd c3 01 91  	add	x29, sp, #112
+ffffffc008caa0ac: f3 43 00 f9  	str	x19, [sp, #128]
+ffffffc008caa0b0: 08 41 38 d5  	mrs	x8, SP_EL0
+ffffffc008caa0b4: f3 03 01 aa  	mov	x19, x1
+ffffffc008caa0b8: 08 e5 42 f9  	ldr	x8, [x8, #1480]
+ffffffc008caa0bc: a8 83 1f f8  	stur	x8, [x29, #-8]
+ffffffc008caa0c0: 08 41 38 d5  	mrs	x8, SP_EL0
+ffffffc008caa0c4: 09 01 40 f9  	ldr	x9, [x8]
+ffffffc008caa0c8: a9 03 b0 37  	tbnz	w9, #22, 0xffffffc008caa13c <uinput_ff_upload_from_user+0xa4>
+ffffffc008caa0cc: 0a f9 40 39  	ldrb	w10, [x8, #62]
+ffffffc008caa0d0: 09 05 40 f9  	ldr	x9, [x8, #8]
+ffffffc008caa0d4: 8a 00 28 37  	tbnz	w10, #5, 0xffffffc008caa0e4 <uinput_ff_upload_from_user+0x4c>
+ffffffc008caa0d8: 0b 01 40 f9  	ldr	x11, [x8]
+ffffffc008caa0dc: ea 03 00 aa  	mov	x10, x0
+ffffffc008caa0e0: 6b 00 d0 36  	tbz	w11, #26, 0xffffffc008caa0ec <uinput_ff_upload_from_user+0x54>
+ffffffc008caa0e4: 0a dc 78 d3  	lsl	x10, x0, #8
+ffffffc008caa0e8: 0a 20 8a 8a  	and	x10, x0, x10, asr #8
+ffffffc008caa0ec: 4a a1 01 b1  	adds	x10, x10, #104
+ffffffc008caa0f0: e9 83 89 9a  	csel	x9, xzr, x9, hi
+ffffffc008caa0f4: 4a 31 9f da  	csinv	x10, x10, xzr, lo
+ffffffc008caa0f8: 5f 01 09 fa  	sbcs	xzr, x10, x9
+ffffffc008caa0fc: ea 87 9f 9a  	cset	x10, ls
+ffffffc008caa100: aa 09 00 b4  	cbz	x10, 0xffffffc008caa234 <uinput_ff_upload_from_user+0x19c>
+ffffffc008caa104: 09 dc 78 d3  	lsl	x9, x0, #8
+ffffffc008caa108: 1f 20 03 d5  	nop
+ffffffc008caa10c: 08 05 40 f9  	ldr	x8, [x8, #8]
+ffffffc008caa110: 02 0d 80 52  	mov	w2, #104
+ffffffc008caa114: 09 20 89 8a  	and	x9, x0, x9, asr #8
+ffffffc008caa118: 3f 01 28 ea  	bics	xzr, x9, x8
+ffffffc008caa11c: 01 00 9f 9a  	csel	x1, x0, xzr, eq
+ffffffc008caa120: 9f 22 03 d5  	csdb
+ffffffc008caa124: e0 03 13 aa  	mov	x0, x19
+ffffffc008caa128: d6 99 d1 97  	bl	0xffffffc008110880 <__arch_copy_from_user>
+ffffffc008caa12c: 1f 20 03 d5  	nop
+ffffffc008caa130: c0 06 00 b4  	cbz	x0, 0xffffffc008caa208 <uinput_ff_upload_from_user+0x170>
+ffffffc008caa134: e2 03 00 aa  	mov	x2, x0
+ffffffc008caa138: 40 00 00 14  	b	0xffffffc008caa238 <uinput_ff_upload_from_user+0x1a0>
+ffffffc008caa13c: ff ff 05 a9  	stp	xzr, xzr, [sp, #88]
+ffffffc008caa140: 09 dc 78 d3  	lsl	x9, x0, #8
+ffffffc008caa144: ff ff 04 a9  	stp	xzr, xzr, [sp, #72]
+ffffffc008caa148: ff ff 03 a9  	stp	xzr, xzr, [sp, #56]
+ffffffc008caa14c: ff ff 02 a9  	stp	xzr, xzr, [sp, #40]
+ffffffc008caa150: 0b f9 40 39  	ldrb	w11, [x8, #62]
+ffffffc008caa154: ff ff 01 a9  	stp	xzr, xzr, [sp, #24]
+ffffffc008caa158: ff ff 00 a9  	stp	xzr, xzr, [sp, #8]
+ffffffc008caa15c: 0a 05 40 f9  	ldr	x10, [x8, #8]
+ffffffc008caa160: 8b 00 28 37  	tbnz	w11, #5, 0xffffffc008caa170 <uinput_ff_upload_from_user+0xd8>
+ffffffc008caa164: 0c 01 40 f9  	ldr	x12, [x8]
+ffffffc008caa168: eb 03 00 aa  	mov	x11, x0
+ffffffc008caa16c: 4c 00 d0 36  	tbz	w12, #26, 0xffffffc008caa174 <uinput_ff_upload_from_user+0xdc>
+ffffffc008caa170: 0b 20 89 8a  	and	x11, x0, x9, asr #8
+ffffffc008caa174: 6b 81 01 b1  	adds	x11, x11, #96
+ffffffc008caa178: ea 83 8a 9a  	csel	x10, xzr, x10, hi
+ffffffc008caa17c: 6b 31 9f da  	csinv	x11, x11, xzr, lo
+ffffffc008caa180: 7f 01 0a fa  	sbcs	xzr, x11, x10
+ffffffc008caa184: eb 87 9f 9a  	cset	x11, ls
+ffffffc008caa188: 0b 06 00 b4  	cbz	x11, 0xffffffc008caa248 <uinput_ff_upload_from_user+0x1b0>
+ffffffc008caa18c: 1f 20 03 d5  	nop
+ffffffc008caa190: 08 05 40 f9  	ldr	x8, [x8, #8]
+ffffffc008caa194: 09 20 89 8a  	and	x9, x0, x9, asr #8
+ffffffc008caa198: 3f 01 28 ea  	bics	xzr, x9, x8
+ffffffc008caa19c: 01 00 9f 9a  	csel	x1, x0, xzr, eq
+ffffffc008caa1a0: 9f 22 03 d5  	csdb
+ffffffc008caa1a4: e0 23 00 91  	add	x0, sp, #8
+ffffffc008caa1a8: 02 0c 80 52  	mov	w2, #96
+ffffffc008caa1ac: b5 99 d1 97  	bl	0xffffffc008110880 <__arch_copy_from_user>
+ffffffc008caa1b0: 1f 20 03 d5  	nop
+ffffffc008caa1b4: a0 04 00 b5  	cbnz	x0, 0xffffffc008caa248 <uinput_ff_upload_from_user+0x1b0>
+ffffffc008caa1b8: e8 27 41 29  	ldp	w8, w9, [sp, #8]
+ffffffc008caa1bc: ea 2f 42 a9  	ldp	x10, x11, [sp, #32]
+ffffffc008caa1c0: 68 26 00 29  	stp	w8, w9, [x19]
+ffffffc008caa1c4: e8 1b 40 f9  	ldr	x8, [sp, #48]
+ffffffc008caa1c8: e9 3b 40 b9  	ldr	w9, [sp, #56]
+ffffffc008caa1cc: 6a ae 01 a9  	stp	x10, x11, [x19, #24]
+ffffffc008caa1d0: eb c3 43 f8  	ldur	x11, [sp, #60]
+ffffffc008caa1d4: 68 16 00 f9  	str	x8, [x19, #40]
+ffffffc008caa1d8: ea 23 41 a9  	ldp	x10, x8, [sp, #16]
+ffffffc008caa1dc: 69 32 00 b9  	str	w9, [x19, #48]
+ffffffc008caa1e0: e9 43 44 f8  	ldur	x9, [sp, #68]
+ffffffc008caa1e4: 6a a2 00 a9  	stp	x10, x8, [x19, #8]
+ffffffc008caa1e8: e8 67 40 b9  	ldr	w8, [sp, #100]
+ffffffc008caa1ec: ea c3 45 f8  	ldur	x10, [sp, #92]
+ffffffc008caa1f0: 6b a6 03 a9  	stp	x11, x9, [x19, #56]
+ffffffc008caa1f4: e9 43 45 f8  	ldur	x9, [sp, #84]
+ffffffc008caa1f8: 68 62 00 b9  	str	w8, [x19, #96]
+ffffffc008caa1fc: e8 c3 44 f8  	ldur	x8, [sp, #76]
+ffffffc008caa200: 69 2a 05 a9  	stp	x9, x10, [x19, #80]
+ffffffc008caa204: 68 26 00 f9  	str	x8, [x19, #72]
+ffffffc008caa208: 08 41 38 d5  	mrs	x8, SP_EL0
+ffffffc008caa20c: 08 e5 42 f9  	ldr	x8, [x8, #1480]
+ffffffc008caa210: a9 83 5f f8  	ldur	x9, [x29, #-8]
+ffffffc008caa214: 1f 01 09 eb  	cmp	x8, x9
+ffffffc008caa218: c1 01 00 54  	b.ne	0xffffffc008caa250 <uinput_ff_upload_from_user+0x1b8>
+ffffffc008caa21c: fd 7b 47 a9  	ldp	x29, x30, [sp, #112]
+ffffffc008caa220: f3 43 40 f9  	ldr	x19, [sp, #128]
+ffffffc008caa224: 5e 8e 5f f8  	ldr	x30, [x18, #-8]!
+ffffffc008caa228: ff 43 02 91  	add	sp, sp, #144
+ffffffc008caa22c: bf 23 03 d5  	hint	#29
+ffffffc008caa230: c0 03 5f d6  	ret
+ffffffc008caa234: 02 0d 80 52  	mov	w2, #104
+ffffffc008caa238: 68 02 02 cb  	sub	x8, x19, x2
+ffffffc008caa23c: e1 03 1f 2a  	mov	w1, wzr
+ffffffc008caa240: 00 a1 01 91  	add	x0, x8, #104
+ffffffc008caa244: bf 9c d1 97  	bl	0xffffffc008111540 <memset>
+ffffffc008caa248: a0 01 80 12  	mov	w0, #-14
+ffffffc008caa24c: ef ff ff 17  	b	0xffffffc008caa208 <uinput_ff_upload_from_user+0x170>
+ffffffc008caa250: e7 b7 18 94  	bl	0xffffffc0092d81ec <__stack_chk_fail>
+ffffffc008caa254: 9f 40 00 d5  	msr	S0_0_C4_C0_4, xzr
+ffffffc008caa258: 9f 41 00 d5  	msr	S0_0_C4_C1_4, xzr
+ffffffc008caa25c: 9f 40 00 d5  	msr	S0_0_C4_C0_4, xzr
+ffffffc008caa260: 9f 41 00 d5  	msr	S0_0_C4_C1_4, xzr

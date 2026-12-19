@@ -1,0 +1,29 @@
+struct uinput_request size 64 (0x40)
+  +0x0000 id                           unsigned int                             size 4
+  +0x0004 code                         unsigned int                             size 4
+  +0x0008 retval                       int                                      size 4
+  +0x0010 done                         struct completion                        size 32
+  +0x0030 u                            UNION                                    size 16
+struct completion size 32 (0x20)
+  +0x0000 done                         unsigned int                             size 4
+  +0x0008 wait                         struct swait_queue_head                  size 24
+struct uinput_device size 648 (0x288)
+  +0x0000 dev                          struct input_dev *                       size 8
+  +0x0008 mutex                        struct mutex                             size 48
+  +0x0038 state                        enum uinput_state                        size 4
+  +0x0040 waitq                        wait_queue_head_t                        size 24
+  +0x0058 ready                        unsigned char                            size 1
+  +0x0059 head                         unsigned char                            size 1
+  +0x005a tail                         unsigned char                            size 1
+  +0x0060 buff                         struct input_event[16]                   size 384
+  +0x01e0 ff_effects_max               unsigned int                             size 4
+  +0x01e8 requests                     struct uinput_request *[16]              size 128
+  +0x0268 requests_waitq               wait_queue_head_t                        size 24
+  +0x0280 requests_lock                spinlock_t                               size 4
+struct ff_effect size 48 (0x30)
+  +0x0000 type                         __u16                                    size 2
+  +0x0002 id                           __s16                                    size 2
+  +0x0004 direction                    __u16                                    size 2
+  +0x0006 trigger                      struct ff_trigger                        size 4
+  +0x000a replay                       struct ff_replay                         size 4
+  +0x0010 u                            UNION                                    size 32

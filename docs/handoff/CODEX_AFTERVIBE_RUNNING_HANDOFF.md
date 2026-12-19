@@ -45,12 +45,31 @@ InputManager originated the upload. The helper completed exactly request0,
 effect0 and observed playback start/stop. `duplicate_end=false`, `race=false`.
 App/helper/device cleanup is exact; only original event0..3 remain.
 
+## Exact build-371 frame bundle
+
+`evidence/build371/kernel_frame_readonly_20261219/receipt.json` binds the active
+boot image, raw kernel, symbolized ELF, BTF, exact function bytes and labelled
+disassembly. Important compiled geometry:
+
+- request size `0x40`;
+- request address `uinput_dev_upload_effect` entry SP minus `0x58`;
+- request address `evdev_ioctl_handler` allocated SP minus `0xa8`;
+- controlled stale retval store at request `+0x8`;
+- `complete()` target at request `+0x10`;
+- effect/old pointers at request `+0x30/+0x38`.
+
+The END handler's request lookup and later store/complete remain lockless in the
+exact deployed bytes. `/proc/kcore` is absent and kallsyms addresses are hidden,
+so the bundle was recovered by read-only active-boot extraction and matched to
+the independently reconstructed symbolized ELF.
+
 ## Next exact action
 
-Recover the deployed arm64 frames for the submitting evdev upload thread and
-`uinput_ioctl_handler`, then use rooted read-only instrumentation to observe
-request publication, completion, slot release, return, and the same task's next
-syscall. Do not start with duplicate END or a crash loop.
+Use rooted read-only tracing to observe request publication, completion, slot
+release, return, and the submitting system_server task's next kernel entry.
+Record exact TID, request address, entry SP and post-return reuse. Do not begin
+with duplicate END or a crash loop; the first useful result is a deterministic
+same-task stack-reuse schedule.
 
 ## Product contract
 

@@ -257,6 +257,15 @@ Aftervibe therefore currently provides a proved kernel disclosure only. A root
 chain requires a separate write-capable surface; do not attempt to rescue END
 timing again.
 
+The address derivation was then removed as a possible confounder. A second
+read-only probe captured the request itself at
+`uinput_dev_upload_effect+0x60`: `request=0xffffffc036483c38`. The later
+snapshot was taken directly at `request+0x10 = 0xffffffc036483c48`. It again
+contained canonical Binder pointers, first with a partially zero tail and then
+as `[ffffff880ee4b430, ffffff880ee4b488, ffffff880ee4b640,
+ffffff880ee4b5a0]`. This is the exact completion region. Receipt:
+`completion_snapshot_exact/PASS_EXACT_REQUEST_COMPLETION_REFUTED.json`.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

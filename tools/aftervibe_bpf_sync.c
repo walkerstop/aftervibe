@@ -48,6 +48,7 @@ struct sync_value {
 	uint32_t pad4;
 	uint64_t completion_at;
 	uint64_t completion_qwords[4];
+	uint64_t request_at;
 };
 
 static volatile sig_atomic_t stopping;
@@ -144,8 +145,8 @@ static int make_start_program(int map_fd, int target_tgid)
 		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_8, 80),
 		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 8),
 		JMP_REG(BPF_JNE, BPF_REG_7, BPF_REG_1, 14),
-		LDX_MEM(BPF_DW, BPF_REG_3, BPF_REG_6, 31 * 8),
-		ADD64_IMM(BPF_REG_3, 0xe8),
+		LDX_MEM(BPF_DW, BPF_REG_3, BPF_REG_8, 128),
+		ADD64_IMM(BPF_REG_3, 0x10),
 		STX_MEM(BPF_DW, BPF_REG_8, BPF_REG_3, 88),
 		MOV64_REG(BPF_REG_1, BPF_REG_8),
 		ADD64_IMM(BPF_REG_1, 96),
@@ -290,20 +291,24 @@ static int make_done_program(int map_fd)
 static int make_reset_program(int map_fd, int target_tgid)
 {
 	struct bpf_insn program[] = {
+		MOV64_REG(BPF_REG_7, BPF_REG_1),
 		CALL(BPF_FUNC_get_current_pid_tgid),
 		MOV32_REG(BPF_REG_6, BPF_REG_0),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 13),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 16),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 6),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 9),
 		ST_MEM(BPF_W, BPF_REG_0, 40, 0),
 		ST_MEM(BPF_DW, BPF_REG_0, 56, 0),
 		ST_MEM(BPF_W, BPF_REG_0, 72, 0),
 		STX_MEM(BPF_W, BPF_REG_0, BPF_REG_6, 80),
+		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_7, 31 * 8),
+		ADD64_IMM(BPF_REG_1, 8),
+		STX_MEM(BPF_DW, BPF_REG_0, BPF_REG_1, 128),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_0, BPF_REG_1, 64),
 		MOV64_IMM(BPF_REG_0, 0),
@@ -468,7 +473,8 @@ int main(int argc, char **argv)
 		printf("SYNC_STATE flag=%u lock=0x%016llx starts=%llu waits=%llu "
 				"timeouts=%llu end_done=%u complete_hits=%llu acks=%llu "
 				"requests=%llu pending=%u target_tid=%u completion=0x%016llx "
-				"cq=0x%016llx,0x%016llx,0x%016llx,0x%016llx\n", value.flag,
+				"cq=0x%016llx,0x%016llx,0x%016llx,0x%016llx "
+				"request=0x%016llx\n", value.flag,
 				(unsigned long long)value.lock_ptr,
 				(unsigned long long)value.start_hits,
 				(unsigned long long)value.waits,
@@ -481,7 +487,8 @@ int main(int argc, char **argv)
 				(unsigned long long)value.completion_qwords[0],
 				(unsigned long long)value.completion_qwords[1],
 				(unsigned long long)value.completion_qwords[2],
-				(unsigned long long)value.completion_qwords[3]);
+				(unsigned long long)value.completion_qwords[3],
+				(unsigned long long)value.request_at);
 			fflush(stdout);
 		}
 		sleep(1);

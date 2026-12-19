@@ -1,0 +1,42 @@
+{
+  "schema": "aftervibe.exact_request_completion_snapshot.v1",
+  "status": "PASS_EXACT_REQUEST_COMPLETION_REFUTED",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "16665449-85ed-4b80-8e68-ca0beee94fa8",
+    "system_server_pid": 1527,
+    "uploader_tid": 4433
+  },
+  "inputs": {
+    "bpf_sha256": "738B3AA739B8EFD28D2D57F297DAA11F4C808723CB4F2C5220259A3272ABFC63",
+    "log_sha256": "2079CEF2F61C78235227C974A471AD150A583BA44E95CC5649EF9ABAB5B606C1",
+    "stage0_sha256": "0BEDEE98EC0FE36E1B4B2FDFD812398BFA88748CC5AFFE96E69B10BF537B0E79"
+  },
+  "request_at": "0xffffffc036483c38",
+  "completion_at": "0xffffffc036483c48",
+  "address_relation": "completion_at == request_at + 0x10",
+  "snapshots": [
+    ["0xffffff8800000000", "0xffffff880ee4b488", "0x0000000000000000", "0x0000000000000000"],
+    ["0xffffff880ee4b430", "0xffffff880ee4b488", "0xffffff880ee4b640", "0xffffff880ee4b5a0"]
+  ],
+  "normal_request": {
+    "receiver": "PASS requests=1 rapid=false cancel=true deviceId=7",
+    "helper": "PASS_UINPUT_FF_SERVICE upload_request=0 effect_id=0 playback_start=true playback_stop=true erase_seen=false duplicate_end=false race=false",
+    "requests": 1,
+    "end_done": 1,
+    "complete_hits": 1,
+    "waits": 0,
+    "timeouts": 0,
+    "acks": 0,
+    "pending": 0
+  },
+  "conclusion": "The snapshot is the exact stale request's completion at request+0x10, not a derived Binder-frame guess. Its done/lock/list words are overwritten with live Binder data. Direct stale completion cannot be made safe by timing this window.",
+  "cleanup": {
+    "bpf_terminated": true,
+    "probes_absent": true,
+    "package_uninstalled": true,
+    "staged_helpers_absent": true,
+    "selinux": "Enforcing"
+  }
+}

@@ -122,6 +122,11 @@ done/lock words plus self-linked wait list. The safe-completion hypothesis is
 refuted. Aftervibe is now a kernel disclosure candidate that needs an entirely
 separate write primitive before it can become a root chain.
 
+An exact-address follow-up captured the live request at
+`0xffffffc036483c38` and read precisely `request+0x10`; the same invalid Binder
+pointers were present. The closure therefore does not depend on the earlier
+Binder stack-offset calculation.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

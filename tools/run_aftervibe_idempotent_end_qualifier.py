@@ -172,6 +172,10 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
+    raise Refusal(
+        "direct stale UI_END is retired after the one-racer exact-TID reboot; "
+        "use read-only stale-BEGIN or completion snapshot tooling instead"
+    )
     if not args.execute:
         raise Refusal("refused: add --execute after reviewing the current pstore receipt")
     if not 1 <= args.attempts <= 1000 or args.threads != 1:

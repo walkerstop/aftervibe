@@ -585,6 +585,9 @@ int main(int argc, char **argv)
 		}
 		race_threads = (int)parsed_threads;
 		end_retval = (int)(unsigned int)parsed_retval;
+		fprintf(stderr,
+			"RETIRED_END_SYNC direct stale completion rebooted the reference device\n");
+		return 2;
 	}
 
 	ufd = open("/dev/uinput", O_RDWR | O_NONBLOCK | O_CLOEXEC);

@@ -1,0 +1,27 @@
+{
+  "schema": "aftervibe.one_racer_v8_reboot.v1",
+  "status": "REBOOT_DIRECT_STALE_END_RETIRED",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "previous_boot_id": "6b1bfbb0-a419-4353-b566-5c077e0345e0",
+    "current_boot_id": "16665449-85ed-4b80-8e68-ca0beee94fa8",
+    "current_system_server_pid": 1527,
+    "boot_reason": "reboot",
+    "selinux_after_reboot": "Enforcing",
+    "rootd_after_reboot": false
+  },
+  "inputs": {
+    "main_commit": "ce5ecdba1c858a8e4536d7913339e9957c15eea3",
+    "bpf_sha256": "75D4C3D558CDA948C79A455343F7A7D5EF48759CE888B1AB4A1B86A118F51FBF",
+    "uinput_sha256": "EFDA40631974B23311D172CC3E9602CF9E6AF97B27AF5B67E399C2163E29E5A4",
+    "apk_sha256": "7D84E941AF612715E1FC2E5276D473CD8768A7744FBBA3E3761591F64B25F547",
+    "threads": 1,
+    "retval": "0x0d5c2640"
+  },
+  "incident_receipt_sha256": "73A735C9E8C1F69D484DC3F86015E1034E6C1C6395277220CD73132B6EE01E56",
+  "stage0_receipt_sha256": "E8C09F84BFDAF4425A571F2B256B8BD88AF038BE3B139477A7B2F593AD461B14",
+  "bugreport_sha256": "ACEACDE7FF18548A8A43EB0F3569C745F0D0833C34D5D2507E1D4AA0313B8891",
+  "terminal": "The receiver broadcast began but never completed. No helper or BPF terminal was available; Oracle rebooted. No write PASS is claimed.",
+  "conclusion": "One racer, a zero-valued legitimate END, and an exact uploader-TID Binder window did not make direct stale completion safe. UI_END_FF_UPLOAD exploitation is retired."
+}

@@ -227,6 +227,16 @@ receiver and helper both passed. No stale worker ran. Receipt:
 Next is at most one separately reviewed one-racer idempotent qualification.
 Do not reuse the eight-racer package or any process-wide Binder-window receipt.
 
+That one-racer qualification was executed once and rebooted Oracle before the
+receiver or helper returned. It used the exact uploader TID, main retval zero,
+one worker, and the idempotent current lock low word. There is still no write
+PASS. This disproves the claim that timing/TID corrections alone make stale
+END safe. Both the helper mode and host orchestrator are now hard-retired.
+
+Do not run another `UI_END_FF_*` against a stale request. Continue only with
+the proved BEGIN disclosure or read-only rooted completion-layout snapshots.
+Any write continuation must avoid `complete()` on reused stack bytes.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

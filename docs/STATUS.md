@@ -108,6 +108,12 @@ normal control captured TID 3491 with exactly one request/completion and no
 wait, timeout, ack or pending state. No stale END has run under this corrected
 design yet.
 
+The corrected one-racer stale END was then run exactly once. Oracle rebooted
+before the receiver/helper terminal despite exact uploader-TID binding and a
+zero-valued legitimate completion. No PASS is claimed. Direct stale
+`UI_END_FF_*` is now hard-retired in both the helper and orchestrator. The only
+live Aftervibe memory primitive remains the controlled stale-BEGIN disclosure.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

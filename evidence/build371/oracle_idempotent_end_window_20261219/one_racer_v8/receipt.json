@@ -1,0 +1,22 @@
+{
+  "schema": "aftervibe.idempotent_end_qualifier.v1",
+  "status": "AMBIGUOUS",
+  "device": {
+    "build": "53145330037100520",
+    "boot_id": "6b1bfbb0-a419-4353-b566-5c077e0345e0",
+    "selinux": "Permissive",
+    "system_server_pid": 1525,
+    "root_transport": "client"
+  },
+  "inputs": {
+    "bpf_sha256": "75D4C3D558CDA948C79A455343F7A7D5EF48759CE888B1AB4A1B86A118F51FBF",
+    "uinput_sha256": "EFDA40631974B23311D172CC3E9602CF9E6AF97B27AF5B67E399C2163E29E5A4",
+    "apk_sha256": "7D84E941AF612715E1FC2E5276D473CD8768A7744FBBA3E3761591F64B25F547",
+    "pstore_receipt_sha256": "2B4FD81A41D918ED82B530D9E5C05BC7BC37BD7A6B0352DD6D355428890198C5",
+    "threads": 1,
+    "retval": "0x0d5c2640"
+  },
+  "attempts": [],
+  "cleanup_performed": false,
+  "refusal": "command failed rc=255: adb -s 2G0YC1ZF8T0B2C shell am broadcast -W --user 0 -f 0x20 -n dev.mikeybox.aftervibe.qualifier/.QualifierReceiver --ei count 1\nBroadcasting: Intent { flg=0x400020 cmp=dev.mikeybox.aftervibe.qualifier/.QualifierReceiver (has extras) }\n"
+}

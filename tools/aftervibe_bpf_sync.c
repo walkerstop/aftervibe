@@ -37,6 +37,11 @@ struct sync_value {
 	uint64_t start_hits;
 	uint64_t waits;
 	uint64_t timeouts;
+	uint32_t end_done;
+	uint32_t pad2;
+	uint64_t complete_hits;
+	uint64_t release_acks;
+	uint64_t request_starts;
 };
 
 static volatile sig_atomic_t stopping;
@@ -67,6 +72,7 @@ static int perf_event_open(struct perf_event_attr *attr, int cpu)
 #define XADD64(DST, SRC, OFF) I(BPF_STX | BPF_XADD | BPF_DW, DST, SRC, OFF, 0)
 #define JMP_IMM(OP, DST, IMM, OFF) I(BPF_JMP | OP | BPF_K, DST, 0, OFF, IMM)
 #define JMP_REG(OP, DST, SRC, OFF) I(BPF_JMP | OP | BPF_X, DST, SRC, OFF, 0)
+#define JMP_A(OFF) I(BPF_JMP | BPF_JA, 0, 0, OFF, 0)
 #define CALL(HELPER) I(BPF_JMP | BPF_CALL, 0, 0, 0, HELPER)
 #define EXIT() I(BPF_JMP | BPF_EXIT, 0, 0, 0, 0)
 #define LD_MAP_FD(DST, FD) \
@@ -119,15 +125,16 @@ static int make_start_program(int map_fd, int target_tgid)
 		MOV64_REG(BPF_REG_6, BPF_REG_1),
 		CALL(BPF_FUNC_get_current_pid_tgid),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 13),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 14),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 6),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 7),
 		MOV64_IMM(BPF_REG_1, 1),
 		STX_MEM(BPF_W, BPF_REG_0, BPF_REG_1, 0),
+		ST_MEM(BPF_DW, BPF_REG_0, 56, 0),
 		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_6, 8 * 8),
 		STX_MEM(BPF_DW, BPF_REG_0, BPF_REG_1, 8),
 		MOV64_IMM(BPF_REG_1, 1),
@@ -143,14 +150,25 @@ static int make_stop_program(int map_fd, int target_tgid)
 	struct bpf_insn program[] = {
 		CALL(BPF_FUNC_get_current_pid_tgid),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 8),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 19),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 1),
-		ST_MEM(BPF_W, BPF_REG_0, 0, 0),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 12),
+		MOV64_REG(BPF_REG_7, BPF_REG_0),
+		ST_MEM(BPF_H, BPF_REG_10, -48, 0x73),
+		MOV64_IMM(BPF_REG_8, 1000),
+		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_7, 56),
+		JMP_IMM(BPF_JNE, BPF_REG_1, 0, 6),
+		MOV64_REG(BPF_REG_1, BPF_REG_10),
+		ADD64_IMM(BPF_REG_1, -48),
+		MOV64_IMM(BPF_REG_2, 2),
+		CALL(BPF_FUNC_trace_printk),
+		ADD64_IMM(BPF_REG_8, -1),
+		JMP_IMM(BPF_JNE, BPF_REG_8, 0, -8),
+		ST_MEM(BPF_W, BPF_REG_7, 0, 0),
 		MOV64_IMM(BPF_REG_0, 0),
 		EXIT(),
 	};
@@ -168,27 +186,86 @@ static int make_wait_program(int map_fd)
 		CALL(BPF_FUNC_get_current_comm),
 		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_10, -32),
 		LD_IMM64(BPF_REG_2, racer_name),
-		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 18),
+		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 27),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 11),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 20),
+		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_0, 40),
+		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 18),
 		MOV64_REG(BPF_REG_7, BPF_REG_0),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_7, BPF_REG_1, 24),
+		ST_MEM(BPF_H, BPF_REG_10, -48, 0x77),
 		MOV64_IMM(BPF_REG_8, 1000),
 		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 0),
-		JMP_IMM(BPF_JNE, BPF_REG_1, 0, 5),
+		JMP_IMM(BPF_JNE, BPF_REG_1, 0, 9),
+		MOV64_REG(BPF_REG_1, BPF_REG_10),
+		ADD64_IMM(BPF_REG_1, -48),
+		MOV64_IMM(BPF_REG_2, 2),
+		CALL(BPF_FUNC_trace_printk),
 		ADD64_IMM(BPF_REG_8, -1),
-		JMP_IMM(BPF_JNE, BPF_REG_8, 0, -4),
+		JMP_IMM(BPF_JNE, BPF_REG_8, 0, -8),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_7, BPF_REG_1, 32),
+		JMP_A(2),
+		MOV64_IMM(BPF_REG_1, 1),
+		XADD64(BPF_REG_7, BPF_REG_1, 56),
 		MOV64_IMM(BPF_REG_0, 0),
 		EXIT(),
 	};
 	return load_program(program, ARRAY_SIZE(program), "av_end_wait");
+}
+
+static int make_done_program(int map_fd)
+{
+	const uint64_t racer_name = 0x725f646e655f7661ULL;
+	struct bpf_insn program[] = {
+		MOV64_REG(BPF_REG_1, BPF_REG_10),
+		ADD64_IMM(BPF_REG_1, -32),
+		MOV64_IMM(BPF_REG_2, 16),
+		CALL(BPF_FUNC_get_current_comm),
+		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_10, -32),
+		LD_IMM64(BPF_REG_2, racer_name),
+		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 11),
+		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
+		LD_MAP_FD(BPF_REG_1, map_fd),
+		MOV64_REG(BPF_REG_2, BPF_REG_10),
+		ADD64_IMM(BPF_REG_2, -4),
+		CALL(BPF_FUNC_map_lookup_elem),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 4),
+		MOV64_IMM(BPF_REG_1, 1),
+		STX_MEM(BPF_W, BPF_REG_0, BPF_REG_1, 40),
+		MOV64_IMM(BPF_REG_1, 1),
+		XADD64(BPF_REG_0, BPF_REG_1, 48),
+		MOV64_IMM(BPF_REG_0, 0),
+		EXIT(),
+	};
+	return load_program(program, ARRAY_SIZE(program), "av_end_done");
+}
+
+static int make_reset_program(int map_fd, int target_tgid)
+{
+	struct bpf_insn program[] = {
+		CALL(BPF_FUNC_get_current_pid_tgid),
+		RSH64_IMM(BPF_REG_0, 32),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 12),
+		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
+		LD_MAP_FD(BPF_REG_1, map_fd),
+		MOV64_REG(BPF_REG_2, BPF_REG_10),
+		ADD64_IMM(BPF_REG_2, -4),
+		CALL(BPF_FUNC_map_lookup_elem),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 5),
+		ST_MEM(BPF_W, BPF_REG_0, 40, 0),
+		ST_MEM(BPF_DW, BPF_REG_0, 56, 0),
+		MOV64_IMM(BPF_REG_1, 1),
+		XADD64(BPF_REG_0, BPF_REG_1, 64),
+		MOV64_IMM(BPF_REG_0, 0),
+		EXIT(),
+	};
+	return load_program(program, ARRAY_SIZE(program), "av_req_reset");
 }
 
 static int write_file(const char *path, const char *text, int append)
@@ -274,6 +351,8 @@ static void remove_probes(void)
 	write_file(TRACEFS "/kprobe_events", "-:aftervibe_sync/br_start\n", 1);
 	write_file(TRACEFS "/kprobe_events", "-:aftervibe_sync/br_stop\n", 1);
 	write_file(TRACEFS "/kprobe_events", "-:aftervibe_sync/end_wait\n", 1);
+	write_file(TRACEFS "/kprobe_events", "-:aftervibe_sync/end_done\n", 1);
+	write_file(TRACEFS "/kprobe_events", "-:aftervibe_sync/request_start\n", 1);
 }
 
 int main(int argc, char **argv)
@@ -281,12 +360,16 @@ int main(int argc, char **argv)
 	static const char definitions[] =
 		"p:aftervibe_sync/br_start binder_thread_read+0xf8\n"
 		"p:aftervibe_sync/br_stop binder_thread_read+0x330\n"
-		"p:aftervibe_sync/end_wait uinput_ioctl_handler+0x22c\n";
-	static const char *event_names[] = { "br_start", "br_stop", "end_wait" };
+		"p:aftervibe_sync/end_wait uinput_ioctl_handler+0x22c\n"
+		"p:aftervibe_sync/end_done uinput_ioctl_handler+0x238\n"
+		"p:aftervibe_sync/request_start uinput_dev_upload_effect+0x60\n";
+	static const char *event_names[] = {
+		"br_start", "br_stop", "end_wait", "end_done", "request_start"
+	};
 	struct rlimit limit = { RLIM_INFINITY, RLIM_INFINITY };
 	struct sync_value value;
-	int map_fd = -1, program_fds[3] = { -1, -1, -1 };
-	int event_ids[3];
+	int map_fd = -1, program_fds[5] = { -1, -1, -1, -1, -1 };
+	int event_ids[5];
 	int result = 1;
 	int target_tgid;
 
@@ -301,7 +384,7 @@ int main(int argc, char **argv)
 		fprintf(stderr, "REGISTER_PROBES_FAILED errno=%d\n", errno);
 		goto cleanup;
 	}
-	for (int index = 0; index < 3; index++) {
+	for (int index = 0; index < 5; index++) {
 		event_ids[index] = read_event_id("aftervibe_sync", event_names[index]);
 		if (event_ids[index] < 0) {
 			fprintf(stderr, "READ_EVENT_ID_FAILED event=%s result=%d\n",
@@ -317,9 +400,12 @@ int main(int argc, char **argv)
 	program_fds[0] = make_start_program(map_fd, target_tgid);
 	program_fds[1] = make_stop_program(map_fd, target_tgid);
 	program_fds[2] = make_wait_program(map_fd);
-	if (program_fds[0] < 0 || program_fds[1] < 0 || program_fds[2] < 0)
+	program_fds[3] = make_done_program(map_fd);
+	program_fds[4] = make_reset_program(map_fd, target_tgid);
+	if (program_fds[0] < 0 || program_fds[1] < 0 ||
+			program_fds[2] < 0 || program_fds[3] < 0 || program_fds[4] < 0)
 		goto cleanup;
-	for (int event = 0; event < 3; event++) {
+	for (int event = 0; event < 5; event++) {
 		int error = attach_program(event_ids[event], program_fds[event], 0);
 
 		if (error) {
@@ -330,17 +416,21 @@ int main(int argc, char **argv)
 	}
 	signal(SIGINT, signal_handler);
 	signal(SIGTERM, signal_handler);
-	printf("READY_AFTERVIBE_BPF_SYNC tgid=%d events=3 wait_iterations=1000\n",
+	printf("READY_AFTERVIBE_BPF_SYNC tgid=%d events=5 wait_iterations=1000\n",
 		target_tgid);
 	fflush(stdout);
 	while (!stopping) {
 		if (map_read(map_fd, &value) == 0) {
 			printf("SYNC_STATE flag=%u lock=0x%016llx starts=%llu waits=%llu "
-				"timeouts=%llu\n", value.flag,
+				"timeouts=%llu end_done=%u complete_hits=%llu acks=%llu "
+				"requests=%llu\n", value.flag,
 				(unsigned long long)value.lock_ptr,
 				(unsigned long long)value.start_hits,
 				(unsigned long long)value.waits,
-				(unsigned long long)value.timeouts);
+				(unsigned long long)value.timeouts, value.end_done,
+				(unsigned long long)value.complete_hits,
+				(unsigned long long)value.release_acks,
+				(unsigned long long)value.request_starts);
 			fflush(stdout);
 		}
 		sleep(1);
@@ -350,7 +440,7 @@ int main(int argc, char **argv)
 cleanup:
 	for (int index = 0; index < perf_count; index++)
 		close(perf_fds[index]);
-	for (int index = 0; index < 3; index++)
+	for (int index = 0; index < 5; index++)
 		if (program_fds[index] >= 0)
 			close(program_fds[index]);
 	if (map_fd >= 0)

@@ -96,6 +96,21 @@ This proves load, filtering, map coherence and cleanup. It does not yet prove
 that the wait delay is long enough or that a stale END can be admitted safely.
 Those remain the next bounded rooted-reference experiment.
 
+## First qualification incident
+
+The first idempotent qualification did not establish the primitive. A single
+request admitted no stale duplicate. A later 1,000-request run used the exact
+original pointer low word `0xded7ea40` and an updated BPF ack handshake, but the
+known Oracle wireless endpoint disappeared before any terminal helper or BPF
+receipt. No altered target value was requested, yet a synchronization miss can
+still let `complete()` observe bytes outside the safe interval.
+
+The experiment is frozen as `RECOVERY_REQUIRED_OFFLINE`. Prior-boot kernel
+evidence and the retained BPF log must identify whether a wait timed out, an
+ack was missed, or the assumed completion lifetime was wrong. The current
+helpers are non-replayable until timeout behavior is fail-contained. This
+incident is not evidence of a successful 32-bit write or wrong-lock primitive.
+
 ## Portability note
 
 This geometry is build-371/Quest-3 specific. Quest 2 has the same source race,

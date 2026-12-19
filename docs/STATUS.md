@@ -50,6 +50,14 @@ safe interval is `binder_thread_read+0xf8..+0x330`. This could first prove an
 idempotent write and later substitute `outer_lock`, creating a wrong-lock
 critical section. It has not been executed and is not stock-authorized.
 
+The first rooted idempotent-END qualification did **not** pass. A one-request
+admission produced no stale duplicate. The subsequent 1,000-request attempt
+used the original lock-pointer low word `0xded7ea40` but Oracle dropped offline
+before either helper produced a terminal receipt. The lane is frozen pending
+prior-boot pstore/ramoops and retained BPF counter recovery. No write, wrong-lock
+primitive, UID 0 or SELinux change may be inferred, and the staged helpers must
+not be replayed unchanged.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

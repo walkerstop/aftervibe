@@ -1,0 +1,38 @@
+{
+  "schema": "aftervibe.idempotent_end_incident.v1",
+  "status": "RECOVERY_REQUIRED_OFFLINE",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build_before": "53145330037100520",
+    "boot_id_before": "1bf0149a-5654-4552-b772-b124471a580f",
+    "selinux_before": "Enforcing",
+    "system_server_pid_before": 1555
+  },
+  "staged": {
+    "bpf_helper_sha256": "86366AF70C7FB849E4E6B2F8AEF461FCA3D24327E42B9B4AB7BEA8075E655972",
+    "uinput_helper_sha256": "EE6FBE81E034DCD6FEE10C212A1CC37C1BCE18D0C8CDBB7586AB8B14C38ED60F",
+    "apk_sha256": "A1188B2BE7071EBEA4DAFBF80CDEB31EE80A5F049FA4F23282A1ABA5C21A052D",
+    "target_uploads": 1000,
+    "end_racer_threads": 8,
+    "retval_low32": "0xded7ea40",
+    "retval_intent": "idempotent original binder_proc.inner_lock pointer low word"
+  },
+  "observed": {
+    "app_start_returned_terminal": false,
+    "uinput_helper_terminal_receipt": false,
+    "bpf_terminal_receipt": false,
+    "wireless_adb_disconnected": true,
+    "write_pass_proved": false,
+    "wrong_lock_proved": false,
+    "uid0_proved": false,
+    "selinux_permissive_proved": false,
+    "prior_one_request_sync_log_sha256": "978E1274DCAB0F0E48E5A9676D9A71406F400FE1921E7FCFA3AE0907F39C1E73"
+  },
+  "required_next": [
+    "recover prior-boot pstore/ramoops/last-kmsg before any retry",
+    "recover retained /data/local/tmp/aftervibe_sync_live2.log if present",
+    "bind the crash instruction and BPF waits/timeouts/acks counters",
+    "redesign synchronizer so timeout cannot release a stale END",
+    "never replay the current helpers unchanged"
+  ]
+}

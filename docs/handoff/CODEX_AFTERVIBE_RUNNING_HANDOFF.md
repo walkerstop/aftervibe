@@ -132,6 +132,22 @@ three probes. No uinput request or target write ran. The current 1,000-iteration
 wait program is a functional verifier/attach proof; its delay must still be
 calibrated before the idempotent stale-END test.
 
+### Frozen incident
+
+The first one-request END admission was a clean miss: one successful END,
+25,478 `EINVAL`s, BPF `complete_hits=1`, and no wait/ack/timeout. A v4
+synchronizer then added per-request reset and an ack handshake at the stop of
+the safe window. The 1,000-request run used exact original inner-lock low word
+`0xded7ea40`, BPF SHA `86366AF7...`, and uinput helper SHA `EE6FBE81...`.
+Oracle's wireless ADB disappeared before the app, helper or BPF process emitted
+a terminal result.
+
+Treat this as `RECOVERY_REQUIRED_OFFLINE`, not a write. Do not replay either
+helper. When Oracle returns, the first action is prior-boot
+pstore/ramoops/last-kmsg recovery and `/data/local/tmp/aftervibe_sync_live2.log`
+collection. The synchronizer must be redesigned so a timeout cannot let a
+stale END continue into `complete()`.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

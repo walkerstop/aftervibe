@@ -37,7 +37,7 @@
     "failed_bpf_helper": "/data/local/tmp/aftervibe_sync_86366AF7",
     "failed_uinput_helper": "/data/local/tmp/aftervibe_endsync_EE6FBE81"
   },
-  "next_orchestrator_sha256": "AB7161093F1281F985F8ACB7435B0E9C665F0069BB148F492EB7844BE15F01F1",
+  "next_orchestrator_sha256": "159F122A7D33B3BE9523BB46C93026E9FDFE9053334AE028E97781489363ED38",
   "same_boot_after_root": true,
   "cleanup_performed": false
 }

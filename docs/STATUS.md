@@ -81,9 +81,11 @@ for each single request and checks BPF request/complete/wait/ack/timeout/pending
 counters before allowing another attempt. It requires a current-boot
 `PASS_PSTORE_RECOVERED` receipt and `--execute`; any ambiguity preserves every
 remote artifact. This code is not device-qualified yet.
-The current orchestrator SHA is `AB716109...`; it accepts the live Aftershock
-root-access client as its root transport while still requiring the current-boot
-`PASS_PSTORE_RECOVERED` receipt.
+The current orchestrator SHA is `159F122A...`; it accepts the live Aftershock
+root-access client as its root transport, supports explicit Permissive
+rooted-reference instrumentation, precreates rootd log files as shell, and
+force-stops the one-shot app between isolated attempts. It still requires the
+current-boot `PASS_PSTORE_RECOVERED` receipt.
 
 The pending-waiter BPF fix is now qualified without uinput. Because shell-domain
 root cannot access tracefs under Enforcing, exact Aftershock `stage=0 nopost=1`

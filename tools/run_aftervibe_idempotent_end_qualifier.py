@@ -72,7 +72,7 @@ def adb(serial: str, *args: str, timeout: float = 30, check: bool = True) -> str
 
 def root(serial: str, command: str, transport: str, timeout: float = 30) -> str:
     if transport == "client":
-        return adb(serial, "shell", f"{ROOT_CLIENT} sh -c {shlex.quote(command)}",
+        return adb(serial, "shell", f"{ROOT_CLIENT} {shlex.quote(command)}",
                    timeout=timeout)
     if transport == "su":
         return adb(serial, "shell", "su", "-c", command, timeout=timeout)
@@ -131,8 +131,8 @@ def preflight(args: argparse.Namespace) -> dict[str, str | int]:
     system_server = int(adb(args.serial, "shell", "pidof", "system_server"))
     if build != args.expected_build:
         raise Refusal(f"build mismatch: {build} != {args.expected_build}")
-    if mode != "Enforcing":
-        raise Refusal(f"expected Enforcing, got {mode}")
+    if mode != args.expected_mode:
+        raise Refusal(f"expected {args.expected_mode}, got {mode}")
     client_identity = adb(args.serial, "shell", f"{ROOT_CLIENT} id", check=False)
     if "uid=0(root)" in client_identity:
         root_transport = "client"
@@ -159,6 +159,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--serial", required=True)
     parser.add_argument("--expected-build", default="53145330037100520")
+    parser.add_argument("--expected-mode", choices=("Enforcing", "Permissive"),
+                        default="Enforcing")
     parser.add_argument("--pstore-receipt", type=Path, required=True)
     parser.add_argument("--bpf", type=Path, default=DEFAULT_BPF)
     parser.add_argument("--uinput", type=Path, default=DEFAULT_UINPUT)
@@ -193,8 +195,11 @@ def main() -> int:
         adb(args.serial, "push", str(args.uinput), remote_uinput)
         adb(args.serial, "shell", "chmod", "755", remote_bpf, remote_uinput)
         adb(args.serial, "install", "-r", str(args.apk), timeout=60)
+        adb(args.serial, "shell", "rm", "-f", remote_log)
+        adb(args.serial, "shell", "touch", remote_log)
+        adb(args.serial, "shell", "chmod", "666", remote_log)
         command = (
-            f"rm -f {remote_log}; {remote_bpf} {state['system_server_pid']} "
+            f"{remote_bpf} {state['system_server_pid']} "
             f"> {remote_log} 2>&1 & echo $!"
         )
         pid_text = root(args.serial, command, str(state["root_transport"]))
@@ -217,6 +222,7 @@ def main() -> int:
             )
 
         for ordinal in range(1, args.attempts + 1):
+            adb(args.serial, "shell", "am", "force-stop", PACKAGE, check=False)
             helper = subprocess.Popen(
                 ["adb", "-s", args.serial, "shell", remote_uinput,
                  "--service-end-sync", str(args.threads), hex(args.retval)],

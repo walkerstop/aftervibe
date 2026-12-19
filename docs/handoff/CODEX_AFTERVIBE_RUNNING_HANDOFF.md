@@ -172,12 +172,16 @@ It is unqualified and cannot run until pstore is recovered.
 
 The dangerous rapid END mode was removed from the rebuilt uinput helper
 (`3D99ACB4...`). The new host orchestrator
-`tools/run_aftervibe_idempotent_end_qualifier.py` (SHA `AB716109...`) creates a
+`tools/run_aftervibe_idempotent_end_qualifier.py` (SHA `159F122A...`) creates a
 fresh helper/device for each one-request attempt. It advances only when
 `flag=0`, `pending=0`, `timeouts=0`, request delta is exactly one, and every
 wait has an ack and accounted completion. It also requires a current-boot
 `PASS_PSTORE_RECOVERED` receipt plus explicit `--execute`. It can use the live
 Aftershock root-access client, so Magisk/su is not required.
+It also has an explicit `--expected-mode Permissive` reference mode, precreates
+rootd output files under the shell UID, and force-stops the app before every
+one-shot start; these close three host-side false-failure paths found before
+live execution.
 
 BPF v5 has now passed its no-uinput qualification. Exact Aftershock stage 0
 temporarily lowered Enforcing because shell-domain root cannot register tracefs

@@ -1,0 +1,4 @@
+work/
+*.idsig
+__pycache__/
+*.pyc

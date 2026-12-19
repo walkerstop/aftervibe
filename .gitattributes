@@ -1,0 +1,5 @@
+*.apk binary
+*.bin binary
+*.png binary
+*.zip binary
+*.elf binary

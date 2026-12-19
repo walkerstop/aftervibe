@@ -1,0 +1,107 @@
+# Quest uinput force-feedback request lifetime audit
+
+Date: 2026-12-19 (-07:00)  
+Owner: Codex_Next  
+Status: **Aftervibe candidate; present on Quest 3 and the published Quest 2 kernel branch; no assigned CVE or public root exploit found; root exploitability unproved**
+
+## Result
+
+Quest build 371 contains the force-feedback request lifetime race publicly
+described on the Linux input list in October and revised on December 15, 2026.
+`uinput_dev_upload_effect()` and `uinput_dev_erase_effect()` publish pointers to
+stack-local `struct uinput_request` objects in `udev->requests[]`.  The four
+`UI_BEGIN_FF_*` / `UI_END_FF_*` handlers look those pointers up and dereference
+them without holding `requests_lock`.  The submitter can concurrently complete,
+remove the slot and return, after which a handler can read or write the returned
+kernel-stack frame.  `UI_END_FF_*` reaches `complete(&req->done)` through that
+stale pointer.
+
+This is not yet a Quest root exploit.  Public reports demonstrate KASAN crashes
+and kernel stalls, not controlled read/write, UID 0 or SELinux Permissive.  The
+object is on another task's kernel stack, so a useful continuation requires a
+repeatable post-return stack reuse and a way to turn the fixed-offset
+`req->retval` / `complete()` accesses into a controlled primitive.
+
+## CVE and public-exploit status
+
+No CVE identifier for this exact race was found in CVE.org, NVD or the Linux
+patch threads as of this review.  Two nearby identifiers are different bugs:
+
+- `CVE-2026-143398` covers late force-feedback teardown after driver unbind;
+- `CVE-2025-40035` covers uninitialized compat-structure padding disclosure.
+
+The October patch and November test report are public and describe an easy
+crash reproducer.  No public privilege-escalation exploit, turnkey root chain,
+or entry in the local banked public-root inventory was found.  Therefore this
+is best classified as **publicly described but not CVE-assigned or weaponized**,
+not as a novel bug and not as an already commoditized root exploit.
+
+References:
+
+- <https://lkml.iu.edu/2610.1/10395.html>
+- <https://lkml.iu.edu/hypermail/linux/kernel/2611.1/03807.html>
+- <https://lkml.iu.edu/2612.1/22447.html>
+
+## Quest 3 and upstream status
+
+The exact public Quest 3 branch remains
+`6252af3ad20beb43a73d3fd39f6a58081af73aa4`, build
+`53145330037100520`, kernel `5.10.252-g3da587732ff5`.  Its
+`drivers/input/misc/uinput.c` has the lockless lookup and unprotected handlers.
+Live build-371 inventory proves ordinary Enforcing ADB shell can open
+`/dev/uinput` read/write and create a force-feedback-capable virtual input
+device. Three cleaned normal-path qualifiers created `input75..77`. The final
+qualifier identified its generated evdev node but received `EACCES` reopening
+that node read/write; shell has read/query access to `/dev/input/event*`, not
+the write access needed to originate `EVIOCSFF`. No FF request or race ran.
+
+The current Android common branches inspected directly also retain the same
+lockless implementation:
+
+| Branch | Fixed lookup present |
+|---|---:|
+| `android12-5.10-lts` | no |
+| `android13-5.10-lts` | no |
+| `android14-5.15-lts` | no |
+
+Their retrieved `uinput.c` content was identical, SHA-256
+`1ECBCD8DC093508999E15C52BF4A03FA4DCFC52645405A379E5738D010FD66C4`.
+The December 15 patch was still under review, so a future Meta
+stable rebase may eventually take it, but the branch Meta can rebase from is
+not fixed today.  Re-check the semantic invariant—lookup and request use must
+hold `requests_lock`—on every OTA rather than pinning a whole-file hash.
+
+## Quest 2 portability
+
+Meta's published Quest 2 head
+`5cbc7f6969214ac13a3cedab15d5000b482ff03a` is kernel `4.19.325` and
+contains the same lockless request lookup and unprotected handlers.  Exact
+`uinput.c` SHA-256 is
+`99B2FD6CC1C4D1555F42351E93D25DF94E6F3FF17C5D081C3EE28CD82C731C13`.
+The Quest 2 `kona_defconfig` enables both `CONFIG_INPUT_UINPUT=y` and
+`CONFIG_INPUT_EVDEV=y`; the `oculus_hollywood_defconfig` fragment does not
+disable them.
+
+This proves the kernel-side trigger is shared.  It does **not** yet prove that
+every shipping Quest 2 build gives stock shell read/write access to both the
+uinput control node and the generated evdev node.  That exact policy/DAC check
+is the remaining Quest 2 reachability item.  Exploitation will probably need
+separate 4.19 and 5.10 arm64 stack-layout profiles even if the trigger and the
+Aftermath finishing phase are shared.
+
+## Next work
+
+1. Qualify the remaining stock trigger: an ordinary app with the normal
+   `VIBRATE` permission selects the exact shell-created input device through
+   `InputDevice.getVibrator()`. Privileged InputManager must perform the single
+   legitimate upload. The uinput owner completes it exactly once. No duplicate
+   completion or race is allowed at this stage.
+2. Recover exact arm64 frame layouts for `uinput_request_submit()`, the evdev
+   upload caller and `uinput_ioctl_handler()` from the deployed kernel image.
+3. On a recoverable rooted reference only, instrument request publication,
+   completion, slot release and the submitting task's next syscall to measure
+   the stale interval and stack reuse before attempting any fault-capable race.
+4. Demand a controlled read or write—not a reboot—before handing the result to
+   Aftermath.  Keep Quest 2 and Quest 3 profiles separate until their compiled
+   frames are proved congruent.
+

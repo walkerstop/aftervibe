@@ -24,10 +24,11 @@ post-root environment.
   unfixed; the proposed fix was still under review.
 - No CVE assignment for this exact race and no public UID-0/root exploit were
   found. Public reports demonstrate crashes, not weaponization.
-- Build-371 stock shell can create the FF-capable uinput device, but SELinux
-  blocks direct write-open of its generated evdev node. The active qualifier
-  is testing whether ordinary-app `InputDevice.getVibrator()` can make
-  privileged InputManager perform the legitimate upload.
+- Build-371 stock shell can create the FF-capable uinput device. SELinux blocks
+  direct shell write-open of its generated evdev node, but the complete stock
+  initiation is now proved: an ordinary `VIBRATE`-only app selected the exact
+  device and privileged InputManager performed one legitimate upload. The
+  shell-owned endpoint completed it once and observed playback start/stop.
 
 The canonical analysis is
 [`docs/reviews/BUILD371_UINPUT_FF_REQUEST_LIFETIME_AUDIT_20261219.md`](docs/reviews/BUILD371_UINPUT_FF_REQUEST_LIFETIME_AUDIT_20261219.md).
@@ -37,7 +38,7 @@ The canonical analysis is
 ```text
 stock shell/app
   -> create FF-capable uinput device
-  -> privileged Android input service performs EVIOCSFF
+  -> privileged Android input service performs EVIOCSFF  [PROVED]
   -> race FF request completion against stack lifetime
   -> controlled kernel read/write or execution
   -> UID 0 + SELinux Permissive
@@ -58,6 +59,8 @@ kernel profiles behind one launcher.
   vibration qualifier.
 - `tools/uinput_ff_normal_qualifier.c` — non-racing uinput request handler.
 - `artifacts/build371/` — exact build-371 qualifier binaries and APKs.
+- `evidence/build371/oracle_aftervibe_inputmanager_trigger_20261219/` — exact
+  normal-path stock-trigger receipt and logs.
 
 ## Completion bar
 

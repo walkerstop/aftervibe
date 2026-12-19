@@ -1,0 +1,2 @@
+12-19 01:39:23.564 17947 17980 I AVQUAL  : READY deviceId=56 name=Codex uinput FF normal qualifier
+12-19 01:39:23.966 17947 17980 I AVQUAL  : PASS oneShot=true cancel=true deviceId=56

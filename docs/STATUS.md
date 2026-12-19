@@ -16,19 +16,21 @@ public root exploit is known. Root exploitability is unproved.
 - Quest 3 stock shell: `/dev/uinput` read/write and device creation work.
 - Quest 3 stock shell: generated event node is identifiable but read/write open
   is denied under Enforcing; direct shell `EVIOCSFF` is not the trigger.
+- Quest 3 stock initiation: an ordinary app requesting only the normal
+  `VIBRATE` permission found the exact virtual device as input device 56.
+  Privileged InputManager originated one upload; the shell endpoint completed
+  request 0/effect 0 once and observed playback start and stop. No race ran.
 
 ## Active question
 
-Can an ordinary app use the normal `VIBRATE` permission and
-`InputDevice.getVibrator()` to make privileged InputManager upload one effect to
-the shell-created virtual device? A positive result closes the stock trigger;
-it does not itself invoke the race.
+Can the returned `struct uinput_request` stack frame be reused in a controlled
+way that turns stale BEGIN/END access into disclosure or a targeted kernel
+write? A crash is insufficient.
 
 ## Remaining root work
 
-1. prove the stock service-mediated upload;
-2. recover exact arm64 request/submitting-stack layouts;
-3. measure returned-stack reuse on a rooted reference;
-4. obtain controlled disclosure or write rather than a crash;
-5. convert the primitive to UID 0 and Permissive; and
-6. integrate the current Mikeybox Aftermath finish and turnkey packaging.
+1. recover exact arm64 request/submitting-stack layouts;
+2. measure returned-stack reuse on a rooted reference;
+3. obtain controlled disclosure or write rather than a crash;
+4. convert the primitive to UID 0 and Permissive; and
+5. integrate the current Mikeybox Aftermath finish and turnkey packaging.

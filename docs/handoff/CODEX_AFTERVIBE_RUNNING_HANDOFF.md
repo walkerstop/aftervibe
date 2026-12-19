@@ -31,21 +31,26 @@ Exact cleaned helper hashes:
 - sysfs resolver: `B2F29B8830B27012190EC385D1B2F91E0EFB3D4608B92EFF6398D16201B8C9D3`;
 - evdev resolver: `875E440202419A54FEEF8B84F5218C2532AC0EBF8320A3BD3AC3935B471148D2`.
 
-The current service-trigger helper SHA is
-`2F93B9145E26732EEC46CFCE0300E874CE9563A9B402A2B09D53961C7340A000`.
+The final service-trigger helper SHA is
+`4A22F898FFEF7AB357D115B645E48FA2D4E01915510F08CDA5FD30749E687D8D`.
 The ordinary-app vibrator qualifier APK SHA is
 `BF5D56DBDC691B2E90E4788788DD7F5753C7A809FB88662C366BE5509622003F`.
 
+## Stock trigger result
+
+PASS on Oracle build371, Enforcing, boot
+`1bf0149a-5654-4552-b772-b124471a580f`. The ordinary app found the exact
+device as input device56, called one 200 ms vibration and cancel. Privileged
+InputManager originated the upload. The helper completed exactly request0,
+effect0 and observed playback start/stop. `duplicate_end=false`, `race=false`.
+App/helper/device cleanup is exact; only original event0..3 remain.
+
 ## Next exact action
 
-Run the helper with `--service-trigger` in a foreground ADB shell. It creates
-the unique virtual device and waits for one normal upload. Install/start the
-ordinary app, which finds only that exact device name and requests one 200 ms
-vibration, then cancels. Accept only one upload BEGIN/END, an FF playback start,
-and exact cleanup. There is no duplicate END and no UAF attempt in this stage.
-
-If InputManager does not expose a vibrator for the virtual device, stop and
-audit its capability/permission path; do not bypass Enforcing or run the race.
+Recover the deployed arm64 frames for the submitting evdev upload thread and
+`uinput_ioctl_handler`, then use rooted read-only instrumentation to observe
+request publication, completion, slot release, return, and the same task's next
+syscall. Do not start with duplicate END or a crash loop.
 
 ## Product contract
 

@@ -89,19 +89,30 @@ is the remaining Quest 2 reachability item.  Exploitation will probably need
 separate 4.19 and 5.10 arm64 stack-layout profiles even if the trigger and the
 Aftermath finishing phase are shared.
 
+## Stock InputManager trigger proof
+
+The direct-shell evdev write denial is not a terminal reachability blocker.
+Under Enforcing on build371, an ordinary app requesting only the normal
+`android.permission.VIBRATE` permission found the exact shell-created virtual
+device through `InputManager` as device56 and invoked one 200 ms
+`InputDevice.getVibrator()` request followed by cancel. Privileged InputManager
+originated `EVIOCSFF`; the shell-owned uinput endpoint received and completed
+exactly one `UI_FF_UPLOAD` request0/effect0 and observed playback start and
+stop. No duplicate completion or race ran.
+
+Exact helper SHA-256:
+`4A22F898FFEF7AB357D115B645E48FA2D4E01915510F08CDA5FD30749E687D8D`.
+Exact APK SHA-256:
+`BF5D56DBDC691B2E90E4788788DD7F5753C7A809FB88662C366BE5509622003F`.
+
 ## Next work
 
-1. Qualify the remaining stock trigger: an ordinary app with the normal
-   `VIBRATE` permission selects the exact shell-created input device through
-   `InputDevice.getVibrator()`. Privileged InputManager must perform the single
-   legitimate upload. The uinput owner completes it exactly once. No duplicate
-   completion or race is allowed at this stage.
-2. Recover exact arm64 frame layouts for `uinput_request_submit()`, the evdev
+1. Recover exact arm64 frame layouts for `uinput_request_submit()`, the evdev
    upload caller and `uinput_ioctl_handler()` from the deployed kernel image.
-3. On a recoverable rooted reference only, instrument request publication,
+2. On a recoverable rooted reference only, instrument request publication,
    completion, slot release and the submitting task's next syscall to measure
    the stale interval and stack reuse before attempting any fault-capable race.
-4. Demand a controlled read or write—not a reboot—before handing the result to
+3. Demand a controlled read or write—not a reboot—before handing the result to
    Aftermath.  Keep Quest 2 and Quest 3 profiles separate until their compiled
    frames are proved congruent.
 

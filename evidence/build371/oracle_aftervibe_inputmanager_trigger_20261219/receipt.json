@@ -1,0 +1,27 @@
+{
+  "schema": "aftervibe.inputmanager-trigger.v1",
+  "status": "PASS_STOCK_AFTERVIBE_INPUTMANAGER_TRIGGER",
+  "serial": "2G0YC1ZF8T0B2C",
+  "build": "53145330037100520",
+  "boot_id": "1bf0149a-5654-4552-b772-b124471a580f",
+  "selinux": "Enforcing",
+  "caller": "uid=2000(shell) context=u:r:shell:s0",
+  "helper_sha256": "4A22F898FFEF7AB357D115B645E48FA2D4E01915510F08CDA5FD30749E687D8D",
+  "apk_sha256": "BF5D56DBDC691B2E90E4788788DD7F5753C7A809FB88662C366BE5509622003F",
+  "input_device_id": 56,
+  "uinput_request_id": 0,
+  "effect_id": 0,
+  "playback_start": true,
+  "playback_stop": true,
+  "duplicate_end": false,
+  "race_performed": false,
+  "kernel_fault": false,
+  "cleanup": {
+    "app_absent": true,
+    "helper_absent": true,
+    "virtual_device_absent": true,
+    "original_event_nodes_only": true,
+    "same_boot": true,
+    "selinux_enforcing": true
+  }
+}

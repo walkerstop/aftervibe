@@ -1,0 +1,2 @@
+READY_UINPUT_FF_SERVICE name=Codex_uinput_FF_normal_qualifier sysname=input79
+PASS_UINPUT_FF_SERVICE upload_request=0 effect_id=0 playback_start=true playback_stop=true erase_seen=false duplicate_end=false race=false

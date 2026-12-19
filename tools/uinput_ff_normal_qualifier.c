@@ -42,13 +42,14 @@ static void *ff_worker(void *opaque)
 	return NULL;
 }
 
-static int wait_request(int fd, unsigned int expected, unsigned int *id)
+static int wait_request(int fd, unsigned int expected, unsigned int *id,
+		int timeout_ms)
 {
 	struct pollfd pollfd = { .fd = fd, .events = POLLIN };
 	struct input_event event;
 
 	for (;;) {
-		int ready = poll(&pollfd, 1, 5000);
+		int ready = poll(&pollfd, 1, timeout_ms);
 
 		if (ready < 0)
 			return -errno;
@@ -97,7 +98,7 @@ static int run_service_trigger(int fd, const char *sysname)
 	printf("READY_UINPUT_FF_SERVICE name=Codex_uinput_FF_normal_qualifier "
 		"sysname=%s\n", sysname);
 	fflush(stdout);
-	error = wait_request(fd, UI_FF_UPLOAD, &upload_id);
+	error = wait_request(fd, UI_FF_UPLOAD, &upload_id, 30000);
 	if (error)
 		return error;
 	error = complete_upload_once(fd, upload_id, &effect_id);
@@ -236,7 +237,7 @@ int main(int argc, char **argv)
 	upload.event_fd = efd;
 	if (pthread_create(&thread, NULL, ff_worker, &upload) != 0)
 		goto cleanup;
-	error = wait_request(ufd, UI_FF_UPLOAD, &upload_id);
+	error = wait_request(ufd, UI_FF_UPLOAD, &upload_id, 5000);
 	if (!error)
 		error = complete_upload_once(ufd, upload_id, NULL);
 	if (error) {
@@ -257,7 +258,7 @@ int main(int argc, char **argv)
 	erase.effect_id = upload.effect_id;
 	if (pthread_create(&thread, NULL, ff_worker, &erase) != 0)
 		goto cleanup;
-	error = wait_request(ufd, UI_FF_ERASE, &erase_id);
+	error = wait_request(ufd, UI_FF_ERASE, &erase_id, 5000);
 	if (!error)
 		error = complete_erase_once(ufd, erase_id, upload.effect_id);
 	if (error) {

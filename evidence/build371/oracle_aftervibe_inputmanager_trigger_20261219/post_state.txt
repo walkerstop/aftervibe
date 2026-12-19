@@ -1,0 +1,7 @@
+uid=2000(shell) gid=2000(shell) context=u:r:shell:s0
+Enforcing
+53145330037100520
+1bf0149a-5654-4552-b772-b124471a580f
+helper=ABSENT
+app=ABSENT
+event_nodes=event0,event1,event2,event3

@@ -1,0 +1,55 @@
+{
+  "schema": "aftervibe.idempotent_end_qualifier.v1",
+  "status": "AMBIGUOUS",
+  "device": {
+    "build": "53145330037100520",
+    "boot_id": "f5b17103-3893-4c82-b94d-f5a2aabcaf10",
+    "selinux": "Permissive",
+    "system_server_pid": 1516,
+    "root_transport": "client"
+  },
+  "inputs": {
+    "bpf_sha256": "127EC21C17119202E54FD3A247B42BE8F6F04C86DE61CFE3D9B1C629065C3C9C",
+    "uinput_sha256": "3D99ACB43FCBEA4B88591357721B9E9C28C63A85F2B547EB9366CB5AC726FD5F",
+    "apk_sha256": "7D84E941AF612715E1FC2E5276D473CD8768A7744FBBA3E3761591F64B25F547",
+    "pstore_receipt_sha256": "2DBF4E5EF0D0BBB68EDF8B20530E9DA08D8C51E46CB869870D8B891AA80F32C4",
+    "threads": 8,
+    "retval": "0x0cbe4a40"
+  },
+  "attempts": [
+    {
+      "ordinal": 1,
+      "ready": "READY_UINPUT_FF_END_SYNC name=Codex_uinput_FF_normal_qualifier sysname=input7 target_uploads=1 threads=8 retval=0x0cbe4a40",
+      "broadcast": "Broadcasting: Intent { flg=0x400020 cmp=dev.mikeybox.aftervibe.qualifier/.QualifierReceiver (has extras) }\nBroadcast completed: result=-1, data=\"PASS requests=1 rapid=false cancel=true deviceId=9\"",
+      "helper": {
+        "uploads": 1,
+        "successes": 1,
+        "invalids": 32000,
+        "other_errors": 0,
+        "retval": 213797440
+      },
+      "delta": {
+        "starts": 143,
+        "waits": 0,
+        "timeouts": 0,
+        "complete_hits": 1,
+        "acks": 0,
+        "requests": 1
+      },
+      "terminal": {
+        "flag": 0,
+        "lock": 18446743558527273536,
+        "starts": 281,
+        "waits": 0,
+        "timeouts": 0,
+        "end_done": 1,
+        "complete_hits": 1,
+        "acks": 0,
+        "requests": 1,
+        "pending": 0
+      }
+    }
+  ],
+  "cleanup_performed": false,
+  "refusal": "command failed rc=255: adb -s 2G0YC1ZF8T0B2C shell am broadcast -W --user 0 -f 0x20 -n dev.mikeybox.aftervibe.qualifier/.QualifierReceiver --ei count 1\nBroadcasting: Intent { flg=0x400020 cmp=dev.mikeybox.aftervibe.qualifier/.QualifierReceiver (has extras) }\n"
+}

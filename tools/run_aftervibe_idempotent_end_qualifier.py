@@ -31,7 +31,7 @@ DEFAULT_APK = (
     / "aftervibe_input_vibrator_qualifier.apk"
 )
 PACKAGE = "dev.mikeybox.aftervibe.qualifier"
-ACTIVITY = PACKAGE + "/.MainActivity"
+RECEIVER = PACKAGE + "/.QualifierReceiver"
 ROOT_CLIENT = "/data/local/tmp/zml_finish/root_access_client"
 
 SYNC = re.compile(
@@ -39,7 +39,8 @@ SYNC = re.compile(
     r"starts=(?P<starts>\d+) waits=(?P<waits>\d+) "
     r"timeouts=(?P<timeouts>\d+) end_done=(?P<end_done>\d+) "
     r"complete_hits=(?P<complete_hits>\d+) acks=(?P<acks>\d+) "
-    r"requests=(?P<requests>\d+) pending=(?P<pending>\d+)"
+    r"requests=(?P<requests>\d+) pending=(?P<pending>\d+) "
+    r"target_tid=(?P<target_tid>\d+)"
 )
 HELPER_RESULT = re.compile(
     r"RESULT_UINPUT_FF_END_SYNC uploads=(?P<uploads>\d+) "
@@ -166,15 +167,15 @@ def main() -> int:
     parser.add_argument("--uinput", type=Path, default=DEFAULT_UINPUT)
     parser.add_argument("--apk", type=Path, default=DEFAULT_APK)
     parser.add_argument("--attempts", type=int, default=100)
-    parser.add_argument("--threads", type=int, default=8)
+    parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--retval", type=lambda value: int(value, 0), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     if not args.execute:
         raise Refusal("refused: add --execute after reviewing the current pstore receipt")
-    if not 1 <= args.attempts <= 1000 or not 2 <= args.threads <= 64:
-        raise Refusal("attempts must be 1..1000 and threads 2..64")
+    if not 1 <= args.attempts <= 1000 or args.threads != 1:
+        raise Refusal("attempts must be 1..1000 and threads must be exactly 1")
     for path in (args.pstore_receipt, args.bpf, args.uinput, args.apk):
         if not path.is_file():
             raise Refusal(f"missing file: {path}")
@@ -189,6 +190,7 @@ def main() -> int:
     attempts: list[dict[str, object]] = []
     baseline: dict[str, int] | None = None
     status = "AMBIGUOUS"
+    refusal: str | None = None
 
     try:
         adb(args.serial, "push", str(args.bpf), remote_bpf)
@@ -229,8 +231,10 @@ def main() -> int:
                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             )
             ready, initial, output_queue = readline_with_timeout(helper, 10)
-            adb(args.serial, "shell", "am", "start", "-W", "-n", ACTIVITY,
-                "--ei", "count", "1", timeout=15)
+            broadcast = adb(
+                args.serial, "shell", "am", "broadcast", "-W", "--user", "0",
+                "-f", "0x20", "-n", RECEIVER, "--ei", "count", "1", timeout=15,
+            )
             try:
                 helper.wait(timeout=30)
             except subprocess.TimeoutExpired as error:
@@ -250,6 +254,15 @@ def main() -> int:
                 raise Refusal(f"missing helper terminal on attempt {ordinal}: {helper_text}")
             helper_result = {key: int(value, 16 if key == "retval" else 10)
                              for key, value in match.groupdict().items()}
+            attempt: dict[str, object] = {
+                "ordinal": ordinal,
+                "ready": ready,
+                "broadcast": broadcast,
+                "helper": helper_result,
+            }
+            attempts.append(attempt)
+            if "Broadcast completed: result=-1" not in broadcast:
+                raise Refusal(f"qualifier receiver failed on attempt {ordinal}: {broadcast}")
             if helper_result["other_errors"] or helper_result["uploads"] != 1:
                 raise Refusal(f"helper mismatch on attempt {ordinal}: {helper_result}")
             time.sleep(0.2)
@@ -258,16 +271,12 @@ def main() -> int:
             changes = {key: delta(current, baseline, key) for key in (
                 "starts", "waits", "timeouts", "complete_hits", "acks", "requests"
             )}
-            attempt = {
-                "ordinal": ordinal,
-                "ready": ready,
-                "helper": helper_result,
-                "delta": changes,
-                "terminal": current,
-            }
-            attempts.append(attempt)
+            attempt["delta"] = changes
+            attempt["terminal"] = current
             if current["flag"] or current["pending"]:
                 raise Refusal(f"pending BPF state after attempt {ordinal}: {current}")
+            if current["target_tid"] <= 0:
+                raise Refusal(f"request did not bind an uploader TID on attempt {ordinal}")
             if changes["timeouts"]:
                 raise Refusal(f"BPF timeout on attempt {ordinal}: {changes}")
             if changes["requests"] != 1:
@@ -286,6 +295,8 @@ def main() -> int:
         else:
             status = "SAFE_EXHAUSTED_NO_STALE_END_ADMISSION"
         safe_cleanup = True
+    except Refusal as error:
+        refusal = str(error)
     finally:
         if safe_cleanup:
             adb(args.serial, "shell", "am", "force-stop", PACKAGE, check=False)
@@ -311,10 +322,13 @@ def main() -> int:
         },
         "attempts": attempts,
         "cleanup_performed": safe_cleanup,
+        "refusal": refusal,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt, indent=2))
+    if refusal is not None:
+        raise Refusal(refusal)
     return 0 if status.startswith("PASS_") or status.startswith("SAFE_") else 1
 
 

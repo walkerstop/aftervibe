@@ -1,0 +1,47 @@
+### start 2026-12-19T04:17:27 serial=2G0YC1ZF8T0B2C mode=xhit opts='attempts=3000 any=2'
+### program C:/Users/walke/Documents/Codex/worktrees/aftervibe-main/work/aftershock_v1.1.2_oracle_recovery/extracted/MikeyboxMod/aftershock/zml_udpx md5 b9deb91f4df7af2cfb894e27c691f55f
+### push
+C:/Users/walke/Documents/Codex/worktrees/aftervibe-main/work/aftershock_v1.1.2_oracle_recovery/extracted/MikeyboxMod/aftershock/zml_udpx: 1 file pushed, 0 skipped. 122.3 MB/s (9069232 bytes in 0.071s)
+push rc=0
+C:/Users/walke/Documents/Codex/worktrees/aftervibe-main/work/aftershock_v1.1.2_oracle_recovery/extracted/MikeyboxMod/aftershock/device\zml_root.sh: 1 file pushed, 0 skipped. 3.4 MB/s (937 bytes in 0.000s)
+push rc=0
+b9deb91f4df7af2cfb894e27c691f55f  /data/local/tmp/zml_udpx
+4753a71c70de77a21041da504a81c83b  /data/local/tmp/zml_root
+### before
+boot=6b1bfbb0-a419-4353-b566-5c077e0345e0 enforce=Enforcing su= panic=cat: /proc/sys/kernel/panic: Permission denied
+### run as the shell user, bounded to 180 s
+blocks 65536, under 120 ticks on average 18
+  fast blocks, index:average ticks: 25155:51 25156:52 25157:55 25158:61 25159:63 25160:62 25161:63 25162:48 25163:54 25164:64 25165:49 25167:62 25168:62 25169:65 25170:56 25171:63 25172:64 25175:60
+  the lowest index of all: start 0xffffffd008000000, stride 0x200000
+  candidate 25155 at 0xffffffdc50600000 (17 of 20 blocks above are fast): this block 50 on average; the block below 68 on average, lowest 62 (1.24 times): not an edge
+  candidate 25156 at 0xffffffdc50800000 (16 of 20 blocks above are fast): this block 45 on average; the block below 46 on average, lowest 43 (0.95 times): not an edge
+  candidate 25157 at 0xffffffdc50a00000 (15 of 20 blocks above are fast): this block 47 on average; the block below 47 on average, lowest 43 (0.92 times): not an edge
+  candidate 25158 at 0xffffffdc50c00000 (14 of 20 blocks above are fast): this block 46 on average; the block below 46 on average, lowest 43 (0.94 times): not an edge
+  candidate 25159 at 0xffffffdc50e00000 (13 of 20 blocks above are fast): this block 47 on average; the block below 47 on average, lowest 45 (0.96 times): not an edge
+  candidate 25160 at 0xffffffdc51000000 (12 of 20 blocks above are fast): this block 44 on average; the block below 43 on average, lowest 42 (0.95 times): not an edge
+  candidate 25161 at 0xffffffdc51200000 (11 of 20 blocks above are fast): this block 45 on average; the block below 45 on average, lowest 44 (0.97 times): not an edge
+  candidate 25162 at 0xffffffdc51400000 (10 of 20 blocks above are fast): this block 46 on average; the block below 46 on average, lowest 43 (0.93 times): not an edge
+  candidate 25163 at 0xffffffdc51600000 (9 of 20 blocks above are fast): this block 46 on average; the block below 46 on average, lowest 43 (0.94 times): not an edge
+  candidate 25164 at 0xffffffdc51800000 (8 of 20 blocks above are fast): this block 45 on average; the block below 45 on average, lowest 43 (0.96 times): not an edge
+  candidate 25165 at 0xffffffdc51a00000 (7 of 20 blocks above are fast): this block 46 on average; the block below 45 on average, lowest 42 (0.92 times): not an edge
+  candidate 25167 at 0xffffffdc51e00000 (6 of 20 blocks above are fast): this block 47 on average; the block below 58 on average, lowest 43 (0.92 times): not an edge
+lowest block of the image, its lower edge measured again: 0x0 not found
+the address of the kernel was not found by the scan: give kbase=0x...
+rc=2
+### after
+boot=6b1bfbb0-a419-4353-b566-5c077e0345e0 enforce=Enforcing panic=cat: /proc/sys/kernel/panic: Permission denied core_pattern=cat: /proc/sys/kernel/core_pattern: Permission denied
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+-rw-rw-rw-   1 root   root        57 2026-12-19 03:54 zml_done
+drwxrwxrwx   2 shell  shell     4096 2026-12-19 03:54 zml_finish
+-rw-rw-rw-   1 root   root       598 2026-12-16 20:53 zml_finish_stage1.result
+-rw-rw-rw-   1 root   root       685 2026-12-16 20:54 zml_finish_stage2.result
+-rw-r--r--   1 root   root        18 2026-12-17 18:18 zml_ripc_1816_trace_state.instances.before
+-rw-r--r--   1 root   root         0 2026-12-17 18:18 zml_ripc_1816_trace_state.uprobes.before
+-rw-r--r--   1 root   root        18 2026-12-17 20:25 zml_ripc_2025_state_path.instances.before
+-rw-r--r--   1 root   root         0 2026-12-17 20:25 zml_ripc_2025_state_path.uprobes.before
+-rwxr-xr-x   1 shell  shell      937 2026-12-18 08:28 zml_root
+-rw-rw-rw-   1 root   root      3924 2026-12-19 03:51 zml_root.log
+-rw-rw-rw-   1 root   root         5 2026-12-19 03:51 zml_root.pid
+-rwxr-xr-x   1 shell  shell  9069232 2026-12-18 08:28 zml_udpx
+### new kernel log lines
+### end 2026-12-19T04:17:32

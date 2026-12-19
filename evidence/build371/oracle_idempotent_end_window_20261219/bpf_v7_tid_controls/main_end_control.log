@@ -1,0 +1,6 @@
+READY_AFTERVIBE_BPF_SYNC tgid=1525 events=5 wait_iterations=1000
+SYNC_STATE flag=0 lock=0x0000000000000000 starts=0 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0 target_tid=0
+SYNC_STATE flag=0 lock=0xffffff880d5c2640 starts=104 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0 target_tid=0
+SYNC_STATE flag=0 lock=0xffffff880d5c2640 starts=204 waits=0 timeouts=0 end_done=1 complete_hits=1 acks=0 requests=1 pending=0 target_tid=3491
+SYNC_STATE flag=0 lock=0xffffff880d5c2640 starts=222 waits=0 timeouts=0 end_done=1 complete_hits=1 acks=0 requests=1 pending=0 target_tid=3491
+SYNC_STATE flag=0 lock=0xffffff880d5c2640 starts=226 waits=0 timeouts=0 end_done=1 complete_hits=1 acks=0 requests=1 pending=0 target_tid=3491

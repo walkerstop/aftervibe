@@ -44,6 +44,8 @@ struct sync_value {
 	uint64_t request_starts;
 	uint32_t pending_waiters;
 	uint32_t pad3;
+	uint32_t target_tid;
+	uint32_t pad4;
 };
 
 static volatile sig_atomic_t stopping;
@@ -66,6 +68,7 @@ static int perf_event_open(struct perf_event_attr *attr, int cpu)
 		.off = (OFF), .imm = (IMM) })
 #define MOV64_IMM(DST, IMM) I(BPF_ALU64 | BPF_MOV | BPF_K, DST, 0, 0, IMM)
 #define MOV64_REG(DST, SRC) I(BPF_ALU64 | BPF_MOV | BPF_X, DST, SRC, 0, 0)
+#define MOV32_REG(DST, SRC) I(BPF_ALU | BPF_MOV | BPF_X, DST, SRC, 0, 0)
 #define ADD64_IMM(DST, IMM) I(BPF_ALU64 | BPF_ADD | BPF_K, DST, 0, 0, IMM)
 #define RSH64_IMM(DST, IMM) I(BPF_ALU64 | BPF_RSH | BPF_K, DST, 0, 0, IMM)
 #define LDX_MEM(SZ, DST, SRC, OFF) I(BPF_LDX | BPF_MEM | SZ, DST, SRC, OFF, 0)
@@ -126,14 +129,18 @@ static int make_start_program(int map_fd, int target_tgid)
 	struct bpf_insn program[] = {
 		MOV64_REG(BPF_REG_6, BPF_REG_1),
 		CALL(BPF_FUNC_get_current_pid_tgid),
+		MOV32_REG(BPF_REG_7, BPF_REG_0),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 14),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 17),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 7),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 10),
+		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_0, 80),
+		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 1),
+		JMP_REG(BPF_JNE, BPF_REG_7, BPF_REG_1, 7),
 		MOV64_IMM(BPF_REG_1, 1),
 		STX_MEM(BPF_W, BPF_REG_0, BPF_REG_1, 0),
 		ST_MEM(BPF_DW, BPF_REG_0, 56, 0),
@@ -151,15 +158,19 @@ static int make_stop_program(int map_fd, int target_tgid)
 {
 	struct bpf_insn program[] = {
 		CALL(BPF_FUNC_get_current_pid_tgid),
+		MOV32_REG(BPF_REG_6, BPF_REG_0),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 21),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 24),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 14),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 17),
 		MOV64_REG(BPF_REG_7, BPF_REG_0),
+		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 80),
+		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 1),
+		JMP_REG(BPF_JNE, BPF_REG_6, BPF_REG_1, 13),
 		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 72),
 		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 10),
 		ST_MEM(BPF_H, BPF_REG_10, -48, 0x73),
@@ -190,16 +201,28 @@ static int make_wait_program(int map_fd)
 		CALL(BPF_FUNC_get_current_comm),
 		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_10, -32),
 		LD_IMM64(BPF_REG_2, racer_name),
-		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 30),
+		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 42),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 23),
-		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_0, 40),
-		JMP_IMM(BPF_JEQ, BPF_REG_1, 0, 21),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 35),
 		MOV64_REG(BPF_REG_7, BPF_REG_0),
+		ST_MEM(BPF_H, BPF_REG_10, -48, 0x64),
+		MOV64_IMM(BPF_REG_8, 1000),
+		LDX_MEM(BPF_W, BPF_REG_1, BPF_REG_7, 40),
+		JMP_IMM(BPF_JNE, BPF_REG_1, 0, 10),
+		MOV64_REG(BPF_REG_1, BPF_REG_10),
+		ADD64_IMM(BPF_REG_1, -48),
+		MOV64_IMM(BPF_REG_2, 2),
+		CALL(BPF_FUNC_trace_printk),
+		ADD64_IMM(BPF_REG_8, -1),
+		JMP_IMM(BPF_JNE, BPF_REG_8, 0, -8),
+		MOV64_IMM(BPF_REG_1, 1),
+		XADD64(BPF_REG_7, BPF_REG_1, 32),
+		MOV64_IMM(BPF_REG_0, 0),
+		EXIT(),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_7, BPF_REG_1, 24),
 		ST_MEM(BPF_W, BPF_REG_7, 72, 1),
@@ -228,14 +251,15 @@ static int make_wait_program(int map_fd)
 
 static int make_done_program(int map_fd)
 {
-	const uint64_t racer_name = 0x725f646e655f7661ULL;
+	/* little-endian "av_end_m"; workers remain "av_end_r". */
+	const uint64_t main_name = 0x6d5f646e655f7661ULL;
 	struct bpf_insn program[] = {
 		MOV64_REG(BPF_REG_1, BPF_REG_10),
 		ADD64_IMM(BPF_REG_1, -32),
 		MOV64_IMM(BPF_REG_2, 16),
 		CALL(BPF_FUNC_get_current_comm),
 		LDX_MEM(BPF_DW, BPF_REG_1, BPF_REG_10, -32),
-		LD_IMM64(BPF_REG_2, racer_name),
+		LD_IMM64(BPF_REG_2, main_name),
 		JMP_REG(BPF_JNE, BPF_REG_1, BPF_REG_2, 11),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
@@ -257,17 +281,19 @@ static int make_reset_program(int map_fd, int target_tgid)
 {
 	struct bpf_insn program[] = {
 		CALL(BPF_FUNC_get_current_pid_tgid),
+		MOV32_REG(BPF_REG_6, BPF_REG_0),
 		RSH64_IMM(BPF_REG_0, 32),
-		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 12),
+		JMP_IMM(BPF_JNE, BPF_REG_0, target_tgid, 13),
 		ST_MEM(BPF_W, BPF_REG_10, -4, 0),
 		LD_MAP_FD(BPF_REG_1, map_fd),
 		MOV64_REG(BPF_REG_2, BPF_REG_10),
 		ADD64_IMM(BPF_REG_2, -4),
 		CALL(BPF_FUNC_map_lookup_elem),
-		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 5),
+		JMP_IMM(BPF_JEQ, BPF_REG_0, 0, 6),
 		ST_MEM(BPF_W, BPF_REG_0, 40, 0),
 		ST_MEM(BPF_DW, BPF_REG_0, 56, 0),
 		ST_MEM(BPF_W, BPF_REG_0, 72, 0),
+		STX_MEM(BPF_W, BPF_REG_0, BPF_REG_6, 80),
 		MOV64_IMM(BPF_REG_1, 1),
 		XADD64(BPF_REG_0, BPF_REG_1, 64),
 		MOV64_IMM(BPF_REG_0, 0),
@@ -429,9 +455,9 @@ int main(int argc, char **argv)
 	fflush(stdout);
 	while (!stopping) {
 		if (map_read(map_fd, &value) == 0) {
-			printf("SYNC_STATE flag=%u lock=0x%016llx starts=%llu waits=%llu "
+		printf("SYNC_STATE flag=%u lock=0x%016llx starts=%llu waits=%llu "
 				"timeouts=%llu end_done=%u complete_hits=%llu acks=%llu "
-				"requests=%llu pending=%u\n", value.flag,
+				"requests=%llu pending=%u target_tid=%u\n", value.flag,
 				(unsigned long long)value.lock_ptr,
 				(unsigned long long)value.start_hits,
 				(unsigned long long)value.waits,
@@ -439,7 +465,7 @@ int main(int argc, char **argv)
 				(unsigned long long)value.complete_hits,
 				(unsigned long long)value.release_acks,
 				(unsigned long long)value.request_starts,
-				value.pending_waiters);
+				value.pending_waiters, value.target_tid);
 			fflush(stdout);
 		}
 		sleep(1);

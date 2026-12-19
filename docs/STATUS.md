@@ -94,6 +94,20 @@ windows with `waits/timeouts/end_done/complete_hits/acks/requests/pending` all
 zero, removed every probe/helper, and rootd restored Enforcing on the same boot.
 Receipt: `PASS_BPF_V5_NO_UINPUT.json`.
 
+The subsequent eight-racer qualifier is retired. Request one was a clean miss;
+Oracle rebooted during request two. Same-boot Aftershock recovery found pstore
+empty and no kernel-panic payload, but there is no write PASS. Host audit found
+three functional defects: multiple racers could pass before the completion
+flag, the normal END returned the pointer value rather than zero, and the safe
+window was process-wide instead of bound to the uploader Binder TID.
+
+The corrected design now has a receiver entry independent of display state,
+one racer only, a distinct zero-retval main END, and exact uploader-TID capture.
+Its no-uinput and one-normal-END controls both pass on boot `6b1bfbb0...`; the
+normal control captured TID 3491 with exactly one request/completion and no
+wait, timeout, ack or pending state. No stale END has run under this corrected
+design yet.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

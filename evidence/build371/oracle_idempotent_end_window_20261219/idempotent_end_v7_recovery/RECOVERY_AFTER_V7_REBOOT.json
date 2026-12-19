@@ -1,0 +1,34 @@
+{
+  "schema": "aftervibe.idempotent_end_v7_recovery.v1",
+  "status": "RECOVERED_CONTROLLED_REBOOT_NO_KERNEL_PSTORE",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "previous_boot_id": "f5b17103-3893-4c82-b94d-f5a2aabcaf10",
+    "current_boot_id": "6b1bfbb0-a419-4353-b566-5c077e0345e0",
+    "current_system_server_pid": 1525,
+    "boot_reason": "reboot"
+  },
+  "incident_receipt_sha256": "D992213BA68E2E4905F70D257CE8FC5EEBCFC3E427A38DAC472E059CBD754FC8",
+  "bugreport": {
+    "sha256": "BFB23BF8754AB94DEE427A6347B661296289F7AABABC59CF233B774D279E19CC",
+    "contains_current_pstore_payload": false
+  },
+  "pstore": {
+    "archive_sha256": "9786D7F2AA4AA11CEF120E92386D3642805FA01FD0511CA10C4FBE589BCD536D",
+    "empty": true
+  },
+  "anr_archive": {
+    "sha256": "39FF1297A67E4AC2541A3A27FD68851FDD9B5B226CF8222F37381A85DF3E7897",
+    "current_reboot_trace_present": false,
+    "prior_same-path_trace": "InputManagerService watchdog blocked in EventHub::vibrate EVIOCSFF"
+  },
+  "reroot": {
+    "method": "Mikeybox Aftershock v1.1.2",
+    "kernel_base": "0xffffffdc50600000",
+    "kernel_base_rehearsal": "PASS crash-free, SELinux word read 1",
+    "same_boot": true,
+    "rootd_receipt_status": "PASS_ROOTD_ONLY_NO_PACKAGE_INSTALLED"
+  },
+  "conclusion": "No kernel panic/oops payload persisted. The live design is retired. Multiple racers could pass before end_done, the legitimate END returned the pointer value instead of zero, and the Binder window was process-wide rather than uploader-TID-specific."
+}

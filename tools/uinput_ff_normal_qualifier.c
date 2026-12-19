@@ -190,10 +190,11 @@ static void *end_race_worker(void *opaque)
 }
 
 /*
- * Rooted-reference experiment only. A synchronization miss can execute
- * complete() on unrelated Binder-frame bytes and reboot the device. The
- * 2026-12-19 v4 synchronizer timed out/offlined Oracle; do not run this mode
- * again until prior-boot evidence is bound and timeout becomes fail-contained.
+ * Rooted-reference experiment only. Exactly one worker races the request.  The
+ * synchronizer holds that worker before END until the main thread has completed
+ * the legitimate request, then releases it only inside the measured Binder
+ * window. More than one worker could pass lookup before the first completion
+ * and is therefore forbidden by both this helper and the host orchestrator.
  */
 static int run_service_end_sync(int fd, const char *sysname, int target_uploads,
 		int thread_count, int retval)
@@ -226,7 +227,7 @@ static int run_service_end_sync(int fd, const char *sysname, int target_uploads,
 	}
 	if (error)
 		goto stop;
-	pthread_setname_np(pthread_self(), "av_end_rmain");
+	pthread_setname_np(pthread_self(), "av_end_main");
 	printf("READY_UINPUT_FF_END_SYNC name=Codex_uinput_FF_normal_qualifier "
 		"sysname=%s target_uploads=%d threads=%d retval=0x%08x\n", sysname,
 		target_uploads, thread_count, (unsigned int)retval);
@@ -250,7 +251,8 @@ static int run_service_end_sync(int fd, const char *sysname, int target_uploads,
 		atomic_store_explicit(&race.active_id, (int)id, memory_order_relaxed);
 		atomic_store_explicit(&race.running, true, memory_order_release);
 		nanosleep(&admission, NULL);
-		answer.retval = retval;
+		/* The legitimate completion must preserve the service contract. */
+		answer.retval = 0;
 		if (ioctl(fd, UI_END_FF_UPLOAD, &answer) < 0 && errno != EINVAL) {
 			error = -errno;
 			break;
@@ -438,6 +440,7 @@ static int run_service_trigger(int fd, const char *sysname)
 	bool playback_start = false, playback_stop = false, erase_seen = false;
 	int error, polls;
 
+	pthread_setname_np(pthread_self(), "av_end_main");
 	printf("READY_UINPUT_FF_SERVICE name=Codex_uinput_FF_normal_qualifier "
 		"sysname=%s\n", sysname);
 	fflush(stdout);
@@ -574,7 +577,7 @@ int main(int argc, char **argv)
 		long parsed_threads = strtol(argv[2], &thread_end, 10);
 		unsigned long parsed_retval = strtoul(argv[3], &retval_end, 0);
 
-		if (!thread_end || *thread_end || parsed_threads < 2 || parsed_threads > 64 ||
+		if (!thread_end || *thread_end || parsed_threads != 1 ||
 				!retval_end || *retval_end || parsed_retval > 0xffffffffUL) {
 			fprintf(stderr, "INVALID_END_SYNC threads=%s retval=%s\n",
 				argv[2], argv[3]);

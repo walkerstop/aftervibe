@@ -191,6 +191,42 @@ and `pending` stayed zero. It detached all probes, removed its staged helper,
 and rootd restored Enforcing. This proves the global-delay fix; it does not yet
 authorize or prove an idempotent stale END.
 
+### V7 reboot and corrected V8 boundary
+
+The display-dependent Activity entry was a false host failure: Quest left the
+Activity in `INITIALIZING`, so `onCreate` never ran. The APK now exposes an
+explicit `goAsync` receiver. Under Enforcing it completed one ordinary
+InputManager upload and cancellation with no BPF or race.
+
+The next rooted run made one clean request/miss, then rebooted during request
+two. Its receipt is durable. The new boot reported `bootreason=reboot`; direct
+same-boot Aftershock recovery found pstore empty again. There is no idempotent
+write PASS. The old design is retired for three concrete reasons:
+
+1. eight workers could all pass the `end_done == 0` check before any worker set
+   it, so multiple ENDs could enter the supposedly first-completion path;
+2. the legitimate main END used the kernel-pointer low word as its retval
+   instead of zero; and
+3. the Binder window was filtered by system_server TGID only, even though the
+   stale request belongs to one exact uploader TID's stack.
+
+The corrected host boundary uses exactly one racer, names the legitimate
+thread `av_end_main`, completes it with retval zero, holds the racer until that
+main END is done, and records the uploader TID at request start. Binder start
+and stop probes accept either any thread before a request exists or only that
+exact TID afterward. BPF SHA `75D4C3D5...`, helper SHA `EFDA4063...`, and APK
+SHA `7D84E941...` are current.
+
+This corrected state has two non-racing live proofs on the new boot. With no
+uinput it observed 628 Binder starts and every request/END/wait counter zero.
+With one normal request it captured uploader TID 3491, `end_done=1`,
+`complete_hits=1`, requests 1, and waits/timeouts/acks/pending all zero. The
+receiver and helper both passed. No stale worker ran. Receipt:
+`bpf_v7_tid_controls/PASS_BPF_V7_TID_CONTROLS.json`.
+
+Next is at most one separately reviewed one-racer idempotent qualification.
+Do not reuse the eight-racer package or any process-wide Binder-window receipt.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

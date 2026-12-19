@@ -1,0 +1,45 @@
+{
+  "schema": "aftervibe.bpf_v7_tid_controls.v1",
+  "status": "PASS_BPF_V7_TID_CONTROLS",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "6b1bfbb0-a419-4353-b566-5c077e0345e0",
+    "system_server_pid": 1525,
+    "selinux": "Permissive"
+  },
+  "inputs": {
+    "bpf_sha256": "75D4C3D558CDA948C79A455343F7A7D5EF48759CE888B1AB4A1B86A118F51FBF",
+    "uinput_sha256": "EFDA40631974B23311D172CC3E9602CF9E6AF97B27AF5B67E399C2163E29E5A4",
+    "apk_sha256": "7D84E941AF612715E1FC2E5276D473CD8768A7744FBBA3E3761591F64B25F547"
+  },
+  "no_uinput": {
+    "log_sha256": "36A653E21E2D4F678286691D0EB3DB955CCADAEDBF4055A805E4EDD22C5F27B2",
+    "lock": "0xffffff880d5c2640",
+    "starts": 628,
+    "waits": 0,
+    "timeouts": 0,
+    "end_done": 0,
+    "complete_hits": 0,
+    "acks": 0,
+    "requests": 0,
+    "pending": 0,
+    "target_tid": 0
+  },
+  "normal_main_end": {
+    "log_sha256": "B5AD06BFD96B4127087FB946C60F8AD9FDF5826900913B34FDC7405419D1B524",
+    "receiver_result": "PASS requests=1 rapid=false cancel=true deviceId=7",
+    "helper_result": "PASS_UINPUT_FF_SERVICE upload_request=0 effect_id=0 playback_start=true playback_stop=true erase_seen=false duplicate_end=false race=false",
+    "lock": "0xffffff880d5c2640",
+    "starts": 226,
+    "waits": 0,
+    "timeouts": 0,
+    "end_done": 1,
+    "complete_hits": 1,
+    "acks": 0,
+    "requests": 1,
+    "pending": 0,
+    "target_tid": 3491
+  },
+  "scope": "No stale END worker ran. This receipt proves verifier/attach/cleanup, exact uploader-TID capture, and the distinct legitimate av_end_main completion only."
+}

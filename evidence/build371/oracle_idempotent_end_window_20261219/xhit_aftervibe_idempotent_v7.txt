@@ -1,0 +1,49 @@
+### start 2026-12-19T04:13:12 serial=2G0YC1ZF8T0B2C mode=xhit opts='attempts=3000 any=2 stage=0 nopost=1'
+### program C:/Users/walke/Documents/Codex/worktrees/aftervibe-main/work/aftershock_v1.1.2_oracle_recovery/extracted/MikeyboxMod/aftershock/zml_udpx md5 b9deb91f4df7af2cfb894e27c691f55f
+### push
+C:/Users/walke/Documents/Codex/worktrees/aftervibe-main/work/aftershock_v1.1.2_oracle_recovery/extracted/MikeyboxMod/aftershock/zml_udpx: 1 file pushed, 0 skipped. 132.3 MB/s (9069232 bytes in 0.065s)
+push rc=0
+C:/Users/walke/Documents/Codex/worktrees/aftervibe-main/work/aftershock_v1.1.2_oracle_recovery/extracted/MikeyboxMod/aftershock/device\zml_root.sh: 1 file pushed, 0 skipped. 2.8 MB/s (937 bytes in 0.000s)
+push rc=0
+b9deb91f4df7af2cfb894e27c691f55f  /data/local/tmp/zml_udpx
+4753a71c70de77a21041da504a81c83b  /data/local/tmp/zml_root
+### before
+boot=f5b17103-3893-4c82-b94d-f5a2aabcaf10 enforce=Enforcing su= panic=cat: /proc/sys/kernel/panic: Permission denied
+### run as the shell user, bounded to 180 s
+blocks 65536, under 120 ticks on average 19
+  fast blocks, index:average ticks: 12687:105 12694:64 12695:62 12696:57 12697:62 12698:55 12699:55 12700:63 12701:49 12702:53 12703:62 12704:54 12706:57 12707:48 12708:55 12709:48 12710:50 12711:61 12714:55
+  the lowest index of all: start 0xffffffd008000000, stride 0x200000
+  candidate 12687 at 0xffffffd639e00000 (13 of 20 blocks above are fast): this block 52 on average; the block below 50 on average, lowest 42 (0.81 times): not an edge
+  candidate 12694 at 0xffffffd63ac00000 (17 of 20 blocks above are fast): this block 67 on average; the block below 467 on average, lowest 446 (6.66 times): the lower edge of the image
+lowest block of the image, its lower edge measured again: 0xffffffd63ac00000
+this headset is Oracle (serial 2G0YC1ZF8T0B2C): xhit runs here only with any=2.
+run: the use-after-free is attempted. This is for a headset that may crash.
+allowed cpus: 4  (1)
+one iteration of the fine delay: 0.43 ns; _text 0xffffffd63ac00000
+the SELinux switch reads 1 (enforcing)
+job 0 (the SELinux word lowered by one through bt_accept_unlink): up to 3000 attempts
+  batch 1: 256 pages made in 34.0 ms, 6448 sockets closed in 56.5 ms, 208 kept
+job 0 (the SELinux word lowered by one through bt_accept_unlink): the effect is there after 122 attempts (120 run together)
+job 0 (the SELinux word lowered by one through bt_accept_unlink) over: 122 attempts, 120 run together, 122 sockets used, 0.2 s
+  when the packet was through after the go, in us: under 200: 1, 200 to 400: 0, 400 to 600: 115, 600 to 800: 2, 800 to 1000: 2, 1000 to 1500: 0, 1500 and more: 0; negative: 0
+  the close of the victim, in us: under 50: 120, 50 to 100: 0, 100 to 200: 0, 200 to 500: 0, 500 to 1000: 0, 1000 and more: 0; the slowest 36; 0 attempt(s) without an allocation because the close ended late
+the kernel writes are done; the steps after them were not asked for (nopost=1).
+setxattr calls: 0 accepted (not expected), 120 refused with EOPNOTSUPP, 0 with EACCES or EPERM, 0 other; 86 sockets left open of 208 kept
+rc=0
+### after
+boot=f5b17103-3893-4c82-b94d-f5a2aabcaf10 enforce=Permissive panic=-1 core_pattern=core
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+-rw-rw-rw-   1 root   root        57 2026-12-19 03:54 zml_done
+drwxrwxrwx   2 shell  shell     4096 2026-12-19 03:54 zml_finish
+-rw-rw-rw-   1 root   root       598 2026-12-16 20:53 zml_finish_stage1.result
+-rw-rw-rw-   1 root   root       685 2026-12-16 20:54 zml_finish_stage2.result
+-rw-r--r--   1 root   root        18 2026-12-17 18:18 zml_ripc_1816_trace_state.instances.before
+-rw-r--r--   1 root   root         0 2026-12-17 18:18 zml_ripc_1816_trace_state.uprobes.before
+-rw-r--r--   1 root   root        18 2026-12-17 20:25 zml_ripc_2025_state_path.instances.before
+-rw-r--r--   1 root   root         0 2026-12-17 20:25 zml_ripc_2025_state_path.uprobes.before
+-rwxr-xr-x   1 shell  shell      937 2026-12-18 08:28 zml_root
+-rw-rw-rw-   1 root   root      3924 2026-12-19 03:51 zml_root.log
+-rw-rw-rw-   1 root   root         5 2026-12-19 03:51 zml_root.pid
+-rwxr-xr-x   1 shell  shell  9069232 2026-12-18 08:28 zml_udpx
+### new kernel log lines
+### end 2026-12-19T04:13:17

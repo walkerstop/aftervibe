@@ -139,6 +139,13 @@ completion, or wait/ack mismatch. It cannot execute without a current-boot
 `PASS_PSTORE_RECOVERED` receipt. The current orchestrator accepts the live
 Aftershock root-access client and does not require Magisk/su.
 
+The pending-waiter fix subsequently passed a no-uinput live qualification.
+With Oracle temporarily Permissive for tracefs access, 58 system_server
+Binder-read windows executed while every waiter/completion/request/pending
+counter remained zero. The helper and probes were removed and Enforcing was
+restored on the same boot. This closes the global-delay regression only; the
+first idempotent stale END remains unproved.
+
 ## Portability note
 
 This geometry is build-371/Quest-3 specific. Quest 2 has the same source race,

@@ -1,0 +1,19 @@
+blocks 65536, under 120 ticks on average 18
+  fast blocks, index:average ticks: 12694:61 12695:64 12696:56 12697:53 12698:59 12699:64 12700:56 12701:65 12702:55 12703:55 12704:55 12706:62 12707:53 12708:63 12709:50 12710:56 12711:48 12714:61
+  the lowest index of all: start 0xffffffd008000000, stride 0x200000
+  candidate 12694 at 0xffffffd63ac00000 (17 of 20 blocks above are fast): this block 67 on average; the block below 468 on average, lowest 445 (6.67 times): the lower edge of the image
+lowest block of the image, its lower edge measured again: 0xffffffd63ac00000
+this headset is Oracle (serial 2G0YC1ZF8T0B2C): xhit runs here only with any=2.
+run: the use-after-free is attempted. This is for a headset that may crash.
+allowed cpus: 4  (1)
+one iteration of the fine delay: 0.43 ns; _text 0xffffffd63ac00000
+the SELinux switch reads 1 (enforcing)
+job 0 (the SELinux word lowered by one through bt_accept_unlink): up to 3000 attempts
+  batch 1: 256 pages made in 21.8 ms, 6448 sockets closed in 65.3 ms, 208 kept
+job 0 (the SELinux word lowered by one through bt_accept_unlink): the effect is there after 34 attempts (31 run together)
+job 0 (the SELinux word lowered by one through bt_accept_unlink) over: 34 attempts, 31 run together, 34 sockets used, 0.1 s
+  when the packet was through after the go, in us: under 200: 1, 200 to 400: 0, 400 to 600: 29, 600 to 800: 0, 800 to 1000: 1, 1000 to 1500: 0, 1500 and more: 0; negative: 0
+  the close of the victim, in us: under 50: 31, 50 to 100: 0, 100 to 200: 0, 200 to 500: 0, 500 to 1000: 0, 1000 and more: 0; the slowest 33; 0 attempt(s) without an allocation because the close ended late
+the kernel writes are done; the steps after them were not asked for (nopost=1).
+setxattr calls: 0 accepted (not expected), 31 refused with EOPNOTSUPP, 0 with EACCES or EPERM, 0 other; 174 sockets left open of 208 kept
+rc=0

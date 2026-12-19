@@ -179,6 +179,14 @@ wait has an ack and accounted completion. It also requires a current-boot
 `PASS_PSTORE_RECOVERED` receipt plus explicit `--execute`. It can use the live
 Aftershock root-access client, so Magisk/su is not required.
 
+BPF v5 has now passed its no-uinput qualification. Exact Aftershock stage 0
+temporarily lowered Enforcing because shell-domain root cannot register tracefs
+probes under policy. On the same boot, v5 recorded live inner lock
+`0xffffff880cbe4a40` and 58 Binder-read windows while every stale-END counter
+and `pending` stayed zero. It detached all probes, removed its staged helper,
+and rootd restored Enforcing. This proves the global-delay fix; it does not yet
+authorize or prove an idempotent stale END.
+
 ## Product contract
 
 If a controlled kernel primitive is obtained, use the current Mikeybox

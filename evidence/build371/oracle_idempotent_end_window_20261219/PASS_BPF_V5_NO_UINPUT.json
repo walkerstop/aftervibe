@@ -1,0 +1,41 @@
+{
+  "schema": "aftervibe.bpf_v5_no_uinput.v1",
+  "status": "PASS_BPF_V5_NO_UINPUT",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "f5b17103-3893-4c82-b94d-f5a2aabcaf10",
+    "system_server_pid": 1516,
+    "mode_before_stage0": "Enforcing",
+    "mode_during_bpf": "Permissive",
+    "mode_after_cleanup": "Enforcing",
+    "root_access_client": "uid=0(root) gid=0(root) groups=0(root) context=u:r:shell:s0"
+  },
+  "inputs": {
+    "bpf_helper_sha256": "127EC21C17119202E54FD3A247B42BE8F6F04C86DE61CFE3D9B1C629065C3C9C",
+    "aftershock_stage0_receipt_sha256": "2B28180D3ECF6E160E7409E098C442840260FCFEC1D9BC16327C981722F6E9D0",
+    "pstore_receipt": "PASS_PSTORE_RECOVERED"
+  },
+  "result": {
+    "inner_lock": "0xffffff880cbe4a40",
+    "safe_window_starts": 58,
+    "waits": 0,
+    "timeouts": 0,
+    "end_done": 0,
+    "complete_hits": 0,
+    "acks": 0,
+    "requests": 0,
+    "pending": 0,
+    "log_sha256": "BCC24A59F805B390384170E5F5AECD7E884A3D998A6DDE080F88E4ED9648DEFA"
+  },
+  "cleanup": {
+    "bpf_process_stopped": true,
+    "probes_absent": true,
+    "staged_bpf_removed": true,
+    "selinux_restored_enforcing": true,
+    "same_boot": true,
+    "same_system_server": true,
+    "uinput_request_created": false,
+    "stale_end_executed": false
+  }
+}

@@ -1,0 +1,20 @@
+READY_AFTERVIBE_BPF_SYNC tgid=1516 events=5 wait_iterations=1000
+SYNC_STATE flag=0 lock=0x0000000000000000 starts=0 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=4 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=9 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=11 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=14 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=16 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=25 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=30 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=33 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=35 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=38 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=40 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=43 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=45 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=48 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=50 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=53 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=55 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0
+SYNC_STATE flag=0 lock=0xffffff880cbe4a40 starts=58 waits=0 timeouts=0 end_done=0 complete_hits=0 acks=0 requests=0 pending=0

@@ -85,6 +85,13 @@ The current orchestrator SHA is `AB716109...`; it accepts the live Aftershock
 root-access client as its root transport while still requiring the current-boot
 `PASS_PSTORE_RECOVERED` receipt.
 
+The pending-waiter BPF fix is now qualified without uinput. Because shell-domain
+root cannot access tracefs under Enforcing, exact Aftershock `stage=0 nopost=1`
+temporarily made Oracle Permissive. BPF v5 then observed 58 system_server safe
+windows with `waits/timeouts/end_done/complete_hits/acks/requests/pending` all
+zero, removed every probe/helper, and rootd restored Enforcing on the same boot.
+Receipt: `PASS_BPF_V5_NO_UINPUT.json`.
+
 ## Remaining root work
 
 1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack

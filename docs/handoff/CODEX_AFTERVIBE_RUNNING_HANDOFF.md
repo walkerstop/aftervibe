@@ -154,6 +154,13 @@ and includes no pstore file. Shell cannot enumerate the live pstore mount;
 direct recovery therefore still needs a no-reboot re-root. The retained sync
 log exists but is zero bytes.
 
+Recovery then completed. The exact v1.1.2 exploit binary won with Oracle's
+required `any=2` option on the same boot, closed its kernel table window, and
+left SELinux Permissive plus the root helper. A rootd-only finishing copy
+produced `PASS_ROOTD_ONLY_NO_PACKAGE_INSTALLED` and client UID 0. Root readback
+proved pstore empty; `pstore_recovered_empty.tar` SHA is `B063F06A...`.
+`PASS_PSTORE_RECOVERED.json` is now the authoritative current-boot prerequisite.
+
 The v4 source defect is concrete: its stop program ran a 1,000-iteration
 trace-printk wait for every system_server Binder-read window, regardless of
 whether a stale-END waiter existed. That can explain a controlled watchdog or
@@ -165,12 +172,12 @@ It is unqualified and cannot run until pstore is recovered.
 
 The dangerous rapid END mode was removed from the rebuilt uinput helper
 (`3D99ACB4...`). The new host orchestrator
-`tools/run_aftervibe_idempotent_end_qualifier.py` (SHA `5027F186...`) creates a
+`tools/run_aftervibe_idempotent_end_qualifier.py` (SHA `AB716109...`) creates a
 fresh helper/device for each one-request attempt. It advances only when
 `flag=0`, `pending=0`, `timeouts=0`, request delta is exactly one, and every
 wait has an ack and accounted completion. It also requires a current-boot
-`PASS_PSTORE_RECOVERED` receipt plus explicit `--execute`. Do not fabricate
-that receipt; direct pstore is still pending root.
+`PASS_PSTORE_RECOVERED` receipt plus explicit `--execute`. It can use the live
+Aftershock root-access client, so Magisk/su is not required.
 
 ## Product contract
 

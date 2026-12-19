@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import queue
 import re
+import shlex
 import subprocess
 import threading
 import time
@@ -31,6 +32,7 @@ DEFAULT_APK = (
 )
 PACKAGE = "dev.mikeybox.aftervibe.qualifier"
 ACTIVITY = PACKAGE + "/.MainActivity"
+ROOT_CLIENT = "/data/local/tmp/zml_finish/root_access_client"
 
 SYNC = re.compile(
     r"SYNC_STATE flag=(?P<flag>\d+) lock=0x(?P<lock>[0-9a-f]+) "
@@ -68,8 +70,13 @@ def adb(serial: str, *args: str, timeout: float = 30, check: bool = True) -> str
     return run("adb", "-s", serial, *args, timeout=timeout, check=check).stdout.strip()
 
 
-def root(serial: str, command: str, timeout: float = 30) -> str:
-    return adb(serial, "shell", "su", "-c", command, timeout=timeout)
+def root(serial: str, command: str, transport: str, timeout: float = 30) -> str:
+    if transport == "client":
+        return adb(serial, "shell", f"{ROOT_CLIENT} sh -c {shlex.quote(command)}",
+                   timeout=timeout)
+    if transport == "su":
+        return adb(serial, "shell", "su", "-c", command, timeout=timeout)
+    raise Refusal(f"unknown root transport: {transport}")
 
 
 def parse_sync(text: str) -> dict[str, int]:
@@ -126,9 +133,14 @@ def preflight(args: argparse.Namespace) -> dict[str, str | int]:
         raise Refusal(f"build mismatch: {build} != {args.expected_build}")
     if mode != "Enforcing":
         raise Refusal(f"expected Enforcing, got {mode}")
-    identity = root(args.serial, "id")
-    if "uid=0(root)" not in identity:
-        raise Refusal(f"root unavailable: {identity}")
+    client_identity = adb(args.serial, "shell", f"{ROOT_CLIENT} id", check=False)
+    if "uid=0(root)" in client_identity:
+        root_transport = "client"
+    else:
+        su_identity = adb(args.serial, "shell", "su", "-c", "id", check=False)
+        if "uid=0(root)" not in su_identity:
+            raise Refusal(f"root unavailable: client={client_identity!r} su={su_identity!r}")
+        root_transport = "su"
     receipt = json.loads(args.pstore_receipt.read_text(encoding="utf-8"))
     if receipt.get("status") != "PASS_PSTORE_RECOVERED":
         raise Refusal("pstore receipt is not PASS_PSTORE_RECOVERED")
@@ -139,6 +151,7 @@ def preflight(args: argparse.Namespace) -> dict[str, str | int]:
         "boot_id": boot,
         "selinux": mode,
         "system_server_pid": system_server,
+        "root_transport": root_transport,
     }
 
 
@@ -184,11 +197,11 @@ def main() -> int:
             f"rm -f {remote_log}; {remote_bpf} {state['system_server_pid']} "
             f"> {remote_log} 2>&1 & echo $!"
         )
-        pid_text = root(args.serial, command)
+        pid_text = root(args.serial, command, str(state["root_transport"]))
         bpf_pid = int(pid_text.splitlines()[-1])
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
-            log = root(args.serial, f"cat {remote_log}")
+            log = root(args.serial, f"cat {remote_log}", str(state["root_transport"]))
             if "READY_AFTERVIBE_BPF_SYNC" in log:
                 candidate = parse_sync(log)
                 if candidate["lock"] and candidate["starts"]:
@@ -234,7 +247,7 @@ def main() -> int:
             if helper_result["other_errors"] or helper_result["uploads"] != 1:
                 raise Refusal(f"helper mismatch on attempt {ordinal}: {helper_result}")
             time.sleep(0.2)
-            log = root(args.serial, f"cat {remote_log}")
+            log = root(args.serial, f"cat {remote_log}", str(state["root_transport"]))
             current = parse_sync(log)
             changes = {key: delta(current, baseline, key) for key in (
                 "starts", "waits", "timeouts", "complete_hits", "acks", "requests"
@@ -272,7 +285,8 @@ def main() -> int:
             adb(args.serial, "shell", "am", "force-stop", PACKAGE, check=False)
             adb(args.serial, "uninstall", PACKAGE, check=False)
             if bpf_pid is not None:
-                root(args.serial, f"kill -TERM {bpf_pid}", timeout=10)
+                root(args.serial, f"kill -TERM {bpf_pid}", str(state["root_transport"]),
+                     timeout=10)
                 time.sleep(0.5)
             adb(args.serial, "shell", "rm", "-f", remote_bpf, remote_uinput, remote_log,
                 check=False)

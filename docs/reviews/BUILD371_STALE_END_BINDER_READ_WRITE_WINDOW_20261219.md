@@ -123,13 +123,21 @@ The rebuilt host-only helper SHA is
 This fix remains unqualified pending direct pstore recovery after no-reboot
 re-rooting.
 
+That recovery is now complete. Exact Aftershock v1.1.2 re-rooted Oracle on the
+same boot, and direct root access found pstore empty. No kernel panic/oops
+payload survived. This is consistent with the identified global-delay defect,
+but it does not distinguish every possible controlled-reboot source. The
+pending-waiter fix still requires a no-uinput qualification before another
+stale-END attempt.
+
 The corresponding uinput helper no longer exposes the rapid multi-generation
 END mode. A new host orchestrator isolates every request in a fresh helper and
 uinput-device lifetime, then requires exact BPF counter closure before another
 attempt. Its refusal conditions are functional: pending waiter, timeout,
 disconnect, missing terminal, request delta other than one, unaccounted
 completion, or wait/ack mismatch. It cannot execute without a current-boot
-`PASS_PSTORE_RECOVERED` receipt.
+`PASS_PSTORE_RECOVERED` receipt. The current orchestrator accepts the live
+Aftershock root-access client and does not require Magisk/su.
 
 ## Portability note
 

@@ -1,0 +1,43 @@
+{
+  "schema": "aftervibe.pstore_recovery.v1",
+  "status": "PASS_PSTORE_RECOVERED",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "product": "eureka",
+    "build": "53145330037100520",
+    "slot": "_a",
+    "boot_id": "f5b17103-3893-4c82-b94d-f5a2aabcaf10",
+    "system_server_pid": 1516,
+    "selinux_at_recovery": "Permissive"
+  },
+  "aftershock": {
+    "release": "mikeybox-mod-v1.1.2",
+    "release_zip_sha256": "0BFD292FC7FB1D1DBFDD90A5C97D84D57DB0DA982B0F3069C8C569D6507077AA",
+    "exploit_sha256": "D32F993239E1DD2E4825E537A2FABB720E0AD801C2928B14C5E816A5B655F30D",
+    "root_wrapper_sha256": "F536D1F84AC13A913ED2ACBBE11D3B0B215BF8FCD06AC1B62D8E2157D741346E",
+    "rootd_finisher_sha256": "602D35BF0E7072B4C7DD9516D03EECE1C98D3E2653FF008FB581B59824A4A20E",
+    "recovery_patches_diff_sha256": "D5F9D03787ADB1BE368882E3F646DD03006BA9CC00226F04C8E19C4DAEA92F85",
+    "xhit_receipt_sha256": "6D521CC1DE705B1218E598CB6FD33EF27270809C585C693B61A4EC846690B8F2",
+    "xhit_status": "PASS_UID0_HELPER_SAME_BOOT",
+    "rootd_finisher": "none",
+    "rootd_receipt_sha256": "3952C1B4C969C2647624BC3D9A7B27FA4DE09931BDC2F2D70A3E79E5B81D80E9",
+    "rootd_status": "PASS_ROOTD_ONLY_NO_PACKAGE_INSTALLED",
+    "root_access_client_id": "uid=0(root) gid=0(root) groups=0(root) context=u:r:shell:s0"
+  },
+  "pstore": {
+    "source": "/sys/fs/pstore",
+    "files": [],
+    "empty": true,
+    "tar_sha256": "B063F06AD8E15FB7B00D4410429E8B98290604029E06FB4C87D2C80B25EA1B24",
+    "tar_size": 1536,
+    "interpretation": "no persistent kernel panic/oops payload survived the controlled reboot"
+  },
+  "retained_incident_files": {
+    "sync_log_size": 0,
+    "failed_bpf_helper": "/data/local/tmp/aftervibe_sync_86366AF7",
+    "failed_uinput_helper": "/data/local/tmp/aftervibe_endsync_EE6FBE81"
+  },
+  "next_orchestrator_sha256": "AB7161093F1281F985F8ACB7435B0E9C665F0069BB148F492EB7844BE15F01F1",
+  "same_boot_after_root": true,
+  "cleanup_performed": false
+}

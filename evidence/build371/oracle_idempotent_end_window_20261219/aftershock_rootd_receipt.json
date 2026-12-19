@@ -1,0 +1,30 @@
+{
+  "schema": "aftershock-finishing-receipt-v1",
+  "serial": "2G0YC1ZF8T0B2C",
+  "finish": "none",
+  "started": "2026-12-19T10:54:51.926342+00:00",
+  "stages": {
+    "push": {
+      "result": "pass",
+      "seconds": 0.631
+    },
+    "rootd": {
+      "result": "pass",
+      "seconds": 1.131
+    }
+  },
+  "build": "53145330037100520",
+  "boot": "f5b17103-3893-4c82-b94d-f5a2aabcaf10",
+  "hashes_on_headset": {
+    "root_access_daemon": "BAF553A50AD361159D07685062B9BC311CA08A04D7CCF3ACD8E3E5FEA4553337",
+    "root_access_client": "1DC370827D2ABE9C556A6059C6922CAA02B65E7BBC2149760D1B664E8B110D1B"
+  },
+  "rootd": {
+    "start": "root_access_daemon ready: @quest64560-root-c193fc19\nrc=0",
+    "pid": "11234",
+    "context": "u:r:shell:s0\u0000",
+    "client_id": "uid=0(root) gid=0(root) groups=0(root) context=u:r:shell:s0"
+  },
+  "status": "PASS_ROOTD_ONLY_NO_PACKAGE_INSTALLED",
+  "finished": "2026-12-19T10:54:53.689686+00:00"
+}

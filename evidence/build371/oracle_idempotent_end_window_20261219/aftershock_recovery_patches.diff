@@ -1,0 +1,41 @@
+diff --git "a/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\device\\root.sh" "b/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\device\\root_pstore_recovery.sh"
+index 07d31d2..f12f65a 100644
+--- "a/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\device\\root.sh"
++++ "b/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\device\\root_pstore_recovery.sh"
+@@ -48,4 +48,4 @@ if [ "$rc" != 0 ]; then
+     exit 3
+ fi
+ echo "=== finishing, $(date '+%H:%M:%S'): receipts in $OUT"
+-python -B "$ROOT/tools/finish.py" --serial "$S" --out "$OUT" --execute
++python -B "$ROOT/tools/finish.py" --serial "$S" --out "$OUT" --finish none --execute
+diff --git "a/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\tools\\finish.py" "b/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\tools\\finish_pstore_recovery.py"
+index 53852c9..90400df 100644
+--- "a/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\tools\\finish.py"
++++ "b/work\\aftershock_v1.1.2_oracle_recovery\\extracted\\MikeyboxMod\\aftershock\\tools\\finish_pstore_recovery.py"
+@@ -43,7 +43,9 @@ ASSETS = HERE.parent / "assets" / "finishing"
+ MANIFEST = json.loads((ASSETS / "MANIFEST.json").read_text(encoding="utf-8"))
+ VENDORED = tuple(e["file"] for e in MANIFEST["entries"])
+ OWN_SCRIPTS = ("stage1_magisk_su.sh", "stage2_zygisk.sh", "stage1_ksu_lkm.sh", "stage2_susfs.sh")
+-KSU_INPUTS = json.loads((ASSETS / "KSU_INPUTS.json").read_text(encoding="utf-8"))["entries"]
++KSU_INPUTS_PATH = ASSETS / "KSU_INPUTS.json"
++KSU_INPUTS = (json.loads(KSU_INPUTS_PATH.read_text(encoding="utf-8"))["entries"]
++              if KSU_INPUTS_PATH.is_file() else [])
+ EXECUTABLES = {"root_access_daemon", "root_access_client", "sl_magisk_core.sh"} | set(OWN_SCRIPTS)
+ DEVICE_DIR = "/data/local/tmp/zml_finish"
+ HELPER_DIR = "/data/local/tmp"
+@@ -222,11 +224,13 @@ def recycle_noncritical_zygote(h: Headset, expected_boot: str) -> dict:
+ 
+ def stage_push(h: Headset, state: dict, out: Path) -> None:
+     expected = {e["file"]: e for e in MANIFEST["entries"]}
++    if state.get("finish") == "none":
++        expected = {name: expected[name] for name in ("root_access_daemon", "root_access_client")}
+     for name, entry in expected.items():
+         if sha256(ASSETS / name) != entry["sha256"]:
+             raise Failure("asset %s differs from the manifest %s. The corrective action is"
+                           " python tools/vendor_finishing.py" % (name, entry["sha256"][:16]))
+-    names = list(VENDORED) + list(OWN_SCRIPTS)
++    names = list(expected) + ([] if state.get("finish") == "none" else list(OWN_SCRIPTS))
+     if state.get("finish") == "ksu":
+         for entry in KSU_INPUTS:
+             path = ASSETS / entry["file"]
+

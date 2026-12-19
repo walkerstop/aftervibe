@@ -65,7 +65,15 @@ SELinux blocks direct pstore access. Source audit found a concrete host-tool
 cause consistent with a controlled reboot: the failed BPF stop program delayed
 every system_server Binder read even when no stale END was pending. The next
 version gates that delay on an explicit pending waiter. Direct pstore still
-must be read after re-rooting Oracle without another reboot.
+had to be read after re-rooting Oracle without another reboot.
+
+That recovery is now complete. Exact Aftershock v1.1.2 won on the first
+properly authorized Oracle run (`any=2`) and stayed on boot `f5b17103...`.
+The rootd-only finisher produced `PASS_ROOTD_ONLY_NO_PACKAGE_INSTALLED`; its
+ordinary client proves UID 0. Direct root enumeration found `/sys/fs/pstore`
+empty, and the archived empty directory is SHA `B063F06A...`. Combined with
+the bugreport's `bootreason=reboot`, there is no persistent kernel panic/oops
+payload. This strengthens—but does not prove—the global Binder-delay diagnosis.
 
 The next host lane is now fail-closed: rapid multi-generation END mode was
 removed. `run_aftervibe_idempotent_end_qualifier.py` uses a new uinput device
@@ -73,6 +81,9 @@ for each single request and checks BPF request/complete/wait/ack/timeout/pending
 counters before allowing another attempt. It requires a current-boot
 `PASS_PSTORE_RECOVERED` receipt and `--execute`; any ambiguity preserves every
 remote artifact. This code is not device-qualified yet.
+The current orchestrator SHA is `AB716109...`; it accepts the live Aftershock
+root-access client as its root transport while still requiring the current-boot
+`PASS_PSTORE_RECOVERED` receipt.
 
 ## Remaining root work
 

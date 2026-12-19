@@ -1,0 +1,120 @@
+[200110.790884] init: Untracked pid 11061 exited with status 0
+[200110.790888] init: Untracked pid 11061 did not have an associated service entry and will not be reaped
+[200110.790902] init: waitpid(11061) returned 11061
+[200111.004407] init: Untracked pid 11064 exited with status 0
+[200111.004416] init: Untracked pid 11064 did not have an associated service entry and will not be reaped
+[200111.004462] init: waitpid(11064) returned 11064
+[200111.007357] init: Untracked pid 11066 exited with status 0
+[200111.007364] init: Untracked pid 11066 did not have an associated service entry and will not be reaped
+[200111.007391] init: waitpid(11066) returned 11066
+[200111.018232] type=1400 audit(1797672994.683:22634): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:vold:s0 tclass=process permissive=0
+[200111.030822] init: Untracked pid 11070 exited with status 1
+[200111.030831] init: Untracked pid 11070 did not have an associated service entry and will not be reaped
+[200111.030859] init: waitpid(11070) returned 11070
+[200111.327092] init: Untracked pid 11074 exited with status 0
+[200111.327113] init: Untracked pid 11074 did not have an associated service entry and will not be reaped
+[200111.327148] init: waitpid(11074) returned 11074
+[200111.327767] init: Untracked pid 11076 exited with status 0
+[200111.327773] init: Untracked pid 11076 did not have an associated service entry and will not be reaped
+[200111.327795] init: waitpid(11076) returned 11076
+[200111.364912] type=1400 audit(1797672995.030:22635): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:keystore:s0 tclass=process permissive=0
+[200111.366001] init: Untracked pid 11079 exited with status 1
+[200111.366008] init: Untracked pid 11079 did not have an associated service entry and will not be reaped
+[200111.366029] init: waitpid(11079) returned 11079
+[200111.505544] init: Untracked pid 11083 exited with status 0
+[200111.505553] init: Untracked pid 11083 did not have an associated service entry and will not be reaped
+[200111.505584] init: waitpid(11083) returned 11083
+[200111.506259] init: Untracked pid 11086 exited with status 0
+[200111.506264] init: Untracked pid 11086 did not have an associated service entry and will not be reaped
+[200111.506281] init: waitpid(11086) returned 11086
+[200111.517947] init: Untracked pid 11089 exited with status 0
+[200111.517956] init: Untracked pid 11089 did not have an associated service entry and will not be reaped
+[200111.517974] init: waitpid(11089) returned 11089
+[200111.518285] init: Untracked pid 11091 exited with status 0
+[200111.518289] init: Untracked pid 11091 did not have an associated service entry and will not be reaped
+[200111.518305] init: waitpid(11091) returned 11091
+[200112.363672] init: Untracked pid 11097 exited with status 0
+[200112.363681] init: Untracked pid 11097 did not have an associated service entry and will not be reaped
+[200112.363732] init: waitpid(11097) returned 11097
+[200112.365711] init: Untracked pid 11103 exited with status 0
+[200112.365718] init: Untracked pid 11103 did not have an associated service entry and will not be reaped
+[200112.365741] init: waitpid(11103) returned 11103
+[200112.366669] init: Untracked pid 11105 exited with status 0
+[200112.366676] init: Untracked pid 11105 did not have an associated service entry and will not be reaped
+[200112.366700] init: waitpid(11105) returned 11105
+[200112.369795] init: Untracked pid 11099 exited with status 0
+[200112.369804] init: Untracked pid 11099 did not have an associated service entry and will not be reaped
+[200112.369832] init: waitpid(11099) returned 11099
+[200112.844899] init: Untracked pid 11112 exited with status 0
+[200112.844907] init: Untracked pid 11112 did not have an associated service entry and will not be reaped
+[200112.844929] init: waitpid(11112) returned 11112
+[200112.853279] init: Untracked pid 11114 exited with status 0
+[200112.853287] init: Untracked pid 11114 did not have an associated service entry and will not be reaped
+[200112.853317] init: waitpid(11114) returned 11114
+[200113.105786] init: Untracked pid 11118 exited with status 0
+[200113.105796] init: Untracked pid 11118 did not have an associated service entry and will not be reaped
+[200113.105814] init: waitpid(11118) returned 11118
+[200113.108184] init: Untracked pid 11120 exited with status 0
+[200113.108191] init: Untracked pid 11120 did not have an associated service entry and will not be reaped
+[200113.108218] init: waitpid(11120) returned 11120
+[200113.129671] init: Untracked pid 11125 exited with status 0
+[200113.129681] init: Untracked pid 11125 did not have an associated service entry and will not be reaped
+[200113.129698] init: waitpid(11125) returned 11125
+[200113.130159] init: Untracked pid 11127 exited with status 0
+[200113.130164] init: Untracked pid 11127 did not have an associated service entry and will not be reaped
+[200113.130184] init: waitpid(11127) returned 11127
+[200113.186100] init: Untracked pid 11130 exited with status 0
+[200113.186110] init: Untracked pid 11130 did not have an associated service entry and will not be reaped
+[200113.186139] init: waitpid(11130) returned 11130
+[200113.187116] init: Untracked pid 11132 exited with status 0
+[200113.187123] init: Untracked pid 11132 did not have an associated service entry and will not be reaped
+[200113.187143] init: waitpid(11132) returned 11132
+[200113.215764] init: Untracked pid 11135 exited with status 0
+[200113.215772] init: Untracked pid 11135 did not have an associated service entry and will not be reaped
+[200113.215793] init: waitpid(11135) returned 11135
+[200113.217340] init: Untracked pid 11137 exited with status 0
+[200113.217349] init: Untracked pid 11137 did not have an associated service entry and will not be reaped
+[200113.217380] init: waitpid(11137) returned 11137
+[200113.490106] logd: logdr: UID=1000 GID=1000 PID=11139 n tail=0 logMask=4 pid=0 start=0ns deadline=0ns
+[200113.769140] logd: logdr: UID=1000 GID=1000 PID=11143 n tail=0 logMask=8 pid=0 start=0ns deadline=0ns
+[200113.965099] logd: logdr: UID=1000 GID=1000 PID=11145 n tail=0 logMask=10000 pid=0 start=0ns deadline=0ns
+[200125.981155] sched: RT throttling activated for cpu 1
+rt_period_timer: expires=200126003333333 now=200125983337865 rt_time=950733794 runtime=950000000 period=1000000000
+potential CPU hogs:
+Thread mrss:camera (1605) Process binder:1400_2 (1400) is running for 570413491 nsec
+	mrss:camera (1605)
+
+[200125.981157] Throttling triggered by thread "mrss:camera" process "binder:1400_2"
+[200125.981191] rt_throttle: process "/system_ext/bin/mrsystemservice"
+[200128.001152] sched: RT throttling activated for cpu 1
+rt_period_timer: expires=200128003333333 now=200128003334733 rt_time=950445599 runtime=950000000 period=1000000000
+potential CPU hogs:
+Thread mrss:camera (1605) Process binder:1400_2 (1400) is running for 67015834 nsec
+	mrss:camera (1605)
+
+[200128.001155] Throttling triggered by thread "mrss:camera" process "binder:1400_2"
+[200128.001183] rt_throttle: process "/system_ext/bin/mrsystemservice"
+[200133.001149] sched: RT throttling activated for cpu 1
+rt_period_timer: expires=200133003333333 now=200133003333981 rt_time=950620064 runtime=950000000 period=1000000000
+potential CPU hogs:
+Thread mrss:camera (1605) Process binder:1400_2 (1400) is running for 73772552 nsec
+	mrss:camera (1605)
+
+[200133.001152] Throttling triggered by thread "mrss:camera" process "binder:1400_2"
+[200133.001177] rt_throttle: process "/system_ext/bin/mrsystemservice"
+[200141.984489] sched: RT throttling activated for cpu 1
+rt_period_timer: expires=200142003333333 now=200141986671699 rt_time=952277406 runtime=950000000 period=1000000000
+potential CPU hogs:
+Thread mrss:camera (1605) Process binder:1400_2 (1400) is running for 894660523 nsec
+	mrss:camera (1605)
+
+[200141.984492] Throttling triggered by thread "mrss:camera" process "binder:1400_2"
+[200141.984525] rt_throttle: process "/system_ext/bin/mrsystemservice"
+[200142.322242] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[200142.322907] init: starting service 'artd'...
+[200142.333136] init: ... started service 'artd' has pid 11353
+[200142.333159] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 476 (/system/bin/servicemanager)
+[200142.345943] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[200142.346915] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[200142.416373] logd: start watching /data/system/packages.list ...
+[200142.416815] logd: ReadPackageList, total packages: 173

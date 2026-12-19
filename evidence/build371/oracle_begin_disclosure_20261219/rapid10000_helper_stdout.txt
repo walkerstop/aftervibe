@@ -1,0 +1,3 @@
+READY_UINPUT_FF_BEGIN_RACE name=Codex_uinput_FF_normal_qualifier sysname=input89 target_uploads=10000 threads=8 rapid=true duplicate_end=false
+RESULT_UINPUT_FF_BEGIN_RACE uploads=1357 successes=14944002 invalids=1118996 other_errors=0 candidate=true duplicate_end=false
+CANDIDATE_UINPUT_FF_BEGIN_DISCLOSURE thread=3 request=0 retval=0 effect_qwords=0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000,0000000000000000 old_qwords=0000000000000000,ffffff886b601200,ffffff880e0eb200,ffffff879496c340,ffffff8781ecc8f0,ffffff87818c1800

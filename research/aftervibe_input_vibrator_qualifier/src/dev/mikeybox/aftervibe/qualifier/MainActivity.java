@@ -40,17 +40,28 @@ public final class MainActivity extends Activity {
             if (vibrator == null || !vibrator.hasVibrator()) {
                 throw new IllegalStateException("target has no vibrator id=" + device.getId());
             }
-            int count = Math.max(1, Math.min(64, getIntent().getIntExtra("count", 1)));
+            boolean rapid = getIntent().getBooleanExtra("rapid", false);
+            int limit = rapid ? 100_000 : 64;
+            int count = Math.max(1, Math.min(limit, getIntent().getIntExtra("count", 1)));
             Log.i(TAG, "READY deviceId=" + device.getId() + " name=" + device.getName()
-                    + " count=" + count);
+                    + " count=" + count + " rapid=" + rapid);
             for (int index = 0; index < count; index++) {
-                int amplitude = 32 + (index % 160);
-                vibrator.vibrate(VibrationEffect.createOneShot(120 + index, amplitude));
-                Thread.sleep(180);
-                vibrator.cancel();
-                Thread.sleep(70);
+                int amplitude = rapid ? 1 + (index % 254) : 32 + (index % 160);
+                long duration = rapid ? 1 + (index % 10) : 120 + index;
+                vibrator.vibrate(VibrationEffect.createOneShot(duration, amplitude));
+                if (rapid) {
+                    if ((index + 1) % 1000 == 0) {
+                        Log.i(TAG, "PROGRESS requests=" + (index + 1));
+                    }
+                } else {
+                    Thread.sleep(180);
+                    vibrator.cancel();
+                    Thread.sleep(70);
+                }
             }
-            Log.i(TAG, "PASS requests=" + count + " cancel=true deviceId=" + device.getId());
+            vibrator.cancel();
+            Log.i(TAG, "PASS requests=" + count + " rapid=" + rapid
+                    + " cancel=true deviceId=" + device.getId());
         } catch (Throwable error) {
             Log.e(TAG, "FAIL", error);
         } finally {

@@ -4,9 +4,10 @@ Last updated: 2026-12-19 by Codex_Next.
 
 ## Headline
 
-The force-feedback request lifetime race is present in the exact Quest 3
-build-371 source and Meta's published Quest 2 kernel branch. No exact CVE or
-public root exploit is known. Root exploitability is unproved.
+Aftervibe now has a controlled kernel-pointer disclosure on rooted Quest 3
+build 371 through the stock-reachable uinput/InputManager path. No stale END,
+kernel write, UID 0 or SELinux transition is proved yet, so it is not a finished
+root exploit.
 
 ## Proven
 
@@ -30,19 +31,22 @@ public root exploit is known. Root exploitability is unproved.
   address.
 - After return, the same TID enters `binder_thread_write`: the stale request is
   exactly at that function's local frame `+0x58`; the stale evdev effect object
-  is at `+0x108`, overlapping saved x27..x22. This gives a concrete potential
-  stale-BEGIN disclosure target, though the race has not yet been executed.
+  is at `+0x108`, overlapping saved x27..x22. This predicted the stale-BEGIN
+  disclosure target that the next result confirms.
+- The stale-BEGIN target is now executed and proved. A rapid BEGIN-only run
+  stopped at upload 1,357 and returned five canonical kernel qwords to the
+  shell. The device, system_server PID, boot and Enforcing mode stayed intact;
+  post-run dmesg contains no kernel fault. Stale END was never issued.
 
 ## Active question
 
-Can the returned `struct uinput_request` stack frame be reused in a controlled
-way that turns stale BEGIN/END access into disclosure or a targeted kernel
-write? A crash is insufficient.
+Can the proved disclosure be converted into a targeted write without invoking
+`complete()` on the invalid Binder-frame overlap? A crash is insufficient.
 
 ## Remaining root work
 
-1. prove a bounded stale-BEGIN result can disclose the deterministic saved
-   register window without faulting the device;
+1. bind the leaked object/pointers exactly and derive stable KASLR/task/stack
+   anchors;
 2. obtain a targeted write rather than only disclosure or a crash;
 3. convert the primitive to UID 0 and Permissive; and
 4. integrate the current Mikeybox Aftermath finish and turnkey packaging.

@@ -164,11 +164,40 @@ Binder-write local `sp+0x68`, whose bytes are ordinary Binder frame pointers,
 not a valid completion object; calling `complete()` there explains the public
 bad-spinlock crashes and is not yet a controlled write.
 
+## Controlled stale-BEGIN disclosure
+
+The first controlled memory effect is now proved on rooted Oracle build 371.
+A rapid normal InputManager producer created distinct legitimate upload
+lifetimes while eight shell threads issued BEGIN only. The helper performed
+exactly one normal END for each request and never issued a duplicate or stale
+END. At upload 1,357 a BEGIN returned a non-effect payload and stopped:
+
+```text
+effect_qwords = 0, 0, 0, 0, 0, 0
+old_qwords = 0,
+  ffffff886b601200, ffffff880e0eb200,
+  ffffff879496c340, ffffff8781ecc8f0,
+  ffffff87818c1800
+```
+
+All five nonzero qwords are canonical kernel addresses. The result arrived
+through the normal upload structure in userspace, not through root memory
+inspection or trace output. Oracle remained on the same boot, system_server
+PID and Enforcing state; the post-run kernel log has no fault. This is a
+controlled kernel disclosure and materially exceeds the public crash harness.
+
+The shape matches the exact compiled overlap: the handler validated the live
+request, then request reuse changed which pointers were loaded/dereferenced.
+The zero effect block and pointer-rich old block are consistent with Binder
+frame locals. BTF shows a pointer-rich 40-byte `thread_info` prefix at the
+front of `task_struct`, but the successful run was intentionally uninstrumented,
+so exact object identity remains a separate read-only binding step.
+
 ## Next work
 
-1. On a recoverable rooted reference only, attempt a bounded stale-BEGIN
-   qualifier targeting the proved Binder saved-register window; stop on the
-   first malformed result and never issue stale END.
-2. Demand a controlled read or write—not a reboot—before handing the result to
+1. Bind the returned pointer source to an exact Binder/task object and derive
+   stable KASLR, task and stack anchors.
+2. Design a targeted write that avoids stale END's invalid `complete()` target.
+3. Demand a controlled write—not a reboot—before handing the result to
    Aftermath.  Keep Quest 2 and Quest 3 profiles separate until their compiled
    frames are proved congruent.

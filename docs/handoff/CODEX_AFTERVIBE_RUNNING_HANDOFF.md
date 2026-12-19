@@ -81,12 +81,30 @@ local SP `0xffffffc01f4a3be0`. Therefore:
 - build-371 `binder_thread_write` saves x27..x22 across the 48-byte interval
   beginning at local `+0x108`.
 
-A stale BEGIN that passes validation before the submitter returns and performs
-its effect dereference after the Binder frame is established can therefore
-return six deterministic callee-saved registers. This is a concrete disclosure
-shape, not yet a proved race primitive. The next action is a bounded rooted
-stale-BEGIN qualifier with immediate stop on any malformed result; do not start
-with stale END/`complete()`, whose overlapped completion is expected to fault.
+A rapid stale-BEGIN qualifier has now proved the memory effect. The successful
+run used helper SHA `3BC857E4...` and APK SHA `A1188B2B...`, stopped at upload
+1,357, and returned:
+
+```text
+effect = [0, 0, 0, 0, 0, 0]
+old = [0,
+       ffffff886b601200, ffffff880e0eb200,
+       ffffff879496c340, ffffff8781ecc8f0,
+       ffffff87818c1800]
+```
+
+Those are five canonical kernel qwords delivered through a successful
+`UI_BEGIN_FF_UPLOAD` result. No stale END was issued, post-run dmesg has no
+kernel fault, and system_server/boot/Enforcing remained exact. The pattern is
+consistent with validation occurring before request reuse and the upload
+pointers being consumed after `binder_thread_write` established its frame.
+The exact object behind the `old` pointer still needs one binding measurement;
+do not overstate it as task_struct until that is proved.
+
+Next: use read-only rooted tracing to bind the leaked pointer source and turn
+the disclosure into stable KASLR/task/stack anchors. Then design a write that
+does not call `complete()` on Binder-frame bytes. Direct stale END remains
+forbidden because its completion overlap is expected to fault.
 
 ## Product contract
 

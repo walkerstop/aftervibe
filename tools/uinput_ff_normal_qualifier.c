@@ -4,7 +4,9 @@
 #include <linux/uinput.h>
 #include <poll.h>
 #include <pthread.h>
+#include <sched.h>
 #include <stdbool.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,6 +21,24 @@ struct worker {
 	int effect_id;
 	int result;
 	bool erase;
+};
+
+struct begin_race {
+	int fd;
+	atomic_int active_id;
+	atomic_bool running;
+	atomic_bool stop;
+	atomic_bool candidate_claimed;
+	atomic_ulong successes;
+	atomic_ulong invalids;
+	atomic_ulong other_errors;
+	struct uinput_ff_upload candidate;
+	int candidate_thread;
+};
+
+struct begin_racer {
+	struct begin_race *race;
+	int index;
 };
 
 static void *ff_worker(void *opaque)
@@ -83,6 +103,143 @@ static int complete_upload_once(int fd, unsigned int id, int *effect_id)
 		*effect_id = upload.effect.id;
 	upload.retval = 0;
 	return ioctl(fd, UI_END_FF_UPLOAD, &upload) < 0 ? -errno : 0;
+}
+
+static void *begin_race_worker(void *opaque)
+{
+	struct begin_racer *racer = opaque;
+	struct begin_race *race = racer->race;
+
+	while (!atomic_load_explicit(&race->stop, memory_order_acquire)) {
+		struct uinput_ff_upload upload;
+		int id;
+
+		if (!atomic_load_explicit(&race->running, memory_order_acquire)) {
+			sched_yield();
+			continue;
+		}
+		id = atomic_load_explicit(&race->active_id, memory_order_relaxed);
+		if (id < 0 || id >= QUALIFIER_MAX_REQUEST_ID)
+			continue;
+		memset(&upload, 0, sizeof(upload));
+		upload.request_id = (unsigned int)id;
+		if (ioctl(race->fd, UI_BEGIN_FF_UPLOAD, &upload) == 0) {
+			atomic_fetch_add_explicit(&race->successes, 1, memory_order_relaxed);
+			if (upload.effect.type != FF_RUMBLE &&
+					!atomic_exchange_explicit(&race->candidate_claimed, true,
+						memory_order_acq_rel)) {
+				race->candidate = upload;
+				race->candidate_thread = racer->index;
+				atomic_store_explicit(&race->stop, true, memory_order_release);
+			}
+		} else if (errno == EINVAL) {
+			atomic_fetch_add_explicit(&race->invalids, 1, memory_order_relaxed);
+		} else {
+			atomic_fetch_add_explicit(&race->other_errors, 1, memory_order_relaxed);
+		}
+	}
+	return NULL;
+}
+
+static void print_effect_qwords(const char *name, const struct ff_effect *effect)
+{
+	const unsigned long long *qwords = (const unsigned long long *)effect;
+	unsigned int index;
+
+	printf("%s=", name);
+	for (index = 0; index < sizeof(*effect) / sizeof(*qwords); index++)
+		printf("%s%016llx", index ? "," : "", qwords[index]);
+}
+
+static int run_service_begin_race(int fd, const char *sysname, int target_uploads,
+		int thread_count, bool rapid)
+{
+	struct begin_race race;
+	struct begin_racer racers[64];
+	pthread_t threads[64];
+	int created = 0, uploads = 0, error = 0;
+	struct timespec pre_end = { .tv_nsec = 1000000 };
+	struct timespec post_end = { .tv_nsec = 5000000 };
+
+	memset(&race, 0, sizeof(race));
+	race.fd = fd;
+	atomic_init(&race.active_id, -1);
+	atomic_init(&race.running, false);
+	atomic_init(&race.stop, false);
+	atomic_init(&race.candidate_claimed, false);
+	atomic_init(&race.successes, 0);
+	atomic_init(&race.invalids, 0);
+	atomic_init(&race.other_errors, 0);
+	for (created = 0; created < thread_count; created++) {
+		racers[created].race = &race;
+		racers[created].index = created;
+		if (pthread_create(&threads[created], NULL, begin_race_worker,
+				&racers[created]) != 0) {
+			error = -errno;
+			break;
+		}
+	}
+	if (error)
+		goto stop;
+	printf("READY_UINPUT_FF_BEGIN_RACE name=Codex_uinput_FF_normal_qualifier "
+		"sysname=%s target_uploads=%d threads=%d rapid=%s duplicate_end=false\n",
+		sysname, target_uploads, thread_count, rapid ? "true" : "false");
+	fflush(stdout);
+	while (uploads < target_uploads &&
+			!atomic_load_explicit(&race.candidate_claimed, memory_order_acquire)) {
+		struct uinput_ff_upload answer;
+		unsigned int id;
+
+		error = wait_request(fd, UI_FF_UPLOAD, &id, 30000);
+		if (error)
+			break;
+		memset(&answer, 0, sizeof(answer));
+		answer.request_id = id;
+		if (ioctl(fd, UI_BEGIN_FF_UPLOAD, &answer) < 0) {
+			error = -errno;
+			break;
+		}
+		if (answer.effect.type != FF_RUMBLE) {
+			error = -EPROTO;
+			break;
+		}
+		atomic_store_explicit(&race.active_id, (int)id, memory_order_relaxed);
+		atomic_store_explicit(&race.running, true, memory_order_release);
+		if (!rapid)
+			nanosleep(&pre_end, NULL);
+		answer.retval = 0;
+		if (ioctl(fd, UI_END_FF_UPLOAD, &answer) < 0) {
+			error = -errno;
+			break;
+		}
+		if (!rapid) {
+			nanosleep(&post_end, NULL);
+			atomic_store_explicit(&race.running, false, memory_order_release);
+			atomic_store_explicit(&race.active_id, -1, memory_order_relaxed);
+		}
+		uploads++;
+	}
+
+stop:
+	atomic_store_explicit(&race.running, false, memory_order_release);
+	atomic_store_explicit(&race.stop, true, memory_order_release);
+	for (int index = 0; index < created; index++)
+		pthread_join(threads[index], NULL);
+	printf("RESULT_UINPUT_FF_BEGIN_RACE uploads=%d successes=%lu invalids=%lu "
+		"other_errors=%lu candidate=%s duplicate_end=false\n",
+		uploads, atomic_load(&race.successes), atomic_load(&race.invalids),
+		atomic_load(&race.other_errors),
+		atomic_load(&race.candidate_claimed) ? "true" : "false");
+	if (atomic_load(&race.candidate_claimed)) {
+		printf("CANDIDATE_UINPUT_FF_BEGIN_DISCLOSURE thread=%d request=%u retval=%d ",
+			race.candidate_thread, race.candidate.request_id, race.candidate.retval);
+		print_effect_qwords("effect_qwords", &race.candidate.effect);
+		printf(" ");
+		print_effect_qwords("old_qwords", &race.candidate.old);
+		printf("\n");
+		return 0;
+	}
+	return error ? error : -ENODATA;
 }
 
 static int complete_erase_once(int fd, unsigned int id, int expected_effect);
@@ -250,7 +407,11 @@ int main(int argc, char **argv)
 	int ufd = -1, efd = -1, error, result = 1;
 	bool service_trigger = argc == 2 && strcmp(argv[1], "--service-trigger") == 0;
 	bool service_trace = argc == 3 && strcmp(argv[1], "--service-trace") == 0;
+	bool begin_race = argc == 4 && strcmp(argv[1], "--service-begin-race") == 0;
+	bool rapid_begin_race = argc == 4 &&
+		strcmp(argv[1], "--service-begin-race-rapid") == 0;
 	int trace_uploads = 0;
+	int race_threads = 0;
 
 	if (service_trace) {
 		char *end = NULL;
@@ -261,6 +422,20 @@ int main(int argc, char **argv)
 			return 2;
 		}
 		trace_uploads = (int)parsed;
+	}
+	if (begin_race || rapid_begin_race) {
+		char *upload_end = NULL, *thread_end = NULL;
+		long parsed_uploads = strtol(argv[2], &upload_end, 10);
+		long parsed_threads = strtol(argv[3], &thread_end, 10);
+
+		if (!upload_end || *upload_end || parsed_uploads < 1 || parsed_uploads > 100000 ||
+				!thread_end || *thread_end || parsed_threads < 2 || parsed_threads > 64) {
+			fprintf(stderr, "INVALID_BEGIN_RACE uploads=%s threads=%s\n",
+				argv[2], argv[3]);
+			return 2;
+		}
+		trace_uploads = (int)parsed_uploads;
+		race_threads = (int)parsed_threads;
 	}
 
 	ufd = open("/dev/uinput", O_RDWR | O_NONBLOCK | O_CLOEXEC);
@@ -301,6 +476,15 @@ int main(int argc, char **argv)
 		error = run_service_trace(ufd, sysname, trace_uploads);
 		if (error)
 			fprintf(stderr, "SERVICE_TRACE_FAILED result=%d\n", error);
+		else
+			result = 0;
+		goto cleanup;
+	}
+	if (begin_race || rapid_begin_race) {
+		error = run_service_begin_race(ufd, sysname, trace_uploads, race_threads,
+			rapid_begin_race);
+		if (error)
+			fprintf(stderr, "SERVICE_BEGIN_RACE_TERMINAL result=%d\n", error);
 		else
 			result = 0;
 		goto cleanup;

@@ -1,0 +1,14 @@
+struct thread_info size 40 (0x28)
+  +0x0000 flags                        unsigned long                            size 8
+  +0x0008 addr_limit                   mm_segment_t                             size 8
+  +0x0010 <anonymous>                  UNION                                    size 8
+  +0x0018 scs_base                     void *                                   size 8
+  +0x0020 scs_sp                       void *                                   size 8
+struct task_struct size 5376 (0x1500)
+  +0x0000 thread_info                  struct thread_info                       size 40
+  +0x0028 state                        VOLATILE                                 size 8
+  +0x0030 stack                        void *                                   size 8
+  +0x0038 usage                        refcount_t                               size 4
+  +0x003c flags                        unsigned int                             size 4
+  +0x0040 ptrace                       unsigned int                             size 4
+  +0x0044 on_cpu                       int                                      size 4

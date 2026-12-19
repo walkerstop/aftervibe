@@ -1,0 +1,70 @@
+{
+  "schema": "aftervibe.begin_disclosure.v1",
+  "status": "PASS_CONTROLLED_KERNEL_POINTER_DISCLOSURE",
+  "device": {
+    "serial": "2G0YC1ZF8T0B2C",
+    "build": "53145330037100520",
+    "boot_id": "1bf0149a-5654-4552-b772-b124471a580f",
+    "selinux_before": "Enforcing",
+    "selinux_after": "Enforcing",
+    "system_server_pid_before": 1555,
+    "system_server_pid_after": 1555
+  },
+  "inputs": {
+    "helper_sha256": "3BC857E466E9864302EEFEAEC3C668C03A35CACE6F8B605716EA4FC960F0D8F9",
+    "apk_sha256": "A1188B2BE7071EBEA4DAFBF80CDEB31EE80A5F049FA4F23282A1ABA5C21A052D",
+    "helper_mode": "--service-begin-race-rapid 10000 8",
+    "app_count": 10000,
+    "app_rapid": true,
+    "stale_end": false,
+    "duplicate_end": false
+  },
+  "result": {
+    "uploads_completed": 1357,
+    "begin_successes": 14944002,
+    "begin_einval": 1118996,
+    "other_errors": 0,
+    "candidate_thread": 3,
+    "request_id": 0,
+    "effect_qwords": [
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000",
+      "0x0000000000000000"
+    ],
+    "old_qwords": [
+      "0x0000000000000000",
+      "0xffffff886b601200",
+      "0xffffff880e0eb200",
+      "0xffffff879496c340",
+      "0xffffff8781ecc8f0",
+      "0xffffff87818c1800"
+    ],
+    "canonical_kernel_qwords": 5,
+    "helper_stdout_sha256": "DACAD916F6E981D3171E6780ADEAA5F746AFE69616114501517958DFA9BE74F7",
+    "post_dmesg_sha256": "B91D8AC4F1B25F1692602772AC5DBFD1A747049F2E839A8EF300D1F32690B84E"
+  },
+  "interpretation": {
+    "controlled_user_return": true,
+    "kernel_pointer_disclosure": true,
+    "shape": "request validated before reuse, then request upload pointers loaded or dereferenced after binder_thread_write frame establishment",
+    "matches_predicted_binder_overlap": true,
+    "exact_old_object_identity": "task_struct_or_task_adjacent_binder_local; further binding required",
+    "kernel_fault": false,
+    "uid0_proved": false,
+    "selinux_permissive_proved": false,
+    "kernel_write_proved": false,
+    "productized": false
+  },
+  "cleanup": {
+    "app_absent": true,
+    "helper_absent": true,
+    "virtual_input_absent": true,
+    "only_original_event_nodes": true,
+    "system_server_unchanged": true,
+    "boot_unchanged": true,
+    "selinux_unchanged": true
+  }
+}

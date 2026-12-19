@@ -12,8 +12,9 @@ post-root environment.
 
 > [!WARNING]
 > Aftervibe is currently a candidate chain, not a finished root exploit. The
-> bug and cross-generation kernel presence are established; a controlled
-> kernel read/write primitive is not.
+> bug, cross-generation kernel presence, stock trigger, deterministic stack
+> reuse, and controlled kernel-pointer disclosure are established. A kernel
+> write, UID 0, and SELinux Permissive are not yet established.
 
 ## Current result
 
@@ -29,6 +30,10 @@ post-root environment.
   initiation is now proved: an ordinary `VIBRATE`-only app selected the exact
   device and privileged InputManager performed one legitimate upload. The
   shell-owned endpoint completed it once and observed playback start/stop.
+- A bounded BEGIN-only race on rooted build 371 returned five canonical kernel
+  qwords to userspace without a kernel fault. It stopped at upload 1,357; stale
+  END/`complete()` was never used. This is the first controlled memory effect,
+  not a root claim.
 
 The canonical analysis is
 [`docs/reviews/BUILD371_UINPUT_FF_REQUEST_LIFETIME_AUDIT_20261219.md`](docs/reviews/BUILD371_UINPUT_FF_REQUEST_LIFETIME_AUDIT_20261219.md).
@@ -40,7 +45,8 @@ stock shell/app
   -> create FF-capable uinput device
   -> privileged Android input service performs EVIOCSFF  [PROVED]
   -> race FF request completion against stack lifetime
-  -> controlled kernel read/write or execution
+  -> controlled kernel pointer disclosure                  [PROVED]
+  -> controlled kernel write or execution
   -> UID 0 + SELinux Permissive
   -> Mikeybox Aftermath finishing stage
 ```
@@ -61,6 +67,10 @@ kernel profiles behind one launcher.
 - `artifacts/build371/` — exact build-371 qualifier binaries and APKs.
 - `evidence/build371/oracle_aftervibe_inputmanager_trigger_20261219/` — exact
   normal-path stock-trigger receipt and logs.
+- `evidence/build371/oracle_stack_reuse_trace_20261219/` — exact privileged
+  task/request reuse and Binder-frame overlap traces.
+- `evidence/build371/oracle_begin_disclosure_20261219/` — first controlled
+  kernel-pointer disclosure and clean post-state.
 
 ## Completion bar
 
